@@ -1,0 +1,34 @@
+# Jobs for scripts/run_unified.sh — one per line:  name | env profile | train_new_work.py arguments
+#   env profile: empty = .env (DeepSeek); "qwen" = also load .env.qwen (OPENAI_* for the Qwen endpoint)
+# The unified settings (split, budget, data, --resume) are added by the script; put only what differs here.
+# Order: one seed across all universes first, so a partial queue already covers every universe.
+
+# Main experiment, DeepSeek (thinking off)
+main_csi300_s0  |      | --instruments csi300  --seed 0
+main_csi500_s0  |      | --instruments csi500  --seed 0
+main_csi1000_s0 |      | --instruments csi1000 --seed 0
+main_csi300_s1  |      | --instruments csi300  --seed 1
+main_csi500_s1  |      | --instruments csi500  --seed 1
+main_csi1000_s1 |      | --instruments csi1000 --seed 1
+main_csi300_s2  |      | --instruments csi300  --seed 2
+main_csi500_s2  |      | --instruments csi500  --seed 2
+main_csi1000_s2 |      | --instruments csi1000 --seed 2
+
+# Qwen 3.8 27B control, CSI 300 only (needs .env.qwen)
+qwen_csi300_s0  | qwen | --instruments csi300 --seed 0
+qwen_csi300_s1  | qwen | --instruments csi300 --seed 1
+qwen_csi300_s2  | qwen | --instruments csi300 --seed 2
+
+# Extra seeds if results are unstable (uncomment)
+# main_csi300_s3 |     | --instruments csi300 --seed 3
+# main_csi300_s4 |     | --instruments csi300 --seed 4
+
+# Paper sensitivity study on CSI 300 (main config: gamma=0.05, omega=0.10) — uncomment to run
+# sens_omega0.00_csi300 | | --instruments csi300 --seed 0 --times_decay 0.0
+# sens_omega0.05_csi300 | | --instruments csi300 --seed 0 --times_decay 0.05
+# sens_omega0.15_csi300 | | --instruments csi300 --seed 0 --times_decay 0.15
+# sens_omega0.20_csi300 | | --instruments csi300 --seed 0 --times_decay 0.20
+# sens_gamma0.00_csi300 | | --instruments csi300 --seed 0 --depth_decay 0.0
+# sens_gamma0.10_csi300 | | --instruments csi300 --seed 0 --depth_decay 0.10
+# sens_gamma0.15_csi300 | | --instruments csi300 --seed 0 --depth_decay 0.15
+# sens_gamma0.20_csi300 | | --instruments csi300 --seed 0 --depth_decay 0.20

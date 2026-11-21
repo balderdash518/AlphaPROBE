@@ -68,7 +68,10 @@ def train(args):
     # Initialize StockData and target expression
     device = torch.device(args.device)
     data = StockData(instrument=args.instruments, start_time=args.train_start, end_time=args.train_end, qlib_path=QLIB_PATH, device=device)
-    data_test = StockData(instrument=args.instruments, start_time=args.test_start, end_time=args.test_end, qlib_path=QLIB_PATH, device=device)
+    # --no-test_eval: mining never touches the test period (per-iteration test monitoring is skipped).
+    data_test = (StockData(instrument=args.instruments, start_time=args.test_start, end_time=args.test_end, qlib_path=QLIB_PATH, device=device)
+                 if args.test_eval else None)
+    args.qlib_path = QLIB_PATH
     close = Feature(FeatureType.CLOSE)
     target = Ref(close, -20) / close - 1
     # expression_parser = ExpressionParser()
@@ -146,6 +149,15 @@ def parse_args():
                         help="Tolerance for linear dependence detection.")
     parser.add_argument('--resume', action=argparse.BooleanOptionalAction, default=False,
                         help="Continue from <log dir>/checkpoint.pt (written after every iteration) if it exists.")
+    parser.add_argument('--run_tag', type=str, default='',
+                        help="Appended to the log dir name, e.g. the data version and split, so runs on different data "
+                             "never share (and --resume) one checkpoint.")
+    parser.add_argument('--test_eval', action=argparse.BooleanOptionalAction, default=True,
+                        help="Evaluate the pool on the test period at each log step (monitoring only). "
+                             "--no-test_eval keeps the test period out of the mining run entirely.")
+    parser.add_argument('--candidate_budget', type=int, default=0,
+                        help="Stop after the iteration in which the number of LLM-generated candidates reaches this "
+                             "budget (0 = run all search_time iterations).")
     config_parser = argparse.ArgumentParser(add_help=False)
     config_parser.add_argument('--config', default='config/alphaprobe_main.json')
     config_path = config_parser.parse_known_args()[0].config

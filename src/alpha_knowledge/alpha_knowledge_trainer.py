@@ -503,10 +503,15 @@ class AlphaKnowledgeTrainer:
         log_dir = os.path.join(
         'data/knowledge_logs',
         f'pool_{args.pool_capacity}',
-        f'kg_dag_and_bayesian_icir_and_mutl_new_no_decay_{model_name.replace("/", "_")}_{args.generate_num}_{args.instruments}_seed{args.seed}_{args.temp}_{args.depth_limit}_{args.max_length}_{args.ic_mut_threshold}_{args.pool_capacity}_{args.search_time}_{args.ic_threshold}_{args.use_res_correlation}_{args.use_semantic_similarity}_{args.use_edit_distance}_{args.separate_leaf_non_leaf}_{args.icir_decay_threshold}_{args.times_decay}_{args.depth_decay}')
+        f'kg_dag_and_bayesian_icir_and_mutl_new_no_decay_{model_name.replace("/", "_")}_{args.generate_num}_{args.instruments}_seed{args.seed}_{args.temp}_{args.depth_limit}_{args.max_length}_{args.ic_mut_threshold}_{args.pool_capacity}_{args.search_time}_{args.ic_threshold}_{args.use_res_correlation}_{args.use_semantic_similarity}_{args.use_edit_distance}_{args.separate_leaf_non_leaf}_{args.icir_decay_threshold}_{args.times_decay}_{args.depth_decay}'
+        + (f'_{args.run_tag}' if getattr(args, "run_tag", "") else ''))
 
         os.makedirs(log_dir, exist_ok=True)
         print(f"Log dir: {log_dir}")
+        self.candidates_total = 0
+        self.llm_calls_total = 0
+        self._iter_records: List[dict] = []
+        self._write_run_meta(log_dir, model_name, args)
         self.logger = AlphaKnowledgeLogger(test_data, target, log_dir, args)
         # API key, base url and model name come from .env (see .env.example)
         self.client = OpenAI(
@@ -570,7 +575,10 @@ class AlphaKnowledgeTrainer:
                                             "explanation": node.description, "traces": traces},
                                      metadata={"depth": node.depth, "times": node.times}) as evolve:
                 outcome = self._evolve_node(node, parent_expr, traces, args)
-                evolve.update(output=outcome)
+                evolve.update(output={k: v for k, v in outcome.items() if k != "llm"})
+            self._iter_records.append({"iteration": step, "parent_expression": node.payload.source,
+                                       "parent_depth": node.depth, "traces": traces, **outcome})
+            self.llm_calls_total += 1
             stats["candidates"] += len(outcome["candidates"])
             stats["parse_failures"] += int(outcome["parse_failed"])
             stats["inserted"] += [c["expression"] for c in outcome["candidates"] if c["outcome"].startswith("inserted")]
@@ -589,7 +597,12 @@ class AlphaKnowledgeTrainer:
             generation.update(output={"role": "assistant", "content": res}, usage_details=call.get("usage_details") or None,
                               metadata={"finish_reason": finish_reason, "latency_s": call.get("latency_s"),
                                         "reasoning": call.get("reasoning") or None})
-        result = {"parse_failed": False, "candidates": []}
+        result = {"parse_failed": False, "candidates": [],
+                  "llm": {"model": self.model.model_name, "temperature": args.temp, "thinking": self.model.thinking,
+                          "time": time.strftime("%Y-%m-%d %H:%M:%S"), "system_prompt": PROMPT_HEAD,
+                          "user_prompt": generation_prompt, "response": res, "finish_reason": finish_reason,
+                          "usage": call.get("usage_details"), "latency_s": call.get("latency_s"),
+                          "reasoning": call.get("reasoning") or None}}
         try:
             # print(res)
             json_res = json.loads(res)
@@ -725,6 +738,8 @@ class AlphaKnowledgeTrainer:
         """Everything the next iteration depends on, written atomically after each iteration."""
         state = {
             "iteration": iteration,
+            "candidates_total": self.candidates_total,
+            "llm_calls_total": self.llm_calls_total,
             "graph": self.graph,
             # Pool attributes minus what is rebuilt from the data on start-up; pickled together
             # with the graph so pool.expr2node keeps pointing at the same graph nodes.
@@ -744,6 +759,9 @@ class AlphaKnowledgeTrainer:
         """Restore the state saved by save_checkpoint; returns the number of finished iterations."""
         state = torch.load(self.checkpoint_path, map_location=self.pool.data.device, weights_only=False)
         self.graph = state["graph"]
+        # Checkpoints written before these counters existed: count from the saved per-iteration records.
+        self.candidates_total = state.get("candidates_total", 0)
+        self.llm_calls_total = state.get("llm_calls_total", 0)
         self.pool.__dict__.update(state["pool"])
         self.pool.attach_knowledge_graph(self.graph)
         rng = state["rng"]
@@ -761,11 +779,19 @@ class AlphaKnowledgeTrainer:
         if getattr(args, "resume", False) and os.path.exists(self.checkpoint_path):
             start = self.load_checkpoint()
             print(f"Resumed from {self.checkpoint_path} after iteration {start}/{iter_times} (pool size {self.pool.size})")
+        budget = getattr(args, "candidate_budget", 0) or 0
+        test_eval = getattr(args, "test_eval", True)
         try:
             for it in range(start, iter_times):
+                if budget and self.candidates_total >= budget:
+                    print(f"Candidate budget {budget} reached ({self.candidates_total} candidates) before iteration {it+1}.")
+                    break
                 print(f"=== Iteration {it+1}/{iter_times} ===")
+                t_wall, t_cpu = time.time(), time.process_time()
+                self._iter_records = []
                 with self.tracer.iteration(it + 1, input={"step": it + 1, "pool_size": self.pool.size}) as root:
                     stats = self._train_one_iteration(step=it + 1, args=args)
+                    self.candidates_total += stats["candidates"]
                     best_ic = float(np.max(np.abs(self.pool.single_ics[:self.pool.size]))) if self.pool.size > 0 else None
                     root.update(output={**stats, "pool_size": self.pool.size, "best_single_ic": best_ic})
                     self.tracer.score("candidates", stats["candidates"])
@@ -774,12 +800,105 @@ class AlphaKnowledgeTrainer:
                     self.tracer.score("parse_failure_rate", stats["parse_failures"] / stats["nodes"] if stats["nodes"] else 0.0)
                     self.tracer.score("pool_size", self.pool.size)
                     self.tracer.score("best_single_ic", best_ic)
-                    if (it + 1) % args.log_freq == 0 or it == iter_times - 1:
+                    last = it == iter_times - 1 or (budget and self.candidates_total >= budget)
+                    if test_eval and ((it + 1) % args.log_freq == 0 or last):
                         self._log_status(it + 1, args)
+                self._write_iteration_outputs(it + 1, stats, time.time() - t_wall, time.process_time() - t_cpu)
                 self.save_checkpoint(it + 1)
                 self.tracer.flush()
+            self._write_final_pool()
         finally:
             self.tracer.flush()
+
+    # ---- run records (kept next to the checkpoint; see scripts/run_unified.sh) ----
+
+    def _write_run_meta(self, log_dir: str, model_name: str, args: Any) -> None:
+        """Append one line per start/resume: arguments, code commit, data source, model."""
+        import subprocess, platform
+        def git(*cmd):
+            try:
+                return subprocess.run(["git", *cmd], capture_output=True, text=True, timeout=30).stdout.strip()
+            except Exception:
+                return None
+        qlib_path = getattr(args, "qlib_path", None)
+        source = None
+        if qlib_path:
+            source_file = os.path.join(os.path.expanduser(qlib_path), "SOURCE.txt")
+            if os.path.exists(source_file):
+                with open(source_file, encoding="utf-8") as f:
+                    source = f.read().strip()
+        meta = {
+            "time": time.strftime("%Y-%m-%d %H:%M:%S"), "resume": bool(getattr(args, "resume", False)),
+            "args": {k: v for k, v in vars(args).items() if isinstance(v, (str, int, float, bool, type(None)))},
+            "git_commit": git("rev-parse", "HEAD"), "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no")),
+            "qlib_path": qlib_path, "data_source": source,
+            "data_version": os.getenv("ALPHADATA_VERSION"), "data_export": os.getenv("ALPHADATA_EXPORT"),
+            "llm": {"model": model_name, "base_url": os.getenv("OPENAI_BASE_URL"), "thinking": os.getenv("LLM_THINKING"),
+                    "temperature": args.temp, "max_tokens": os.getenv("LLM_MAX_TOKENS")},
+            "host": platform.node(),
+            "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+        }
+        with open(os.path.join(log_dir, "run_meta.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(meta, ensure_ascii=False) + "\n")
+
+    def _pool_train_metrics(self) -> dict:
+        """Training-period IC of the pool: best/mean single |IC| and an IC-weighted (sign-aligned) combination."""
+        pool = self.pool
+        n = pool.size
+        out = {"pool_size": n, "best_single_ic": None, "mean_single_ic": None, "combined_ic": None, "combined_icir": None}
+        if n == 0:
+            return out
+        with torch.no_grad():
+            signed = [batch_pearsonr(pool.values[i], pool.target).mean().item() for i in range(n)]
+            combined = sum(pool.values[i] * signed[i] for i in range(n))
+            combined = pool._normalize_by_day(combined)
+            ics = batch_pearsonr(combined, pool.target)
+            ics = ics[torch.isfinite(ics)]
+        out.update(best_single_ic=float(np.max(np.abs(signed))), mean_single_ic=float(np.mean(np.abs(signed))),
+                   combined_ic=float(ics.mean().item()), combined_icir=float(ics.mean().item() / (ics.std().item() + 1e-12)))
+        return out
+
+    def _write_iteration_outputs(self, iteration: int, stats: dict, wall_s: float, cpu_s: float) -> None:
+        log_dir = self.logger.log_dir
+        records_dir = os.path.join(log_dir, "records")
+        os.makedirs(records_dir, exist_ok=True)
+        # One file per iteration: a resumed (re-run) iteration overwrites its own file, never duplicates lines.
+        with open(os.path.join(records_dir, f"iter_{iteration:03d}.jsonl"), "w", encoding="utf-8") as f:
+            for rec in self._iter_records:
+                f.write(json.dumps(rec, ensure_ascii=False, default=_num) + "\n")
+        with open(os.path.join(log_dir, f"pool_{iteration}.json"), "w") as f:
+            json.dump(self.pool.to_dict(), f, indent=4)
+        usage = [r.get("llm", {}).get("usage") or {} for r in self._iter_records]
+        curve = {"iteration": iteration, "time": time.strftime("%Y-%m-%d %H:%M:%S"),
+                 "candidates": stats["candidates"], "candidates_total": self.candidates_total,
+                 "llm_calls": len(self._iter_records), "llm_calls_total": self.llm_calls_total,
+                 "parse_failures": stats["parse_failures"], "inserted": len(stats["inserted"]),
+                 "input_tokens": sum(u.get("input", 0) for u in usage), "output_tokens": sum(u.get("output", 0) for u in usage),
+                 "total_tokens": sum(u.get("input", 0) + u.get("output", 0) for u in usage),
+                 "wall_s": round(wall_s, 1), "cpu_s": round(cpu_s, 1), **self._pool_train_metrics()}
+        # curve.jsonl is rewritten from the iterations up to this one, so a resumed run has no duplicates.
+        path = os.path.join(log_dir, "curve.jsonl")
+        rows = []
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                rows = [json.loads(l) for l in f if l.strip()]
+        rows = [r for r in rows if r["iteration"] < iteration] + [curve]
+        with open(path, "w", encoding="utf-8") as f:
+            f.writelines(json.dumps(r) + "\n" for r in rows)
+        print(f"[curve] iter {iteration}: candidates_total={self.candidates_total} combined_train_ic={curve['combined_ic']}")
+
+    def _write_final_pool(self) -> None:
+        log_dir = self.logger.log_dir
+        with open(os.path.join(log_dir, "pool_final.json"), "w") as f:
+            json.dump(self.pool.to_dict(), f, indent=4)
+        state = self.pool.state
+        final = [{"expression": str(e), "train_ic": float(ic), "train_icir": _num(self.pool.icir[i]),
+                  "topic": self.pool.topics[i], "explanation": self.pool.descriptions[i]}
+                 for i, (e, ic) in enumerate(zip(state["exprs"], state["ics_ret"]))]
+        with open(os.path.join(log_dir, "final_pool_detail.json"), "w", encoding="utf-8") as f:
+            json.dump({"candidates_total": self.candidates_total, "llm_calls_total": self.llm_calls_total,
+                       "factors": final}, f, indent=2, ensure_ascii=False)
+        print(f"Final pool: {self.pool.size} factors, {self.candidates_total} candidates, {self.llm_calls_total} LLM calls.")
 
 
 # Rebuilt from the stock data / model files when the pool is constructed, so not checkpointed.
