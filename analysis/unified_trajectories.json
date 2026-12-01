@@ -1,0 +1,3961 @@
+{
+ "main_csi1000_s0": {
+  "n_calls": 600,
+  "n_candidates": 3000,
+  "outcomes": {
+   "below_threshold": 2083,
+   "pool_rejected": 766,
+   "inserted_higher_icir": 132,
+   "invalid": 16,
+   "inserted_lower_mutic": 3
+  },
+  "parents": {
+   "distinct": 103,
+   "selected_mean": 5.825242718446602,
+   "selected_max": 22,
+   "sterile_ge3": 38,
+   "calls_on_sterile": 198,
+   "calls_on_sterile_share": 0.33,
+   "calls_with_zero_accept": 503,
+   "worst": [
+    [
+     "TsMean(Div(Sub($vwap, $close), Add(TsMean($close, 10), 0.0001)), 10)",
+     11,
+     0,
+     5,
+     [
+      8,
+      9,
+      10,
+      "...",
+      32,
+      38
+     ]
+    ],
+    [
+     "TsIr(Div($high, $low), %d)",
+     10,
+     0,
+     4,
+     [
+      21,
+      22,
+      23,
+      "...",
+      29,
+      30
+     ]
+    ],
+    [
+     "TsCorr(Div($high, $open), Div($low, $open), 20)",
+     9,
+     0,
+     3,
+     [
+      4,
+      5,
+      6,
+      "...",
+      11,
+      12
+     ]
+    ],
+    [
+     "TsMean(Div(Sub($vwap, $close), Add(TsMaxDiff($close, 10), 0.0001)), 5)",
+     9,
+     0,
+     5,
+     [
+      14,
+      15,
+      16,
+      "...",
+      21,
+      26
+     ]
+    ],
+    [
+     "TsMean(Div(Sub($vwap, $close), Add(TsMaxDiff($close, 20), 0.0001)), 5)",
+     8,
+     0,
+     6,
+     [
+      16,
+      17,
+      18,
+      "...",
+      22,
+      23
+     ]
+    ]
+   ]
+  },
+  "accept_by_parent_depth": {
+   "0": [
+    380,
+    57,
+    0.15
+   ],
+   "1": [
+    925,
+    39,
+    0.042
+   ],
+   "2": [
+    770,
+    25,
+    0.032
+   ],
+   "3": [
+    475,
+    8,
+    0.017
+   ],
+   "4": [
+    235,
+    5,
+    0.021
+   ],
+   "5": [
+    175,
+    1,
+    0.006
+   ],
+   "6": [
+    40,
+    0,
+    0.0
+   ]
+  },
+  "accept_by_iter_block": {
+   "1-10": 0.121,
+   "11-20": 0.029,
+   "21-30": 0.019,
+   "31-40": 0.011
+  },
+  "below_threshold_with_abs_ic_ge_0.03_and_mut_lt_0.9": 569,
+  "below_threshold_n": 2083,
+  "accept_by_parent_icir_quartile": [
+   0.119,
+   0.021,
+   0.021,
+   0.019
+  ],
+  "reproposals": 1802,
+  "reproposals_of_rejected": 1432,
+  "copies_of_parent": 95,
+  "copies_of_trace_ancestor": 63,
+  "distinct_candidates": 1198,
+  "op_share_early": {
+   "Sub": 0.695,
+   "Div": 0.688,
+   "TsMean": 0.383,
+   "Add": 0.323,
+   "TsCorr": 0.176,
+   "Less": 0.12,
+   "TsStd": 0.116,
+   "TsRank": 0.089,
+   "Greater": 0.084,
+   "Abs": 0.08,
+   "TsSum": 0.075,
+   "Ref": 0.064,
+   "GetGreater": 0.061,
+   "TsMax": 0.051,
+   "TsSkew": 0.051,
+   "TsIr": 0.036,
+   "TsMin": 0.035,
+   "TsMaxDiff": 0.035,
+   "TsDelta": 0.031,
+   "TsMad": 0.027,
+   "Mul": 0.025,
+   "TsMinMaxDiff": 0.023,
+   "Rank": 0.015,
+   "TsMinDiff": 0.011,
+   "TsMed": 0.008,
+   "TsCov": 0.007,
+   "TsPctChange": 0.005,
+   "GetLess": 0.005,
+   "SLog1p": 0.005,
+   "Log": 0.004,
+   "TsWMA": 0.004,
+   "TsKurt": 0.003,
+   "TsEMA": 0.003,
+   "TsMedian": 0.001,
+   "Pow": 0.001,
+   "Sign": 0.001,
+   "TsVar": 0.001,
+   "TsRatio": 0.001
+  },
+  "op_share_late": {
+   "Div": 0.676,
+   "Sub": 0.62,
+   "TsMean": 0.536,
+   "TsCorr": 0.153,
+   "TsStd": 0.112,
+   "Greater": 0.108,
+   "TsRank": 0.1,
+   "Add": 0.081,
+   "TsMaxDiff": 0.079,
+   "Abs": 0.076,
+   "TsSkew": 0.065,
+   "TsCov": 0.06,
+   "TsMinMaxDiff": 0.048,
+   "TsMad": 0.04,
+   "TsDelta": 0.036,
+   "TsIr": 0.035,
+   "TsMax": 0.032,
+   "Ref": 0.028,
+   "Log": 0.02,
+   "TsMin": 0.016,
+   "GetGreater": 0.016,
+   "TsMinDiff": 0.013,
+   "TsMed": 0.013,
+   "TsPctChange": 0.008,
+   "Rank": 0.007,
+   "TsSum": 0.007,
+   "Less": 0.005,
+   "TsKurt": 0.005,
+   "TsRatio": 0.005,
+   "TsWMA": 0.004,
+   "Mul": 0.004,
+   "SLog1p": 0.003,
+   "Sign": 0.001,
+   "TsZScore": 0.001,
+   "GetLess": 0.001,
+   "TsMeanMaxDiff": 0.001
+  },
+  "feat_share_early": {
+   "close": 0.775,
+   "high": 0.399,
+   "low": 0.36,
+   "open": 0.307,
+   "vwap": 0.273,
+   "volume": 0.195
+  },
+  "feat_share_late": {
+   "close": 0.727,
+   "high": 0.377,
+   "vwap": 0.323,
+   "low": 0.317,
+   "open": 0.301,
+   "volume": 0.215
+  },
+  "template_top_early": [
+   [
+    "TsMean(Div,N)",
+    102
+   ],
+   [
+    "Div(Sub,Add)",
+    95
+   ],
+   [
+    "TsCorr(Div,Div,N)",
+    57
+   ],
+   [
+    "Sub(TsMean,TsMean)",
+    52
+   ],
+   [
+    "TsCorr(F,F,N)",
+    33
+   ],
+   [
+    "Div(TsSum,Add)",
+    30
+   ]
+  ],
+  "template_top_late": [
+   [
+    "TsMean(Div,N)",
+    175
+   ],
+   [
+    "TsMean(Greater,N)",
+    77
+   ],
+   [
+    "TsSkew(Div,N)",
+    25
+   ],
+   [
+    "TsCorr(F,F,N)",
+    22
+   ],
+   [
+    "TsMean(TsMaxDiff,N)",
+    19
+   ],
+   [
+    "TsRank(Div,N)",
+    19
+   ]
+  ],
+  "rolling_with_literal_window_share": 0.588,
+  "rolling_literal_accept": 0.051,
+  "pct_d_accept": 0.039,
+  "window_choice": {
+   "5": 484,
+   "30": 273,
+   "20": 186,
+   "10": 252
+  },
+  "parent_topic_calls": {
+   "Intraday price movements": 255,
+   "Intraday volume movements": 47,
+   "<empty>": 7,
+   "Interday price movements": 77,
+   "Price volatility": 208,
+   "Relationship between volume and prices": 6
+  },
+  "final_pool_roots": [
+   [
+    "Div(TsStd($close, %d), $close)",
+    16
+   ],
+   [
+    "Div(TsMean($volume, %d), Add($volume, 0.000001))",
+    10
+   ],
+   [
+    "Div(TsMax($high, %d), $close)",
+    5
+   ],
+   [
+    "Div($high, $close)",
+    5
+   ],
+   [
+    "TsMean(Less($close, Ref($close, 1)), %d)",
+    5
+   ]
+  ],
+  "final_pool_n_roots": 11,
+  "final_pool_unmapped": 0,
+  "final_pool_depth_hist": {
+   "1": 13,
+   "3": 16,
+   "4": 4,
+   "2": 12,
+   "0": 2,
+   "5": 3
+  },
+  "final_pool_templates": [
+   [
+    "TsMean(Div,N)",
+    11
+   ],
+   [
+    "TsStd(Div,N)",
+    6
+   ],
+   [
+    "TsMean(Greater,N)",
+    5
+   ],
+   [
+    "TsCov(F,F,N)",
+    2
+   ],
+   [
+    "TsCorr(F,F,N)",
+    2
+   ]
+  ],
+  "final_pool_feat_share": {
+   "close": 0.66,
+   "vwap": 0.34,
+   "volume": 0.32,
+   "high": 0.3,
+   "low": 0.3,
+   "open": 0.2
+  },
+  "final_pool_op_share": {
+   "Div": 0.68,
+   "TsMean": 0.54,
+   "Sub": 0.5,
+   "TsStd": 0.16,
+   "TsCov": 0.16,
+   "Greater": 0.12,
+   "TsCorr": 0.1,
+   "Add": 0.08,
+   "TsDelta": 0.08,
+   "Abs": 0.08
+  },
+  "pool1_survivors_in_final": 8,
+  "final_canon": [
+   "Div($close,TsMin($low,10))",
+   "Div(Sub(TsMax($high,5),TsMin($low,5)),$close)",
+   "Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),10),$close)",
+   "Div(TsMinMaxDiff(Div($vwap,$close),10),TsMean(Div($vwap,$close),10))",
+   "Div(TsStd($volume,20),TsMean($volume,20))",
+   "Div(TsSum(Greater($close,$vwap),10),Add(TsSum(Less($close,$vwap),10),0.0001))",
+   "Sub(TsMean($volume,20),TsMed($volume,20))",
+   "TsCorr($close,$volume,14)",
+   "TsCorr($close,Div($high,$low),10)",
+   "TsCorr($close,Log(Add($volume,1.0)),10)",
+   "TsCorr($volume,$close,20)",
+   "TsCov($volume,$vwap,10)",
+   "TsCov($volume,$vwap,20)",
+   "TsCov($volume,Sub($high,$low),20)",
+   "TsCov($volume,TsRank($vwap,20),20)",
+   "TsCov(Div(Sub($high,$low),$close),$volume,20)",
+   "TsCov(TsDelta($volume,1),TsDelta($vwap,1),20)",
+   "TsCov(TsDelta($volume,5),$vwap,20)",
+   "TsIr($volume,20)",
+   "TsMad(Div(Sub($high,$low),$close),20)",
+   "TsMax(Div(Sub($high,$low),$close),20)",
+   "TsMean(Abs(TsDelta(Div($vwap,$close),5)),5)",
+   "TsMean(Div(Abs(Sub($close,$open)),$open),10)",
+   "TsMean(Div(Sub($close,$low),$low),5)",
+   "TsMean(Div(Sub($close,$open),$open),10)",
+   "TsMean(Div(Sub($close,$open),$open),20)",
+   "TsMean(Div(Sub($high,$low),$vwap),5)",
+   "TsMean(Div(Sub($high,$open),$open),5)",
+   "TsMean(Div(Sub($vwap,$close),Add(TsMaxDiff($close,10),0.0001)),10)",
+   "TsMean(Div(Sub($vwap,$close),Add(TsMean($close,10),0.0001)),10)",
+   "TsMean(Div(TsMean(Abs(Sub($close,Ref($close,1))),5),$close),5)",
+   "TsMean(Div(TsMinDiff($close,5),$close),5)",
+   "TsMean(Div(TsStd(Div($close,$vwap),5),TsMean(Div($close,$vwap),5)),5)",
+   "TsMean(GetGreater(TsDelta($volume,1),0.0),10)",
+   "TsMean(Greater(Div($close,$vwap),1.0),10)",
+   "TsMean(Greater(Div(Sub($close,$vwap),$vwap),0.0),3)",
+   "TsMean(Greater(Div(Sub($close,$vwap),$vwap),0.0),5)",
+   "TsMean(Greater(Sub($close,$vwap),0.0),5)",
+   "TsMean(Greater(TsCov(Sub($close,$vwap),$volume,5),0.0),10)",
+   "TsMean(Sub($close,$open),20)",
+   "TsMean(TsCorr($close,$volume,10),10)",
+   "TsMean(TsMad(Div($close,$open),5),5)",
+   "TsMean(TsMinDiff(Div($high,$low),10),10)",
+   "TsMean(TsMinMaxDiff(Div($high,$low),10),10)",
+   "TsStd(Div($close,$open),20)",
+   "TsStd(Div($close,Ref($close,1)),10)",
+   "TsStd(Div(Sub($high,$low),$close),30)",
+   "TsStd(Div(Sub($high,$low),$open),10)",
+   "TsStd(Div(Sub($high,$low),$open),5)",
+   "TsStd(Div(Sub($high,$open),$open),5)"
+  ]
+ },
+ "main_csi1000_s1": {
+  "n_calls": 600,
+  "n_candidates": 3000,
+  "outcomes": {
+   "inserted_higher_icir": 142,
+   "below_threshold": 2194,
+   "pool_rejected": 652,
+   "inserted_lower_mutic": 2,
+   "invalid": 10
+  },
+  "parents": {
+   "distinct": 116,
+   "selected_mean": 5.172413793103448,
+   "selected_max": 23,
+   "sterile_ge3": 39,
+   "calls_on_sterile": 180,
+   "calls_on_sterile_share": 0.3,
+   "calls_with_zero_accept": 496,
+   "worst": [
+    [
+     "Sub(1.0, Div(TsStd($volume, %d), Add(TsMean($volume, %d), 0.000001)))",
+     14,
+     0,
+     1,
+     [
+      3,
+      4,
+      5,
+      "...",
+      22,
+      28
+     ]
+    ],
+    [
+     "TsMin(TsMin(Div(Sub($low, $close), $close), 5), 10)",
+     9,
+     0,
+     6,
+     [
+      23,
+      24,
+      25,
+      "...",
+      30,
+      31
+     ]
+    ],
+    [
+     "TsMean(Div(Sub($low, $close), $close), 5)",
+     9,
+     0,
+     6,
+     [
+      26,
+      27,
+      28,
+      "...",
+      33,
+      34
+     ]
+    ],
+    [
+     "TsIr(Div($close, $low), 10)",
+     6,
+     0,
+     2,
+     [
+      4,
+      5,
+      6,
+      "...",
+      8,
+      9
+     ]
+    ],
+    [
+     "Div(TsMean(GetGreater(Sub($high, $low), GetGreater(Abs(Sub($high, Ref($close, 1))), Abs(Sub($low, Ref($close, 1))))), %d), TsMean($close, %d))",
+     6,
+     0,
+     1,
+     [
+      10,
+      11,
+      12,
+      "...",
+      19,
+      32
+     ]
+    ]
+   ]
+  },
+  "accept_by_parent_depth": {
+   "0": [
+    395,
+    65,
+    0.165
+   ],
+   "1": [
+    1010,
+    33,
+    0.033
+   ],
+   "2": [
+    730,
+    22,
+    0.03
+   ],
+   "3": [
+    285,
+    10,
+    0.035
+   ],
+   "4": [
+    175,
+    9,
+    0.051
+   ],
+   "5": [
+    200,
+    4,
+    0.02
+   ],
+   "6": [
+    175,
+    1,
+    0.006
+   ],
+   "7": [
+    30,
+    0,
+    0.0
+   ]
+  },
+  "accept_by_iter_block": {
+   "1-10": 0.12,
+   "11-20": 0.031,
+   "21-30": 0.028,
+   "31-40": 0.013
+  },
+  "below_threshold_with_abs_ic_ge_0.03_and_mut_lt_0.9": 552,
+  "below_threshold_n": 2194,
+  "accept_by_parent_icir_quartile": [
+   0.112,
+   0.041,
+   0.015,
+   0.024
+  ],
+  "reproposals": 1579,
+  "reproposals_of_rejected": 1275,
+  "copies_of_parent": 71,
+  "copies_of_trace_ancestor": 28,
+  "distinct_candidates": 1421,
+  "op_share_early": {
+   "Sub": 0.609,
+   "Div": 0.595,
+   "TsMean": 0.429,
+   "Add": 0.297,
+   "Less": 0.139,
+   "TsRank": 0.136,
+   "TsSum": 0.127,
+   "GetGreater": 0.123,
+   "TsCorr": 0.119,
+   "TsDelta": 0.116,
+   "Abs": 0.109,
+   "TsStd": 0.108,
+   "Greater": 0.099,
+   "Ref": 0.077,
+   "TsSkew": 0.071,
+   "TsIr": 0.049,
+   "TsMax": 0.049,
+   "Mul": 0.039,
+   "TsMad": 0.035,
+   "TsMinMaxDiff": 0.032,
+   "TsMaxDiff": 0.028,
+   "TsMin": 0.025,
+   "TsCov": 0.017,
+   "SLog1p": 0.016,
+   "TsMed": 0.016,
+   "TsPctChange": 0.016,
+   "Rank": 0.013,
+   "Sign": 0.011,
+   "TsKurt": 0.004,
+   "TsMinDiff": 0.003,
+   "GetLess": 0.001,
+   "TsWMA": 0.001,
+   "TsRatio": 0.001,
+   "Log": 0.001
+  },
+  "op_share_late": {
+   "Div": 0.856,
+   "Sub": 0.709,
+   "TsMean": 0.471,
+   "TsCorr": 0.139,
+   "TsMax": 0.125,
+   "TsStd": 0.119,
+   "TsMin": 0.091,
+   "TsSkew": 0.08,
+   "TsRank": 0.079,
+   "TsIr": 0.067,
+   "Mul": 0.055,
+   "TsMinMaxDiff": 0.032,
+   "Add": 0.032,
+   "Abs": 0.031,
+   "TsPctChange": 0.031,
+   "TsCov": 0.029,
+   "TsMad": 0.024,
+   "TsMaxDiff": 0.019,
+   "Sign": 0.017,
+   "Ref": 0.016,
+   "TsDelta": 0.015,
+   "TsKurt": 0.015,
+   "SLog1p": 0.013,
+   "Rank": 0.013,
+   "Log": 0.009,
+   "GetGreater": 0.007,
+   "Less": 0.005,
+   "Greater": 0.004,
+   "TsSum": 0.004,
+   "TsRatio": 0.003,
+   "TsMinDiff": 0.003,
+   "TsMed": 0.001,
+   "TsWMA": 0.001
+  },
+  "feat_share_early": {
+   "close": 0.745,
+   "volume": 0.301,
+   "high": 0.284,
+   "low": 0.236,
+   "vwap": 0.235,
+   "open": 0.221
+  },
+  "feat_share_late": {
+   "close": 0.659,
+   "low": 0.469,
+   "vwap": 0.436,
+   "high": 0.409,
+   "open": 0.317,
+   "volume": 0.173
+  },
+  "template_top_early": [
+   [
+    "Div(Sub,Add)",
+    89
+   ],
+   [
+    "TsMean(Less,N)",
+    50
+   ],
+   [
+    "Sub(TsMean,TsMean)",
+    41
+   ],
+   [
+    "TsRank(Div,N)",
+    34
+   ],
+   [
+    "Div(TsSum,Add)",
+    34
+   ],
+   [
+    "TsMean(Div,N)",
+    34
+   ]
+  ],
+  "template_top_late": [
+   [
+    "TsMean(Div,N)",
+    92
+   ],
+   [
+    "TsMax(Div,N)",
+    61
+   ],
+   [
+    "TsMin(Div,N)",
+    42
+   ],
+   [
+    "TsSkew(Div,N)",
+    38
+   ],
+   [
+    "TsMean(Mul,N)",
+    37
+   ],
+   [
+    "TsRank(Div,N)",
+    32
+   ]
+  ],
+  "rolling_with_literal_window_share": 0.757,
+  "rolling_literal_accept": 0.043,
+  "pct_d_accept": 0.064,
+  "window_choice": {
+   "30": 156,
+   "20": 244,
+   "5": 223,
+   "10": 91
+  },
+  "parent_topic_calls": {
+   "Intraday price movements": 360,
+   "Intraday volume movements": 49,
+   "<empty>": 1,
+   "Interday price movements": 52,
+   "Price volatility": 133,
+   "Relationship between volume and prices": 5
+  },
+  "final_pool_roots": [
+   [
+    "Div(TsMax($high, %d), $close)",
+    17
+   ],
+   [
+    "Sub(TsMean(Greater($close, Ref($close, 1)), %d), TsMean(Less($close, Ref($close, 1)), %d))",
+    14
+   ],
+   [
+    "Div(TsStd($close, %d), $close)",
+    5
+   ],
+   [
+    "Div(TsMean(GetGreater(Sub($high, $low), GetGreater(Abs(Sub($high, Ref($close, 1))),Abs(Sub($low, Ref($close, 1))) )), %d), $close)",
+    4
+   ],
+   [
+    "Div(TsMean($volume, %d), Add($volume, 0.000001))",
+    4
+   ]
+  ],
+  "final_pool_n_roots": 11,
+  "final_pool_unmapped": 0,
+  "final_pool_depth_hist": {
+   "5": 8,
+   "2": 8,
+   "1": 8,
+   "3": 13,
+   "6": 4,
+   "0": 2,
+   "7": 1,
+   "4": 6
+  },
+  "final_pool_templates": [
+   [
+    "TsMean(Mul,N)",
+    10
+   ],
+   [
+    "TsMax(Div,N)",
+    6
+   ],
+   [
+    "TsMin(Div,N)",
+    4
+   ],
+   [
+    "TsStd(Div,N)",
+    3
+   ],
+   [
+    "TsMean(Div,N)",
+    2
+   ]
+  ],
+  "final_pool_feat_share": {
+   "close": 0.64,
+   "low": 0.5,
+   "high": 0.46,
+   "vwap": 0.4,
+   "open": 0.32,
+   "volume": 0.3
+  },
+  "final_pool_op_share": {
+   "Div": 0.78,
+   "Sub": 0.6,
+   "TsMean": 0.5,
+   "Mul": 0.22,
+   "TsMax": 0.2,
+   "TsMin": 0.14,
+   "TsCov": 0.12,
+   "TsStd": 0.12,
+   "Abs": 0.1,
+   "TsCorr": 0.06
+  },
+  "pool1_survivors_in_final": 4,
+  "final_canon": [
+   "Div(TsCov($close,$volume,10),Add(TsStd($close,10),0.0001))",
+   "Div(TsMax(Div($high,$close),20),TsMin(Div($low,$close),20))",
+   "Div(TsMax(Div($high,$open),20),TsMax(Div($low,$open),20))",
+   "Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),10),$close)",
+   "Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),5),TsMean($close,5))",
+   "Div(TsMean(TsMad(Sub($high,$low),10),10),TsMean($close,10))",
+   "Div(TsStd(Sub($high,$low),30),TsMean($close,30))",
+   "Mul(TsMin(Div(Sub($low,$vwap),$vwap),10),TsMax(Div(Sub($high,$vwap),$vwap),10))",
+   "TsCorr($close,$volume,20)",
+   "TsCorr($close,Log(Add($volume,1.0)),10)",
+   "TsCov($volume,$vwap,10)",
+   "TsCov($volume,Sub($high,$low),10)",
+   "TsCov(Sub($close,$open),$volume,30)",
+   "TsCov(Sub($high,$low),$volume,20)",
+   "TsCov(TsDelta($volume,1),TsDelta($vwap,1),10)",
+   "TsMad($volume,10)",
+   "TsMad(Div(Sub($close,$vwap),$vwap),10)",
+   "TsMax(Div($close,$vwap),10)",
+   "TsMax(Div($close,$vwap),5)",
+   "TsMax(Div($high,$open),10)",
+   "TsMax(Div($high,TsMean($vwap,10)),10)",
+   "TsMax(Div($high,TsMean($vwap,5)),5)",
+   "TsMax(Div(Sub($high,$open),$open),5)",
+   "TsMean(Div(Sub($high,$open),$open),5)",
+   "TsMean(Div(Sub($low,$close),$close),5)",
+   "TsMean(Greater(TsDelta($close,1),TsDelta($volume,1)),10)",
+   "TsMean(Mul(Div(Sub($close,$open),$open),Div(Sub($high,$low),$vwap)),20)",
+   "TsMean(Mul(Div(Sub($close,$open),$vwap),Abs(Div(Sub($close,$vwap),$vwap))),20)",
+   "TsMean(Mul(Div(Sub($close,$vwap),$vwap),Div(Sub($high,$low),$vwap)),20)",
+   "TsMean(Mul(Sign(Sub($close,$open)),Abs(Div(Sub($close,$vwap),$vwap))),20)",
+   "TsMean(Mul(Sign(Sub($close,$vwap)),Abs(Div(Sub($close,$open),$vwap))),20)",
+   "TsMean(Mul(Sub($close,$open),$volume),20)",
+   "TsMean(Mul(Sub($close,$open),Div(Sub($high,$low),$vwap)),20)",
+   "TsMean(Mul(Sub(Div($close,$vwap),Div($low,$vwap)),Div($volume,TsMean($volume,10))),10)",
+   "TsMean(Mul(Sub(Div($close,$vwap),Div($open,$vwap)),Div($volume,TsMean($volume,10))),10)",
+   "TsMean(Mul(Sub(Div($close,$vwap),Div($open,$vwap)),Div($volume,TsMean($volume,10))),20)",
+   "TsMean(Sub(Div($close,$vwap),Div($low,$vwap)),10)",
+   "TsMean(Sub(Div($close,$vwap),Div($open,$vwap)),10)",
+   "TsMean(TsCorr($close,$volume,10),20)",
+   "TsMean(TsMax(Div($high,$open),10),20)",
+   "TsMean(TsMinMaxDiff(Div($high,$low),20),5)",
+   "TsMean(TsStd(Div($high,$low),10),20)",
+   "TsMin(Div($low,$close),10)",
+   "TsMin(Div(Sub($low,$close),$close),20)",
+   "TsMin(Div(Sub($low,$close),$close),5)",
+   "TsMin(Div(Sub($low,$vwap),$vwap),20)",
+   "TsMin(TsMin(Div(Sub($low,$close),$close),5),10)",
+   "TsStd(Div($high,$low),20)",
+   "TsStd(Div(Sub($high,$low),$close),15)",
+   "TsStd(Div(Sub($high,$low),$open),10)"
+  ]
+ },
+ "main_csi1000_s2": {
+  "n_calls": 600,
+  "n_candidates": 3000,
+  "outcomes": {
+   "inserted_higher_icir": 142,
+   "below_threshold": 2124,
+   "pool_rejected": 704,
+   "invalid": 29,
+   "invalid_node": 1
+  },
+  "parents": {
+   "distinct": 112,
+   "selected_mean": 5.357142857142857,
+   "selected_max": 19,
+   "sterile_ge3": 38,
+   "calls_on_sterile": 187,
+   "calls_on_sterile_share": 0.31166666666666665,
+   "calls_with_zero_accept": 498,
+   "worst": [
+    [
+     "TsMean(Less(TsDelta($close, 1), TsDelta($volume, 1)), %d)",
+     12,
+     0,
+     2,
+     [
+      5,
+      6,
+      7,
+      "...",
+      25,
+      33
+     ]
+    ],
+    [
+     "TsMean(TsMaxDiff(Div($close, $vwap), 20), 40)",
+     8,
+     0,
+     3,
+     [
+      8,
+      9,
+      10,
+      "...",
+      14,
+      15
+     ]
+    ],
+    [
+     "TsStd(Div($close, Ref($close, 1)), %d)",
+     7,
+     0,
+     1,
+     [
+      15,
+      16,
+      17,
+      "...",
+      30,
+      36
+     ]
+    ],
+    [
+     "TsMean(Div(Sub($high, $low), $close), %d)",
+     7,
+     0,
+     1,
+     [
+      16,
+      17,
+      18,
+      "...",
+      29,
+      35
+     ]
+    ],
+    [
+     "Div(TsMinMaxDiff(Div($close, $vwap), 20), TsMean(Div($close, $vwap), 20))",
+     7,
+     0,
+     2,
+     [
+      17,
+      18,
+      19,
+      "...",
+      32,
+      38
+     ]
+    ]
+   ]
+  },
+  "accept_by_parent_depth": {
+   "0": [
+    370,
+    68,
+    0.184
+   ],
+   "1": [
+    1100,
+    46,
+    0.042
+   ],
+   "2": [
+    910,
+    18,
+    0.02
+   ],
+   "3": [
+    490,
+    8,
+    0.016
+   ],
+   "4": [
+    110,
+    2,
+    0.018
+   ],
+   "5": [
+    20,
+    0,
+    0.0
+   ]
+  },
+  "accept_by_iter_block": {
+   "1-10": 0.137,
+   "11-20": 0.027,
+   "21-30": 0.02,
+   "31-40": 0.005
+  },
+  "below_threshold_with_abs_ic_ge_0.03_and_mut_lt_0.9": 461,
+  "below_threshold_n": 2124,
+  "accept_by_parent_icir_quartile": [
+   0.136,
+   0.024,
+   0.021,
+   0.008
+  ],
+  "reproposals": 1702,
+  "reproposals_of_rejected": 1339,
+  "copies_of_parent": 113,
+  "copies_of_trace_ancestor": 19,
+  "distinct_candidates": 1298,
+  "op_share_early": {
+   "Div": 0.656,
+   "Sub": 0.628,
+   "TsMean": 0.48,
+   "Add": 0.257,
+   "Less": 0.208,
+   "TsStd": 0.148,
+   "TsSum": 0.143,
+   "Abs": 0.14,
+   "TsRank": 0.131,
+   "Greater": 0.12,
+   "GetGreater": 0.109,
+   "Ref": 0.103,
+   "TsCorr": 0.085,
+   "TsDelta": 0.079,
+   "TsMaxDiff": 0.049,
+   "Rank": 0.044,
+   "Mul": 0.041,
+   "TsMax": 0.04,
+   "TsSkew": 0.04,
+   "TsMad": 0.032,
+   "TsMinMaxDiff": 0.031,
+   "TsMin": 0.029,
+   "TsIr": 0.028,
+   "TsPctChange": 0.025,
+   "GetLess": 0.017,
+   "TsMed": 0.009,
+   "TsWMA": 0.009,
+   "TsMinDiff": 0.008,
+   "Sign": 0.008,
+   "TsEMA": 0.007,
+   "TsRatio": 0.005,
+   "Log": 0.005,
+   "SLog1p": 0.004,
+   "TsKurt": 0.004,
+   "TsAbs": 0.001
+  },
+  "op_share_late": {
+   "Div": 0.884,
+   "Sub": 0.521,
+   "TsMean": 0.391,
+   "TsStd": 0.229,
+   "TsMax": 0.147,
+   "Rank": 0.123,
+   "TsCorr": 0.111,
+   "TsSkew": 0.083,
+   "Abs": 0.083,
+   "Add": 0.081,
+   "TsIr": 0.072,
+   "TsMaxDiff": 0.065,
+   "TsMad": 0.064,
+   "TsSum": 0.047,
+   "TsRank": 0.045,
+   "TsMinMaxDiff": 0.044,
+   "TsMin": 0.032,
+   "Mul": 0.029,
+   "Ref": 0.028,
+   "GetGreater": 0.028,
+   "Log": 0.02,
+   "TsPctChange": 0.017,
+   "TsMinDiff": 0.016,
+   "TsDelta": 0.013,
+   "Less": 0.012,
+   "SLog1p": 0.008,
+   "Greater": 0.007,
+   "TsWMA": 0.005,
+   "TsCov": 0.005,
+   "Sign": 0.004,
+   "TsKurt": 0.004,
+   "GetLess": 0.004,
+   "TsRatio": 0.003,
+   "TsMed": 0.003,
+   "TsMedian": 0.001,
+   "TsEMA": 0.001,
+   "TsRange": 0.001
+  },
+  "feat_share_early": {
+   "close": 0.819,
+   "vwap": 0.292,
+   "high": 0.285,
+   "open": 0.232,
+   "low": 0.225,
+   "volume": 0.156
+  },
+  "feat_share_late": {
+   "close": 0.675,
+   "high": 0.489,
+   "low": 0.453,
+   "open": 0.368,
+   "vwap": 0.245,
+   "volume": 0.123
+  },
+  "template_top_early": [
+   [
+    "Div(Sub,Add)",
+    82
+   ],
+   [
+    "Sub(TsMean,TsMean)",
+    74
+   ],
+   [
+    "TsMean(Less,N)",
+    68
+   ],
+   [
+    "Div(TsSum,Add)",
+    66
+   ],
+   [
+    "TsRank(Div,N)",
+    30
+   ],
+   [
+    "TsCorr(F,F,N)",
+    28
+   ]
+  ],
+  "template_top_late": [
+   [
+    "TsMean(Div,N)",
+    69
+   ],
+   [
+    "TsSkew(Div,N)",
+    32
+   ],
+   [
+    "TsMean(TsStd,N)",
+    32
+   ],
+   [
+    "TsMax(TsStd,N)",
+    32
+   ],
+   [
+    "TsStd(Div,N)",
+    31
+   ],
+   [
+    "Div(TsSum,Add)",
+    30
+   ]
+  ],
+  "rolling_with_literal_window_share": 0.58,
+  "rolling_literal_accept": 0.047,
+  "pct_d_accept": 0.05,
+  "window_choice": {
+   "30": 427,
+   "10": 187,
+   "5": 350,
+   "20": 270
+  },
+  "parent_topic_calls": {
+   "Intraday price movements": 211,
+   "Intraday volume movements": 40,
+   "<empty>": 1,
+   "Interday price movements": 58,
+   "Price volatility": 288,
+   "Relationship between volume and prices": 2
+  },
+  "final_pool_roots": [
+   [
+    "Div(TsStd($close, %d), $close)",
+    25
+   ],
+   [
+    "Sub(TsMean(Greater($close, Ref($close, 1)), %d), TsMean(Less($close, Ref($close, 1)), %d))",
+    9
+   ],
+   [
+    "Div(TsMax($high, %d), $close)",
+    3
+   ],
+   [
+    "Div(TsSum(GetGreater(Sub($volume, Ref($volume, 1)), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))",
+    3
+   ],
+   [
+    "Div(TsMean($close, %d), $close)",
+    3
+   ]
+  ],
+  "final_pool_n_roots": 10,
+  "final_pool_unmapped": 0,
+  "final_pool_depth_hist": {
+   "2": 17,
+   "1": 11,
+   "4": 7,
+   "0": 2,
+   "3": 12,
+   "5": 1
+  },
+  "final_pool_templates": [
+   [
+    "TsStd(Div,N)",
+    5
+   ],
+   [
+    "TsMean(Div,N)",
+    5
+   ],
+   [
+    "TsMax(TsStd,N)",
+    4
+   ],
+   [
+    "TsMax(Div,N)",
+    3
+   ],
+   [
+    "TsCorr(F,F,N)",
+    3
+   ]
+  ],
+  "final_pool_feat_share": {
+   "close": 0.56,
+   "high": 0.54,
+   "low": 0.46,
+   "open": 0.26,
+   "vwap": 0.24,
+   "volume": 0.22
+  },
+  "final_pool_op_share": {
+   "Div": 0.84,
+   "TsMean": 0.42,
+   "Sub": 0.42,
+   "TsStd": 0.28,
+   "TsMax": 0.24,
+   "Abs": 0.12,
+   "TsMinMaxDiff": 0.1,
+   "TsCorr": 0.1,
+   "Add": 0.1,
+   "TsCov": 0.1
+  },
+  "pool1_survivors_in_final": 4,
+  "final_canon": [
+   "Div(Sub(TsMax($high,10),TsMax($open,10)),Add(TsMax($high,10),TsMax($open,10)))",
+   "Div(TsMad(Div($close,$vwap),20),TsMean(Div($close,$vwap),20))",
+   "Div(TsMad(Sub($high,$low),30),TsMed(Sub($high,$low),30))",
+   "Div(TsMax($high,10),TsMax($low,10))",
+   "Div(TsMax($high,5),TsMin($low,5))",
+   "Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),10),$close)",
+   "Div(TsMinMaxDiff(Div($close,$vwap),20),TsMean(Div($close,$vwap),20))",
+   "Div(TsStd(Sub($high,$low),30),TsMean(Sub($high,$low),30))",
+   "Div(TsSum(GetGreater(Sub($high,$low),TsMean(Sub($high,$low),20)),20),Add(TsSum(GetLess(Sub($high,$low),TsMean(Sub($high,$low),20)),20),1e-06))",
+   "Div(TsSum(GetGreater(Sub($high,$low),TsMean(Sub($high,$low),30)),30),Add(TsSum(Abs(Sub(Sub($high,$low),TsMean(Sub($high,$low),30))),30),1e-06))",
+   "Div(TsSum(Mul(Sub($close,$open),$volume),20),Add(TsSum(Abs(Sub($close,$open)),20),1e-06))",
+   "Rank(TsCov(Div($close,$open),Div($high,$low),20))",
+   "Rank(TsCov(Div($high,$low),$volume,30))",
+   "Rank(TsMax(TsMinMaxDiff(Div($high,$low),30),30))",
+   "Rank(TsMinMaxDiff(Div($high,$low),30))",
+   "Sub(TsMax(Div($high,$open),10),TsMin(Div($low,$open),10))",
+   "Sub(TsMean(Greater($volume,TsMean($volume,10)),10),TsMean(Less($volume,TsMean($volume,10)),10))",
+   "TsCorr($close,$volume,20)",
+   "TsCorr($close,Log(Add($volume,1.0)),10)",
+   "TsCorr($high,$volume,10)",
+   "TsCorr($vwap,$volume,14)",
+   "TsCov(Div(Sub($close,$open),$open),Div(Sub($high,$low),$open),10)",
+   "TsCov(Div(Sub($high,$low),$close),Div($volume,TsMean($volume,20)),20)",
+   "TsCov(TsStd(Div($close,$open),5),$volume,20)",
+   "TsMax(Div($close,$vwap),10)",
+   "TsMax(Div($high,$open),20)",
+   "TsMax(Div(Abs(Sub($close,$vwap)),$vwap),10)",
+   "TsMax(TsStd(Div($close,$open),5),20)",
+   "TsMax(TsStd(Div($close,$vwap),5),20)",
+   "TsMax(TsStd(Div($high,$low),10),30)",
+   "TsMax(TsStd(Div($high,$low),5),20)",
+   "TsMean(Abs(TsDelta(Div($close,$vwap),5)),5)",
+   "TsMean(Div(Abs(Sub($close,$vwap)),$vwap),10)",
+   "TsMean(Div(Sub($close,$open),$open),10)",
+   "TsMean(Div(Sub($close,$open),$vwap),20)",
+   "TsMean(Div(Sub($close,$vwap),$vwap),10)",
+   "TsMean(Div(Sub($high,$low),$close),5)",
+   "TsMean(Less(TsDelta($close,1),TsDelta($volume,1)),10)",
+   "TsMean(SLog1p(Sub($close,$open)),20)",
+   "TsMean(TsCorr($close,$volume,10),10)",
+   "TsMean(TsMinMaxDiff(Div($close,$vwap),5),5)",
+   "TsMean(TsMinMaxDiff(Div($high,$low),10),20)",
+   "TsMean(TsStd(Div($high,$low),10),10)",
+   "TsMean(TsStd(Div(Sub($high,$low),$vwap),20),40)",
+   "TsStd(Div($close,$open),20)",
+   "TsStd(Div($close,Ref($close,1)),10)",
+   "TsStd(Div($high,$open),10)",
+   "TsStd(Div(Sub($high,$low),$close),10)",
+   "TsStd(Div(Sub($high,$low),$close),30)",
+   "TsStd(Log(Div($high,$low)),20)"
+  ]
+ },
+ "main_csi300_s0": {
+  "n_calls": 600,
+  "n_candidates": 3000,
+  "outcomes": {
+   "pool_rejected": 558,
+   "below_threshold": 2279,
+   "inserted_higher_icir": 134,
+   "inserted_lower_mutic": 2,
+   "invalid": 27
+  },
+  "parents": {
+   "distinct": 97,
+   "selected_mean": 6.185567010309279,
+   "selected_max": 17,
+   "sterile_ge3": 26,
+   "calls_on_sterile": 169,
+   "calls_on_sterile_share": 0.2816666666666667,
+   "calls_with_zero_accept": 505,
+   "worst": [
+    [
+     "TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)",
+     13,
+     0,
+     2,
+     [
+      5,
+      6,
+      7,
+      "...",
+      26,
+      33
+     ]
+    ],
+    [
+     "TsIr($volume, %d)",
+     13,
+     0,
+     2,
+     [
+      26,
+      27,
+      28,
+      "...",
+      37,
+      39
+     ]
+    ],
+    [
+     "TsCorr(Div($high, $vwap), Div($low, $vwap), 20)",
+     12,
+     0,
+     3,
+     [
+      6,
+      7,
+      8,
+      "...",
+      29,
+      40
+     ]
+    ],
+    [
+     "TsCorr(Div($high, $vwap), Div($low, $vwap), 10)",
+     11,
+     0,
+     2,
+     [
+      4,
+      5,
+      6,
+      "...",
+      24,
+      30
+     ]
+    ],
+    [
+     "TsCorr(Div($high, $open), Div($low, $open), 60)",
+     11,
+     0,
+     4,
+     [
+      11,
+      12,
+      13,
+      "...",
+      23,
+      28
+     ]
+    ]
+   ]
+  },
+  "accept_by_parent_depth": {
+   "0": [
+    225,
+    51,
+    0.227
+   ],
+   "1": [
+    725,
+    36,
+    0.05
+   ],
+   "2": [
+    880,
+    24,
+    0.027
+   ],
+   "3": [
+    600,
+    15,
+    0.025
+   ],
+   "4": [
+    270,
+    5,
+    0.019
+   ],
+   "5": [
+    125,
+    3,
+    0.024
+   ],
+   "6": [
+    125,
+    2,
+    0.016
+   ],
+   "7": [
+    50,
+    0,
+    0.0
+   ]
+  },
+  "accept_by_iter_block": {
+   "1-10": 0.101,
+   "11-20": 0.02,
+   "21-30": 0.039,
+   "31-40": 0.021
+  },
+  "below_threshold_with_abs_ic_ge_0.03_and_mut_lt_0.9": 276,
+  "below_threshold_n": 2279,
+  "accept_by_parent_icir_quartile": [
+   0.104,
+   0.041,
+   0.023,
+   0.013
+  ],
+  "reproposals": 1721,
+  "reproposals_of_rejected": 1079,
+  "copies_of_parent": 183,
+  "copies_of_trace_ancestor": 62,
+  "distinct_candidates": 1279,
+  "op_share_early": {
+   "Div": 0.753,
+   "Sub": 0.605,
+   "TsMean": 0.36,
+   "TsCorr": 0.289,
+   "Add": 0.223,
+   "TsRank": 0.141,
+   "Rank": 0.105,
+   "TsStd": 0.097,
+   "TsMaxDiff": 0.088,
+   "Less": 0.083,
+   "Abs": 0.065,
+   "Ref": 0.052,
+   "TsSum": 0.051,
+   "TsMinMaxDiff": 0.051,
+   "Greater": 0.049,
+   "GetGreater": 0.045,
+   "TsSkew": 0.043,
+   "TsMin": 0.039,
+   "TsIr": 0.035,
+   "TsDelta": 0.027,
+   "TsMad": 0.024,
+   "Mul": 0.023,
+   "TsMax": 0.017,
+   "GetLess": 0.015,
+   "TsWMA": 0.008,
+   "TsMinDiff": 0.007,
+   "TsCov": 0.007,
+   "TsMed": 0.007,
+   "Sign": 0.005,
+   "TsKurt": 0.004,
+   "SLog1p": 0.003,
+   "TsEMA": 0.001,
+   "TsRatio": 0.001,
+   "TsPctChange": 0.001
+  },
+  "op_share_late": {
+   "TsCorr": 0.607,
+   "Sub": 0.596,
+   "Div": 0.575,
+   "Add": 0.324,
+   "Rank": 0.303,
+   "TsRank": 0.231,
+   "TsMean": 0.208,
+   "Ref": 0.163,
+   "TsStd": 0.112,
+   "Log": 0.087,
+   "Mul": 0.076,
+   "TsSum": 0.073,
+   "Abs": 0.071,
+   "TsDelta": 0.065,
+   "TsCov": 0.063,
+   "TsPctChange": 0.059,
+   "TsIr": 0.051,
+   "Greater": 0.049,
+   "TsSkew": 0.04,
+   "TsMaxDiff": 0.032,
+   "TsMad": 0.031,
+   "TsEMA": 0.029,
+   "Sign": 0.02,
+   "TsMinMaxDiff": 0.016,
+   "TsMax": 0.016,
+   "SLog1p": 0.013,
+   "TsWMA": 0.013,
+   "TsMin": 0.012,
+   "TsMed": 0.012,
+   "TsKurt": 0.011,
+   "TsZScore": 0.005,
+   "TsMinDiff": 0.003,
+   "GetGreater": 0.003,
+   "TsRatio": 0.001,
+   "TsMedian": 0.001,
+   "TsVar": 0.001
+  },
+  "feat_share_early": {
+   "close": 0.652,
+   "high": 0.527,
+   "low": 0.495,
+   "open": 0.321,
+   "vwap": 0.243,
+   "volume": 0.205
+  },
+  "feat_share_late": {
+   "volume": 0.811,
+   "close": 0.78,
+   "high": 0.3,
+   "low": 0.292,
+   "open": 0.247,
+   "vwap": 0.221
+  },
+  "template_top_early": [
+   [
+    "TsCorr(Div,Div,N)",
+    141
+   ],
+   [
+    "TsMean(Div,N)",
+    136
+   ],
+   [
+    "Sub(Rank,Rank)",
+    36
+   ],
+   [
+    "TsRank(Div,N)",
+    25
+   ],
+   [
+    "Sub(TsMean,TsMean)",
+    25
+   ],
+   [
+    "Div(Sub,Add)",
+    25
+   ]
+  ],
+  "template_top_late": [
+   [
+    "Sub(Rank,Rank)",
+    210
+   ],
+   [
+    "TsMean(Div,N)",
+    62
+   ],
+   [
+    "Div(TsSum,Add)",
+    51
+   ],
+   [
+    "TsCorr(TsRank,TsRank,N)",
+    38
+   ],
+   [
+    "TsCorr(TsPctChange,TsPctChange,N)",
+    31
+   ],
+   [
+    "TsCorr(Div,F,N)",
+    30
+   ]
+  ],
+  "rolling_with_literal_window_share": 0.71,
+  "rolling_literal_accept": 0.041,
+  "pct_d_accept": 0.053,
+  "window_choice": {
+   "30": 591,
+   "5": 32,
+   "20": 189,
+   "10": 48
+  },
+  "parent_topic_calls": {
+   "Intraday price movements": 86,
+   "Intraday volume movements": 92,
+   "Interday price movements": 101,
+   "Price volatility": 121,
+   "<empty>": 136,
+   "Relationship between volume and prices": 64
+  },
+  "final_pool_roots": [
+   [
+    "Div(TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))",
+    8
+   ],
+   [
+    "Div(Sub(Less($open, $close), $low), Add(Sub($high, $low), 0.000001))",
+    8
+   ],
+   [
+    "TsCorr(Div($close, Ref($close, 1)), Log(Add(Div($volume, Ref($volume, 1)), 1.0)), %d)",
+    7
+   ],
+   [
+    "TsCorr($close, Log(Add($volume, 1.0)), %d)",
+    6
+   ],
+   [
+    "Div(TsMean(GetGreater(Sub($high, $low), GetGreater(Abs(Sub($high, Ref($close, 1))),Abs(Sub($low, Ref($close, 1))) )), %d), $close)",
+    5
+   ]
+  ],
+  "final_pool_n_roots": 12,
+  "final_pool_unmapped": 0,
+  "final_pool_depth_hist": {
+   "3": 12,
+   "4": 10,
+   "2": 16,
+   "6": 3,
+   "7": 2,
+   "1": 5,
+   "0": 1,
+   "5": 1
+  },
+  "final_pool_templates": [
+   [
+    "Sub(Rank,Rank)",
+    8
+   ],
+   [
+    "Div(TsSum,Add)",
+    6
+   ],
+   [
+    "TsCorr(Div,Div,N)",
+    5
+   ],
+   [
+    "TsMean(Div,N)",
+    4
+   ],
+   [
+    "TsCorr(F,F,N)",
+    4
+   ]
+  ],
+  "final_pool_feat_share": {
+   "volume": 0.82,
+   "close": 0.62,
+   "high": 0.3,
+   "low": 0.26,
+   "open": 0.18,
+   "vwap": 0.18
+  },
+  "final_pool_op_share": {
+   "TsCorr": 0.64,
+   "Div": 0.56,
+   "Sub": 0.48,
+   "Add": 0.28,
+   "TsMean": 0.26,
+   "Ref": 0.2,
+   "Rank": 0.18,
+   "TsStd": 0.14,
+   "Mul": 0.12,
+   "TsSum": 0.12
+  },
+  "pool1_survivors_in_final": 2,
+  "final_canon": [
+   "Div(TsMax($volume,30),Add(TsMean($volume,30),0.0001))",
+   "Div(TsStd($volume,20),TsMean($volume,20))",
+   "Div(TsStd(Div(Sub($high,$low),$open),20),Add(TsMean(Div(Sub($high,$low),$open),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($close,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(Mul(TsStd($volume,20),TsStd($close,20)),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($close,1)))),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($open,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($open,1)))),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsMean($volume,20),TsMean(Abs(Sub($vwap,Ref($vwap,1))),20)),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsStd($volume,20),TsStd($vwap,20)),1e-06))",
+   "Rank(TsCov($close,$volume,20))",
+   "Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsCorr($close,$volume,20)))",
+   "Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsMean(TsCorr($close,$volume,5),20)))",
+   "Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))",
+   "Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))",
+   "Sub(Rank(Greater($close,$open)),Rank(TsCov($close,$volume,10)))",
+   "Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))",
+   "Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,10)))",
+   "Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,20)))",
+   "TsCorr($close,$volume,30)",
+   "TsCorr($close,Log(Add($volume,1.0)),10)",
+   "TsCorr($close,TsEMA($volume,10),20)",
+   "TsCorr($volume,$close,20)",
+   "TsCorr($volume,$high,10)",
+   "TsCorr($vwap,$volume,15)",
+   "TsCorr(Div($high,$open),Div($low,$open),20)",
+   "TsCorr(Div($high,$open),Div($low,$open),60)",
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),10)",
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),20)",
+   "TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),$volume,20)",
+   "TsCorr(Div(Sub($close,TsMin($low,20)),TsMinMaxDiff($high,20)),$volume,20)",
+   "TsCorr(Div(Sub($close,TsMin($low,20)),TsMinMaxDiff($high,20)),Div($volume,TsMean($volume,20)),20)",
+   "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Div(Sub($close,Ref($close,1)),Add(Abs(Sub($close,Ref($close,1))),0.0001)),30)",
+   "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsMinDiff($close,30),30)",
+   "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsRank($close,30),30)",
+   "TsCorr(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1)),20)",
+   "TsCorr(TsDelta($close,20),TsDelta($volume,20),20)",
+   "TsCorr(TsDelta($close,5),TsDelta($volume,5),20)",
+   "TsCorr(TsDelta($vwap,5),TsDelta($volume,5),15)",
+   "TsCorr(TsEMA($close,10),TsEMA($volume,10),20)",
+   "TsCorr(TsEMA($close,20),TsEMA($volume,20),20)",
+   "TsCorr(TsPctChange($close,30),TsPctChange($volume,30),30)",
+   "TsCorr(TsRank($close,10),TsRank($volume,10),20)",
+   "TsIr($volume,20)",
+   "TsIr($volume,30)",
+   "TsMad(Div($volume,TsMean($volume,20)),20)",
+   "TsMean(Div(TsMaxDiff($high,30),Sub($high,$low)),30)",
+   "TsMean(Div(TsMaxDiff($high,30),TsMean(Sub($high,$low),30)),30)",
+   "TsMean(Div(TsStd(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),20)",
+   "TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)",
+   "TsMean(TsCorr($high,$volume,20),20)"
+  ]
+ },
+ "main_csi300_s1": {
+  "n_calls": 600,
+  "n_candidates": 3000,
+  "outcomes": {
+   "below_threshold": 2326,
+   "pool_rejected": 455,
+   "inserted_higher_icir": 129,
+   "invalid": 84,
+   "inserted_lower_mutic": 5,
+   "invalid_node": 1
+  },
+  "parents": {
+   "distinct": 96,
+   "selected_mean": 6.25,
+   "selected_max": 16,
+   "sterile_ge3": 37,
+   "calls_on_sterile": 188,
+   "calls_on_sterile_share": 0.31333333333333335,
+   "calls_with_zero_accept": 496,
+   "worst": [
+    [
+     "TsCorr(Div($high, $open), Div($low, $open), 40)",
+     8,
+     0,
+     5,
+     [
+      9,
+      10,
+      11,
+      "...",
+      29,
+      40
+     ]
+    ],
+    [
+     "Div(Sub(TsMean($high, %d), TsMean($low, %d)), Add(TsStd(Sub($high, $low), %d), 0.000001))",
+     8,
+     0,
+     3,
+     [
+      30,
+      31,
+      32,
+      "...",
+      36,
+      38
+     ]
+    ],
+    [
+     "TsCorr(Div($high, $open), Div($low, $open), 30)",
+     7,
+     0,
+     4,
+     [
+      17,
+      18,
+      19,
+      "...",
+      26,
+      29
+     ]
+    ],
+    [
+     "TsCorr(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), TsDelta($vwap, 1), 60)",
+     7,
+     0,
+     5,
+     [
+      17,
+      18,
+      19,
+      "...",
+      28,
+      38
+     ]
+    ],
+    [
+     "TsCorr(Div($high, $vwap), Div($low, $vwap), 30)",
+     7,
+     0,
+     4,
+     [
+      31,
+      32,
+      33,
+      "...",
+      36,
+      39
+     ]
+    ]
+   ]
+  },
+  "accept_by_parent_depth": {
+   "0": [
+    165,
+    41,
+    0.248
+   ],
+   "1": [
+    280,
+    26,
+    0.093
+   ],
+   "2": [
+    525,
+    19,
+    0.036
+   ],
+   "3": [
+    505,
+    10,
+    0.02
+   ],
+   "4": [
+    390,
+    10,
+    0.026
+   ],
+   "5": [
+    305,
+    7,
+    0.023
+   ],
+   "6": [
+    285,
+    11,
+    0.039
+   ],
+   "7": [
+    320,
+    8,
+    0.025
+   ],
+   "8": [
+    200,
+    2,
+    0.01
+   ],
+   "9": [
+    25,
+    0,
+    0.0
+   ]
+  },
+  "accept_by_iter_block": {
+   "1-10": 0.108,
+   "11-20": 0.032,
+   "21-30": 0.023,
+   "31-40": 0.016
+  },
+  "below_threshold_with_abs_ic_ge_0.03_and_mut_lt_0.9": 268,
+  "below_threshold_n": 2326,
+  "accept_by_parent_icir_quartile": [
+   0.109,
+   0.031,
+   0.027,
+   0.012
+  ],
+  "reproposals": 1819,
+  "reproposals_of_rejected": 1301,
+  "copies_of_parent": 149,
+  "copies_of_trace_ancestor": 154,
+  "distinct_candidates": 1181,
+  "op_share_early": {
+   "Div": 0.728,
+   "Sub": 0.584,
+   "TsCorr": 0.519,
+   "TsRank": 0.283,
+   "TsMean": 0.209,
+   "Add": 0.192,
+   "Mul": 0.147,
+   "Abs": 0.125,
+   "TsSum": 0.112,
+   "Ref": 0.093,
+   "GetGreater": 0.083,
+   "TsStd": 0.08,
+   "TsDelta": 0.057,
+   "Less": 0.052,
+   "Greater": 0.04,
+   "TsMaxDiff": 0.033,
+   "TsIr": 0.021,
+   "Rank": 0.02,
+   "TsSkew": 0.02,
+   "TsMax": 0.019,
+   "TsMinDiff": 0.019,
+   "TsPctChange": 0.017,
+   "TsMin": 0.013,
+   "TsMinMaxDiff": 0.012,
+   "SLog1p": 0.011,
+   "TsMad": 0.009,
+   "GetLess": 0.008,
+   "TsCov": 0.007,
+   "TsMed": 0.007,
+   "Sign": 0.004,
+   "TsWMA": 0.004,
+   "TsZScore": 0.003,
+   "TsMedian": 0.001
+  },
+  "op_share_late": {
+   "Div": 0.941,
+   "TsCorr": 0.891,
+   "Sub": 0.443,
+   "TsDelta": 0.427,
+   "Add": 0.316,
+   "TsRank": 0.1,
+   "TsMean": 0.088,
+   "TsStd": 0.047,
+   "TsSum": 0.037,
+   "TsPctChange": 0.032,
+   "TsMad": 0.016,
+   "TsSkew": 0.016,
+   "TsMaxDiff": 0.013,
+   "TsIr": 0.013,
+   "TsRatio": 0.012,
+   "TsMax": 0.012,
+   "Abs": 0.011,
+   "TsMinMaxDiff": 0.009,
+   "TsMinDiff": 0.009,
+   "TsMin": 0.008,
+   "GetGreater": 0.004,
+   "Ref": 0.004,
+   "Mul": 0.004,
+   "TsZScore": 0.003,
+   "TsMed": 0.003,
+   "SLog1p": 0.001,
+   "TsCov": 0.001,
+   "TsWMA": 0.001
+  },
+  "feat_share_early": {
+   "close": 0.639,
+   "high": 0.515,
+   "low": 0.477,
+   "open": 0.388,
+   "vwap": 0.291,
+   "volume": 0.231
+  },
+  "feat_share_late": {
+   "high": 0.956,
+   "low": 0.947,
+   "vwap": 0.573,
+   "close": 0.465,
+   "open": 0.424,
+   "volume": 0.021
+  },
+  "template_top_early": [
+   [
+    "TsCorr(Div,Div,N)",
+    187
+   ],
+   [
+    "Sub(Mul,N)",
+    94
+   ],
+   [
+    "Div(Sub,Add)",
+    78
+   ],
+   [
+    "TsCorr(TsRank,TsRank,N)",
+    32
+   ],
+   [
+    "TsRank(Div,N)",
+    21
+   ],
+   [
+    "TsMean(Less,N)",
+    19
+   ]
+  ],
+  "template_top_late": [
+   [
+    "TsCorr(TsDelta,TsDelta,N)",
+    304
+   ],
+   [
+    "TsCorr(Div,Div,N)",
+    207
+   ],
+   [
+    "TsCorr(TsRank,TsRank,N)",
+    62
+   ],
+   [
+    "Div(Sub,Add)",
+    34
+   ],
+   [
+    "Div(TsSum,Add)",
+    25
+   ],
+   [
+    "TsCorr(TsPctChange,TsPctChange,N)",
+    21
+   ]
+  ],
+  "rolling_with_literal_window_share": 0.779,
+  "rolling_literal_accept": 0.036,
+  "pct_d_accept": 0.073,
+  "window_choice": {
+   "30": 525,
+   "5": 52,
+   "10": 7,
+   "20": 73
+  },
+  "parent_topic_calls": {
+   "Intraday price movements": 273,
+   "Intraday volume movements": 11,
+   "Interday price movements": 298,
+   "Price volatility": 17,
+   "<empty>": 1
+  },
+  "final_pool_roots": [
+   [
+    "Div($high, $close)",
+    27
+   ],
+   [
+    "Div(TsStd(Mul(Abs(Sub(Div($close, Ref($close, 1)), 1.0)), $volume), %d), Add(TsMean(Mul(Abs(Sub(Div($close, Ref($close, 1)), 1.0)), $volume), %d), 0.000001))",
+    16
+   ],
+   [
+    "Div(Sub(TsSum(GetGreater(Sub($close, Ref($close, 1)), 0.0), %d), TsSum(GetGreater(Sub(Ref($close, 1), $close), 0.0), %d)), Add(TsSum(Abs(Sub($close, Ref($close, 1))), %d), 0.000001))",
+    3
+   ],
+   [
+    "Div(TsSum(GetGreater(Sub($volume, Ref($volume, 1)), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))",
+    2
+   ],
+   [
+    "Div(Sub(TsSum(GetGreater(Sub($volume, Ref($volume, 1)), 0.0), %d), TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d)), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))",
+    1
+   ]
+  ],
+  "final_pool_n_roots": 5,
+  "final_pool_unmapped": 1,
+  "final_pool_depth_hist": {
+   "7": 11,
+   "4": 8,
+   "8": 8,
+   "6": 6,
+   "3": 4,
+   "9": 2,
+   "5": 6,
+   "2": 2,
+   "1": 2
+  },
+  "final_pool_templates": [
+   [
+    "TsCorr(Div,Div,N)",
+    16
+   ],
+   [
+    "TsCorr(TsDelta,TsDelta,N)",
+    14
+   ],
+   [
+    "TsCorr(Div,TsDelta,N)",
+    4
+   ],
+   [
+    "TsCorr(TsPctChange,TsPctChange,N)",
+    3
+   ],
+   [
+    "Div(Sub,Add)",
+    3
+   ]
+  ],
+  "final_pool_feat_share": {
+   "high": 0.9,
+   "low": 0.9,
+   "vwap": 0.5,
+   "open": 0.5,
+   "close": 0.48,
+   "volume": 0.12
+  },
+  "final_pool_op_share": {
+   "Div": 0.88,
+   "TsCorr": 0.88,
+   "Sub": 0.44,
+   "Add": 0.42,
+   "TsDelta": 0.4,
+   "TsMean": 0.12,
+   "TsStd": 0.08,
+   "TsPctChange": 0.06,
+   "TsMaxDiff": 0.04,
+   "TsMinDiff": 0.04
+  },
+  "pool1_survivors_in_final": 3,
+  "final_canon": [
+   "Div(Sub(TsMax($volume,10),TsMin($volume,10)),Add(TsMean($volume,10),1e-06))",
+   "Div(Sub(TsMax(Div(Sub($close,$low),Add(Sub($high,$low),1e-06)),30),TsMin(Div(Sub($close,$low),Add(Sub($high,$low),1e-06)),30)),Add(TsMean(Div(Sub($close,$low),Add(Sub($high,$low),1e-06)),30),1e-06))",
+   "Div(Sub(TsMean($high,30),TsMean($low,30)),Add(TsStd(Sub($high,$low),30),1e-06))",
+   "Div(TsStd($volume,30),Add(TsMean($volume,30),1e-06))",
+   "Div(TsStd(Div(Sub($high,$low),$close),20),TsMean(Div(Sub($high,$low),$close),20))",
+   "Div(TsSum(Sub($close,TsMean($close,30)),30),Add(TsStd($close,30),1e-06))",
+   "TsCorr($close,Log(Add($volume,1.0)),10)",
+   "TsCorr($volume,$close,30)",
+   "TsCorr(Div($high,$open),Div($low,$open),20)",
+   "TsCorr(Div($high,$open),Div($low,$open),30)",
+   "TsCorr(Div($high,$open),Div($low,$open),40)",
+   "TsCorr(Div($high,$open),Div($low,$open),60)",
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),10)",
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),20)",
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),30)",
+   "TsCorr(Div(Sub($close,$open),$vwap),Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),20)",
+   "TsCorr(Div(Sub($close,$open),$vwap),TsRank(Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),20),20)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($close,$open),$vwap),20)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($close,$open),$vwap),60)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$low),Add(Sub($high,$low),0.0001)),20)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$low),Add(Sub($high,$low),0.0001)),30)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),20)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),30)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),40)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),60)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsDelta($vwap,1),20)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsDelta($vwap,1),40)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsDelta($vwap,1),60)",
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsRank(TsDelta($vwap,1),20),20)",
+   "TsCorr(Div(Sub($close,$open),Sub($high,$low)),TsDelta($volume,1),20)",
+   "TsCorr(TsDelta($high,5),TsDelta($low,5),20)",
+   "TsCorr(TsDelta(Div($high,$close),10),TsDelta(Div($low,$close),10),30)",
+   "TsCorr(TsDelta(Div($high,$close),10),TsDelta(Div($low,$close),10),60)",
+   "TsCorr(TsDelta(Div($high,$open),10),TsDelta(Div($low,$open),10),30)",
+   "TsCorr(TsDelta(Div($high,$open),10),TsDelta(Div($low,$open),10),40)",
+   "TsCorr(TsDelta(Div($high,$open),10),TsDelta(Div($low,$open),10),60)",
+   "TsCorr(TsDelta(Div($high,$open),5),TsDelta(Div($low,$open),5),30)",
+   "TsCorr(TsDelta(Div($high,$vwap),10),TsDelta(Div($low,$vwap),10),20)",
+   "TsCorr(TsDelta(Div($high,$vwap),10),TsDelta(Div($low,$vwap),10),30)",
+   "TsCorr(TsDelta(Div($high,$vwap),10),TsDelta(Div($low,$vwap),10),60)",
+   "TsCorr(TsDelta(Div($high,$vwap),20),TsDelta(Div($low,$vwap),20),20)",
+   "TsCorr(TsDelta(Div($high,$vwap),5),TsDelta(Div($low,$vwap),5),20)",
+   "TsCorr(TsDelta(Div($high,$vwap),5),TsDelta(Div($low,$vwap),5),30)",
+   "TsCorr(TsDelta(Div(Sub($high,$open),$close),10),TsDelta(Div(Sub($open,$low),$close),10),20)",
+   "TsCorr(TsIr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),20),TsIr(TsDelta($volume,1),20),20)",
+   "TsCorr(TsMaxDiff($high,10),TsMinDiff($low,10),30)",
+   "TsCorr(TsMaxDiff($high,10),TsMinDiff($low,10),60)",
+   "TsCorr(TsPctChange($high,5),TsPctChange($low,5),20)",
+   "TsCorr(TsPctChange(Div($high,$vwap),20),TsPctChange(Div($low,$vwap),20),20)",
+   "TsCorr(TsPctChange(Div($high,$vwap),5),TsPctChange(Div($low,$vwap),5),20)"
+  ]
+ },
+ "main_csi300_s2": {
+  "n_calls": 600,
+  "n_candidates": 3000,
+  "outcomes": {
+   "below_threshold": 2126,
+   "inserted_higher_icir": 160,
+   "pool_rejected": 668,
+   "invalid": 41,
+   "inserted_lower_mutic": 5
+  },
+  "parents": {
+   "distinct": 125,
+   "selected_mean": 4.8,
+   "selected_max": 16,
+   "sterile_ge3": 30,
+   "calls_on_sterile": 132,
+   "calls_on_sterile_share": 0.22,
+   "calls_with_zero_accept": 478,
+   "worst": [
+    [
+     "TsMad(Div(Sub($vwap, $low), Add(Sub($high, $low), 0.0001)), %d)",
+     11,
+     0,
+     5,
+     [
+      10,
+      11,
+      12,
+      "...",
+      21,
+      27
+     ]
+    ],
+    [
+     "TsCorr(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), Div(Sub($vwap, $open), Add(Sub($high, $low), 0.0001)), %d)",
+     9,
+     0,
+     5,
+     [
+      13,
+      14,
+      15,
+      "...",
+      20,
+      21
+     ]
+    ],
+    [
+     "TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, 10), 20)",
+     9,
+     0,
+     4,
+     [
+      28,
+      29,
+      30,
+      "...",
+      35,
+      36
+     ]
+    ],
+    [
+     "Div(TsStd(Div(Sub($high, $low), $open), 20), Add(TsMean(Div(Sub($high, $low), $open), 20), 0.000001))",
+     6,
+     0,
+     2,
+     [
+      26,
+      27,
+      28,
+      "...",
+      34,
+      40
+     ]
+    ],
+    [
+     "Div(Sub(TsSum(GetGreater(Sub($close, Ref($close, 1)), 0.0), %d), TsSum(GetGreater(Sub(Ref($close, 1), $close), 0.0), %d)), Add(TsSum(Sub($high, $low), %d), 0.0001))",
+     5,
+     0,
+     1,
+     [
+      3,
+      4,
+      5,
+      "...",
+      6,
+      7
+     ]
+    ]
+   ]
+  },
+  "accept_by_parent_depth": {
+   "0": [
+    275,
+    52,
+    0.189
+   ],
+   "1": [
+    740,
+    47,
+    0.064
+   ],
+   "2": [
+    910,
+    35,
+    0.038
+   ],
+   "3": [
+    610,
+    17,
+    0.028
+   ],
+   "4": [
+    265,
+    6,
+    0.023
+   ],
+   "5": [
+    170,
+    5,
+    0.029
+   ],
+   "6": [
+    30,
+    3,
+    0.1
+   ]
+  },
+  "accept_by_iter_block": {
+   "1-10": 0.119,
+   "11-20": 0.044,
+   "21-30": 0.043,
+   "31-40": 0.015
+  },
+  "below_threshold_with_abs_ic_ge_0.03_and_mut_lt_0.9": 330,
+  "below_threshold_n": 2126,
+  "accept_by_parent_icir_quartile": [
+   0.109,
+   0.047,
+   0.049,
+   0.015
+  ],
+  "reproposals": 1718,
+  "reproposals_of_rejected": 1213,
+  "copies_of_parent": 80,
+  "copies_of_trace_ancestor": 45,
+  "distinct_candidates": 1282,
+  "op_share_early": {
+   "Div": 0.649,
+   "Sub": 0.612,
+   "Add": 0.409,
+   "TsMean": 0.368,
+   "TsCorr": 0.16,
+   "TsStd": 0.135,
+   "TsRank": 0.124,
+   "Less": 0.121,
+   "Abs": 0.121,
+   "TsSum": 0.116,
+   "GetGreater": 0.111,
+   "Ref": 0.099,
+   "TsMaxDiff": 0.075,
+   "Greater": 0.068,
+   "TsSkew": 0.067,
+   "TsMinMaxDiff": 0.045,
+   "Rank": 0.044,
+   "TsMax": 0.04,
+   "TsDelta": 0.037,
+   "TsMad": 0.037,
+   "TsIr": 0.036,
+   "TsMin": 0.025,
+   "TsCov": 0.024,
+   "Mul": 0.023,
+   "TsPctChange": 0.021,
+   "TsWMA": 0.011,
+   "GetLess": 0.009,
+   "TsMinDiff": 0.009,
+   "TsMed": 0.007,
+   "TsRatio": 0.003,
+   "Sign": 0.003,
+   "Pow": 0.001,
+   "SLog1p": 0.001,
+   "TsZScore": 0.001,
+   "TsEMA": 0.001,
+   "Log": 0.001
+  },
+  "op_share_late": {
+   "TsCorr": 0.883,
+   "Div": 0.447,
+   "Sub": 0.267,
+   "Add": 0.265,
+   "Ref": 0.244,
+   "Log": 0.232,
+   "TsMean": 0.209,
+   "TsDelta": 0.159,
+   "TsRank": 0.132,
+   "TsStd": 0.109,
+   "TsPctChange": 0.101,
+   "Greater": 0.052,
+   "SLog1p": 0.043,
+   "TsCov": 0.035,
+   "TsSkew": 0.029,
+   "TsIr": 0.025,
+   "TsMax": 0.017,
+   "TsMinDiff": 0.015,
+   "TsMad": 0.015,
+   "Rank": 0.012,
+   "Abs": 0.011,
+   "TsMaxDiff": 0.011,
+   "TsZScore": 0.009,
+   "TsMin": 0.008,
+   "TsVar": 0.004,
+   "TsWMA": 0.004,
+   "Sign": 0.004,
+   "TsMed": 0.003,
+   "TsEMA": 0.003,
+   "TsRange": 0.001,
+   "TsQuantile": 0.001,
+   "TsMinMaxDiff": 0.001,
+   "TsSum": 0.001,
+   "GetGreater": 0.001
+  },
+  "feat_share_early": {
+   "close": 0.776,
+   "high": 0.395,
+   "low": 0.328,
+   "volume": 0.261,
+   "vwap": 0.181,
+   "open": 0.135
+  },
+  "feat_share_late": {
+   "volume": 0.868,
+   "close": 0.752,
+   "vwap": 0.207,
+   "high": 0.149,
+   "low": 0.133,
+   "open": 0.08
+  },
+  "template_top_early": [
+   [
+    "Div(Sub,Add)",
+    83
+   ],
+   [
+    "Sub(TsMean,TsMean)",
+    49
+   ],
+   [
+    "Div(TsSum,Add)",
+    43
+   ],
+   [
+    "Div(TsMean,F)",
+    41
+   ],
+   [
+    "TsMean(Less,N)",
+    39
+   ],
+   [
+    "TsRank(TsCorr,N)",
+    34
+   ]
+  ],
+  "template_top_late": [
+   [
+    "TsCorr(Log,Log,N)",
+    123
+   ],
+   [
+    "TsCorr(Div,Div,N)",
+    83
+   ],
+   [
+    "TsCorr(TsDelta,TsDelta,N)",
+    72
+   ],
+   [
+    "TsCorr(TsRank,TsRank,N)",
+    63
+   ],
+   [
+    "TsCorr(TsPctChange,TsPctChange,N)",
+    52
+   ],
+   [
+    "TsCorr(SLog1p,SLog1p,N)",
+    27
+   ]
+  ],
+  "rolling_with_literal_window_share": 0.579,
+  "rolling_literal_accept": 0.056,
+  "pct_d_accept": 0.053,
+  "window_choice": {
+   "30": 860,
+   "5": 100,
+   "10": 42,
+   "20": 248
+  },
+  "parent_topic_calls": {
+   "Intraday price movements": 227,
+   "Intraday volume movements": 60,
+   "Interday price movements": 24,
+   "Price volatility": 98,
+   "<empty>": 7,
+   "Relationship between volume and prices": 184
+  },
+  "final_pool_roots": [
+   [
+    "TsCorr(Div($close, Ref($close, 1)), Log(Add(Div($volume, Ref($volume, 1)), 1.0)), %d)",
+    23
+   ],
+   [
+    "Sub(TsMean(Greater($close, Ref($close, 1)), %d), TsMean(Less($close, Ref($close, 1)), %d))",
+    8
+   ],
+   [
+    "Div(TsSum(GetGreater(Sub($volume, Ref($volume, 1)), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))",
+    5
+   ],
+   [
+    "Div(TsStd($close, %d), $close)",
+    4
+   ],
+   [
+    "TsCorr($close, Log(Add($volume, 1.0)), %d)",
+    3
+   ]
+  ],
+  "final_pool_n_roots": 11,
+  "final_pool_unmapped": 0,
+  "final_pool_depth_hist": {
+   "2": 15,
+   "4": 11,
+   "3": 16,
+   "1": 5,
+   "0": 1,
+   "5": 1,
+   "7": 1
+  },
+  "final_pool_templates": [
+   [
+    "TsCorr(Log,Log,N)",
+    7
+   ],
+   [
+    "TsCorr(Div,Div,N)",
+    6
+   ],
+   [
+    "TsCorr(TsDelta,TsDelta,N)",
+    5
+   ],
+   [
+    "TsCorr(TsPctChange,TsPctChange,N)",
+    3
+   ],
+   [
+    "Div(TsStd,TsMean)",
+    3
+   ]
+  ],
+  "final_pool_feat_share": {
+   "volume": 0.88,
+   "close": 0.68,
+   "high": 0.16,
+   "vwap": 0.16,
+   "low": 0.14,
+   "open": 0.06
+  },
+  "final_pool_op_share": {
+   "TsCorr": 0.76,
+   "Div": 0.5,
+   "TsMean": 0.32,
+   "Add": 0.26,
+   "Sub": 0.24,
+   "Ref": 0.2,
+   "Log": 0.2,
+   "TsDelta": 0.18,
+   "TsStd": 0.16,
+   "Greater": 0.06
+  },
+  "pool1_survivors_in_final": 4,
+  "final_canon": [
+   "Div(Sub(TsMax($volume,30),TsMin($volume,30)),TsMean($volume,30))",
+   "Div(TsMad(Sub($high,$low),30),TsMean(Sub($high,$low),30))",
+   "Div(TsMax($volume,20),Add(TsMean($volume,20),0.0001))",
+   "Div(TsStd($volume,20),TsMean($volume,20))",
+   "Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30))",
+   "Div(TsStd(Div(Sub($high,$low),$open),20),Add(TsMean(Div(Sub($high,$low),$open),20),1e-06))",
+   "Div(TsStd(Sub($close,$vwap),30),TsMean(Sub($high,$low),30))",
+   "Div(TsSum(Mul(TsDelta($volume,1),Sign(TsDelta($close,1))),20),Add(TsSum(Abs(TsDelta($volume,1)),20),1e-06))",
+   "Rank(TsCov($close,$volume,30))",
+   "TsCorr($close,$volume,20)",
+   "TsCorr($close,$volume,30)",
+   "TsCorr($close,Log(Add($volume,1.0)),10)",
+   "TsCorr(Div(Sub($close,TsMean($close,10)),TsStd($close,10)),Div(Sub($volume,TsMean($volume,10)),TsStd($volume,10)),20)",
+   "TsCorr(Div(Sub($close,TsMean($close,10)),TsStd($close,10)),Div(Sub($volume,TsMean($volume,10)),TsStd($volume,10)),30)",
+   "TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),Div(Sub($volume,TsMean($volume,20)),TsStd($volume,20)),20)",
+   "TsCorr(Div(Sub($close,TsMean($close,5)),TsStd($close,5)),Div(Sub($volume,TsMean($volume,5)),TsStd($volume,5)),20)",
+   "TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),60)",
+   "TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($vwap,$low),$vwap),20)",
+   "TsCorr(Greater($close,$open),$volume,10)",
+   "TsCorr(Greater($close,TsMean($close,20)),$volume,20)",
+   "TsCorr(Greater($close,TsMean($close,20)),TsMean($volume,20),20)",
+   "TsCorr(Log(Add(Div($close,Ref($close,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),60)",
+   "TsCorr(Log(Add(Div($high,Ref($close,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),20)",
+   "TsCorr(Log(Add(Div($high,Ref($high,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),20)",
+   "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Log(Add(Div($vwap,Ref($vwap,1)),1.0)),30)",
+   "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsRank($close,10),20)",
+   "TsCorr(Log(Add(Div($vwap,Ref($vwap,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),20)",
+   "TsCorr(Log(Add(Div($vwap,Ref($vwap,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),60)",
+   "TsCorr(Log(Add(Div(TsMean($close,5),Ref(TsMean($close,5),1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),60)",
+   "TsCorr(SLog1p(Div($volume,TsMean($volume,20))),SLog1p(Div($vwap,TsMean($vwap,20))),20)",
+   "TsCorr(SLog1p(TsDelta($close,5)),SLog1p(TsDelta($volume,5)),20)",
+   "TsCorr(Sub(Div($close,Ref($close,5)),1.0),Sub(Div($volume,Ref($volume,5)),1.0),20)",
+   "TsCorr(TsDelta($close,1),TsDelta($volume,1),30)",
+   "TsCorr(TsDelta($close,10),TsDelta($volume,10),10)",
+   "TsCorr(TsDelta($close,20),TsDelta($volume,20),20)",
+   "TsCorr(TsDelta($close,30),$volume,30)",
+   "TsCorr(TsDelta($close,5),TsDelta($volume,5),10)",
+   "TsCorr(TsDelta($volume,5),TsDelta($vwap,5),15)",
+   "TsCorr(TsEMA($close,10),TsEMA($volume,10),20)",
+   "TsCorr(TsEMA($close,20),TsEMA($volume,20),20)",
+   "TsCorr(TsMaxDiff($close,30),$volume,30)",
+   "TsCorr(TsMinDiff($close,30),$volume,30)",
+   "TsCorr(TsPctChange($close,10),TsPctChange($volume,10),20)",
+   "TsCorr(TsPctChange($close,20),TsPctChange($volume,20),60)",
+   "TsCorr(TsPctChange($close,30),TsPctChange($volume,30),30)",
+   "TsCorr(TsRank($close,5),TsRank($volume,5),20)",
+   "TsCov(Log(Add(Div($vwap,Ref($vwap,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),20)",
+   "TsCov(TsDelta($volume,1),TsDelta($low,1),20)",
+   "TsIr($volume,20)",
+   "TsMean(TsCorr($close,$volume,20),20)"
+  ]
+ },
+ "main_csi500_s0": {
+  "n_calls": 600,
+  "n_candidates": 3000,
+  "outcomes": {
+   "below_threshold": 2170,
+   "pool_rejected": 643,
+   "inserted_higher_icir": 157,
+   "invalid": 22,
+   "invalid_node": 5,
+   "inserted_lower_mutic": 3
+  },
+  "parents": {
+   "distinct": 119,
+   "selected_mean": 5.042016806722689,
+   "selected_max": 19,
+   "sterile_ge3": 36,
+   "calls_on_sterile": 166,
+   "calls_on_sterile_share": 0.27666666666666667,
+   "calls_with_zero_accept": 481,
+   "worst": [
+    [
+     "Div(TsMean(TsMaxDiff($high, %d), %d), TsStd($close, %d))",
+     11,
+     0,
+     2,
+     [
+      8,
+      9,
+      10,
+      "...",
+      18,
+      21
+     ]
+    ],
+    [
+     "Div(TsMean(TsMaxDiff($high, %d), %d), $close)",
+     10,
+     0,
+     1,
+     [
+      4,
+      5,
+      6,
+      "...",
+      16,
+      18
+     ]
+    ],
+    [
+     "TsMean(TsIr(Div(Sub($high, $low), TsMean($close, %d)), %d), %d)",
+     10,
+     0,
+     4,
+     [
+      24,
+      25,
+      26,
+      "...",
+      32,
+      33
+     ]
+    ],
+    [
+     "TsStd(Div(Sub($high, $low), $close), 20)",
+     7,
+     0,
+     1,
+     [
+      17,
+      18,
+      19,
+      "...",
+      30,
+      38
+     ]
+    ],
+    [
+     "TsMean(Div(Sub($close, $vwap), $vwap), 10)",
+     6,
+     0,
+     2,
+     [
+      9,
+      10,
+      11,
+      "...",
+      23,
+      27
+     ]
+    ]
+   ]
+  },
+  "accept_by_parent_depth": {
+   "0": [
+    260,
+    59,
+    0.227
+   ],
+   "1": [
+    845,
+    43,
+    0.051
+   ],
+   "2": [
+    805,
+    24,
+    0.03
+   ],
+   "3": [
+    675,
+    23,
+    0.034
+   ],
+   "4": [
+    350,
+    10,
+    0.029
+   ],
+   "5": [
+    50,
+    1,
+    0.02
+   ],
+   "6": [
+    15,
+    0,
+    0.0
+   ]
+  },
+  "accept_by_iter_block": {
+   "1-10": 0.117,
+   "11-20": 0.036,
+   "21-30": 0.024,
+   "31-40": 0.036
+  },
+  "below_threshold_with_abs_ic_ge_0.03_and_mut_lt_0.9": 111,
+  "below_threshold_n": 2170,
+  "accept_by_parent_icir_quartile": [
+   0.109,
+   0.041,
+   0.039,
+   0.024
+  ],
+  "reproposals": 1669,
+  "reproposals_of_rejected": 1202,
+  "copies_of_parent": 100,
+  "copies_of_trace_ancestor": 76,
+  "distinct_candidates": 1331,
+  "op_share_early": {
+   "Div": 0.793,
+   "Sub": 0.559,
+   "TsMean": 0.383,
+   "TsCorr": 0.201,
+   "TsStd": 0.179,
+   "Add": 0.152,
+   "Ref": 0.137,
+   "Abs": 0.113,
+   "TsMaxDiff": 0.095,
+   "TsMax": 0.088,
+   "TsRank": 0.085,
+   "Less": 0.064,
+   "TsMin": 0.061,
+   "TsSum": 0.055,
+   "TsMinMaxDiff": 0.055,
+   "GetGreater": 0.052,
+   "Greater": 0.045,
+   "TsSkew": 0.033,
+   "TsDelta": 0.028,
+   "Mul": 0.027,
+   "TsMad": 0.025,
+   "TsMinDiff": 0.025,
+   "Rank": 0.024,
+   "TsIr": 0.019,
+   "TsPctChange": 0.016,
+   "TsMed": 0.011,
+   "GetLess": 0.007,
+   "TsCov": 0.007,
+   "TsKurt": 0.005,
+   "Sign": 0.004,
+   "Log": 0.003,
+   "TsEMA": 0.001,
+   "TsVar": 0.001,
+   "TsWMA": 0.001,
+   "SLog1p": 0.001
+  },
+  "op_share_late": {
+   "Div": 0.632,
+   "Sub": 0.568,
+   "TsCorr": 0.299,
+   "Add": 0.299,
+   "TsMean": 0.257,
+   "Mul": 0.213,
+   "TsCov": 0.196,
+   "Ref": 0.185,
+   "TsSum": 0.172,
+   "Abs": 0.168,
+   "TsStd": 0.141,
+   "TsDelta": 0.111,
+   "TsRank": 0.06,
+   "Sign": 0.057,
+   "TsSkew": 0.044,
+   "TsMaxDiff": 0.043,
+   "TsPctChange": 0.043,
+   "TsIr": 0.033,
+   "TsMad": 0.031,
+   "Log": 0.028,
+   "TsMax": 0.024,
+   "TsMin": 0.021,
+   "GetGreater": 0.017,
+   "TsMinMaxDiff": 0.016,
+   "Rank": 0.015,
+   "TsMed": 0.015,
+   "Less": 0.012,
+   "TsKurt": 0.011,
+   "TsMinDiff": 0.007,
+   "Greater": 0.007,
+   "TsEMA": 0.005,
+   "TsVar": 0.003,
+   "TsRatio": 0.001,
+   "SLog1p": 0.001,
+   "TsWMA": 0.001
+  },
+  "feat_share_early": {
+   "close": 0.697,
+   "high": 0.499,
+   "low": 0.404,
+   "open": 0.287,
+   "vwap": 0.149,
+   "volume": 0.123
+  },
+  "feat_share_late": {
+   "volume": 0.619,
+   "high": 0.617,
+   "close": 0.475,
+   "low": 0.392,
+   "open": 0.197,
+   "vwap": 0.149
+  },
+  "template_top_early": [
+   [
+    "TsCorr(Div,Div,N)",
+    63
+   ],
+   [
+    "Div(Sub,Add)",
+    55
+   ],
+   [
+    "Div(TsMean,TsMean)",
+    55
+   ],
+   [
+    "TsCorr(F,F,N)",
+    45
+   ],
+   [
+    "Div(TsStd,TsMean)",
+    32
+   ],
+   [
+    "TsMean(Div,N)",
+    31
+   ]
+  ],
+  "template_top_late": [
+   [
+    "Div(TsSum,Add)",
+    108
+   ],
+   [
+    "TsCorr(F,F,N)",
+    54
+   ],
+   [
+    "TsCorr(Div,Div,N)",
+    41
+   ],
+   [
+    "Div(TsStd,Add)",
+    38
+   ],
+   [
+    "Div(Sub,Add)",
+    37
+   ],
+   [
+    "TsCov(Div,Div,N)",
+    35
+   ]
+  ],
+  "rolling_with_literal_window_share": 0.634,
+  "rolling_literal_accept": 0.05,
+  "pct_d_accept": 0.06,
+  "window_choice": {
+   "30": 417,
+   "10": 213,
+   "5": 147,
+   "20": 308
+  },
+  "parent_topic_calls": {
+   "Intraday price movements": 82,
+   "Intraday volume movements": 97,
+   "Interday price movements": 204,
+   "<empty>": 1,
+   "Price volatility": 194,
+   "Relationship between volume and prices": 22
+  },
+  "final_pool_roots": [
+   [
+    "Div(Sub(Less($open, $close), $low), $open)",
+    20
+   ],
+   [
+    "Div(Sub(TsSum(GetGreater(Sub($volume, Ref($volume, 1)), 0.0), %d), TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d)), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))",
+    7
+   ],
+   [
+    "Div(Sub($high, $low), $open)",
+    5
+   ],
+   [
+    "Div(TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))",
+    5
+   ],
+   [
+    "Div(TsMean(GetGreater(Sub($high, $low), GetGreater(Abs(Sub($high, Ref($close, 1))),Abs(Sub($low, Ref($close, 1))) )), %d), $close)",
+    3
+   ]
+  ],
+  "final_pool_n_roots": 13,
+  "final_pool_unmapped": 0,
+  "final_pool_depth_hist": {
+   "1": 9,
+   "5": 5,
+   "4": 13,
+   "2": 10,
+   "3": 9,
+   "6": 3,
+   "0": 1
+  },
+  "final_pool_templates": [
+   [
+    "Div(TsSum,Add)",
+    7
+   ],
+   [
+    "Div(TsStd,Add)",
+    5
+   ],
+   [
+    "TsCorr(F,F,N)",
+    3
+   ],
+   [
+    "TsCov(Div,Div,N)",
+    3
+   ],
+   [
+    "TsCov(TsDelta,TsDelta,N)",
+    3
+   ]
+  ],
+  "final_pool_feat_share": {
+   "volume": 0.8,
+   "high": 0.62,
+   "close": 0.34,
+   "low": 0.26,
+   "open": 0.12,
+   "vwap": 0.08
+  },
+  "final_pool_op_share": {
+   "Div": 0.48,
+   "Sub": 0.42,
+   "TsCov": 0.4,
+   "Add": 0.3,
+   "TsCorr": 0.22,
+   "TsStd": 0.22,
+   "Mul": 0.18,
+   "TsMean": 0.18,
+   "TsDelta": 0.16,
+   "Ref": 0.16
+  },
+  "pool1_survivors_in_final": 3,
+  "final_canon": [
+   "Div(TsCov($high,$volume,10),Add(TsStd($high,10),0.0001))",
+   "Div(TsCov($high,$volume,5),Add(TsStd($high,5),0.0001))",
+   "Div(TsStd($volume,10),TsMean($volume,10))",
+   "Div(TsStd($volume,20),Add(TsMean($volume,20),0.0001))",
+   "Div(TsStd($volume,30),Add(TsMean($volume,30),1e-06))",
+   "Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),30),Add(TsMean(Mul(Sub(Div($high,$low),1.0),$volume),30),0.0001))",
+   "Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),30),Add(TsMed(Mul(Sub(Div($high,$low),1.0),$volume),30),0.0001))",
+   "Div(TsStd(Sub($high,$low),20),Add(TsMean(Sub($high,$low),20),0.0001))",
+   "Div(TsStd(Sub($high,$low),30),TsMean($close,30))",
+   "Div(TsSum(Mul(Sub($close,$open),$volume),10),Add(TsSum(Abs(Sub($close,$open)),10),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($vwap,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($high,Ref($high,1)))),30),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),30),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($vwap,Ref($vwap,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),10),Add(TsSum(Abs(Sub($close,Ref($close,1))),10),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),10),Add(TsSum(Abs(Sub($vwap,Ref($vwap,1))),10),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Abs(Sub($vwap,Ref($vwap,1))),20),1e-06))",
+   "Rank(TsCorr($high,$volume,5))",
+   "Rank(TsCov($close,$volume,10))",
+   "Rank(TsCov($high,$volume,5))",
+   "Sub(TsCorr(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1)),30),TsCorr(Sub($volume,Ref($volume,1)),Abs(Sub($close,Ref($close,1))),30))",
+   "Sub(TsMax($volume,10),TsMin($volume,10))",
+   "Sub(TsMean($volume,20),TsMed($volume,20))",
+   "TsCorr($close,$volume,20)",
+   "TsCorr($close,Log(Add($volume,1.0)),10)",
+   "TsCorr($high,$volume,10)",
+   "TsCorr($volume,$close,30)",
+   "TsCorr(Div($high,$open),Div($low,$open),20)",
+   "TsCorr(Div($high,$open),Div($low,$open),60)",
+   "TsCorr(Sub($high,$low),$close,20)",
+   "TsCorr(TsDelta($close,20),TsDelta($volume,20),20)",
+   "TsCorr(TsDelta($high,5),TsDelta($volume,5),10)",
+   "TsCov($high,$volume,10)",
+   "TsCov($high,$volume,5)",
+   "TsCov(Div(Sub($close,$open),$open),Div(Sub($high,$low),$open),10)",
+   "TsCov(Div(Sub($close,$open),$open),Div(Sub($high,$low),$open),20)",
+   "TsCov(Div(Sub($high,$open),$open),Div(Sub($close,$low),$low),60)",
+   "TsCov(Sub($high,$low),$volume,10)",
+   "TsCov(TsDelta($high,1),TsDelta($volume,1),10)",
+   "TsCov(TsDelta($high,1),TsDelta($volume,1),5)",
+   "TsCov(TsDelta($high,10),$volume,10)",
+   "TsCov(TsDelta($high,5),$volume,10)",
+   "TsCov(TsDelta($high,5),TsDelta($volume,5),10)",
+   "TsCov(TsPctChange($high,5),$volume,10)",
+   "TsCov(TsPctChange($high,5),TsPctChange($volume,5),20)",
+   "TsCov(TsRank($high,5),$volume,10)",
+   "TsCov(TsRank($high,5),TsDelta($volume,5),10)",
+   "TsIr($volume,30)",
+   "TsMean(TsCov(Div($close,Ref($close,1)),Div($volume,Ref($volume,1)),10),10)",
+   "TsMean(TsStd(Div(Sub($high,$low),TsMean($close,10)),10),10)",
+   "TsStd(Div(Sub($high,$low),$close),20)"
+  ]
+ },
+ "main_csi500_s1": {
+  "n_calls": 600,
+  "n_candidates": 3000,
+  "outcomes": {
+   "pool_rejected": 724,
+   "below_threshold": 2107,
+   "inserted_higher_icir": 134,
+   "invalid": 29,
+   "inserted_lower_mutic": 5,
+   "invalid_node": 1
+  },
+  "parents": {
+   "distinct": 102,
+   "selected_mean": 5.882352941176471,
+   "selected_max": 23,
+   "sterile_ge3": 34,
+   "calls_on_sterile": 198,
+   "calls_on_sterile_share": 0.33,
+   "calls_with_zero_accept": 509,
+   "worst": [
+    [
+     "Div(TsMax(Sub($high, $low), 20), TsStd(Sub($high, $low), 20))",
+     12,
+     0,
+     2,
+     [
+      23,
+      24,
+      25,
+      "...",
+      33,
+      39
+     ]
+    ],
+    [
+     "TsIr($volume, %d)",
+     12,
+     0,
+     2,
+     [
+      27,
+      28,
+      29,
+      "...",
+      37,
+      38
+     ]
+    ],
+    [
+     "TsCorr(Div($high, $open), Div($low, $open), 15)",
+     11,
+     0,
+     3,
+     [
+      8,
+      9,
+      10,
+      "...",
+      26,
+      37
+     ]
+    ],
+    [
+     "Div(TsMean(TsMaxDiff($high, %d), %d), TsStd($close, %d))",
+     11,
+     0,
+     2,
+     [
+      11,
+      12,
+      13,
+      "...",
+      27,
+      36
+     ]
+    ],
+    [
+     "TsCorr(Div($high, $open), Div($low, $open), 20)",
+     10,
+     0,
+     3,
+     [
+      6,
+      7,
+      8,
+      "...",
+      23,
+      34
+     ]
+    ]
+   ]
+  },
+  "accept_by_parent_depth": {
+   "0": [
+    265,
+    60,
+    0.226
+   ],
+   "1": [
+    1150,
+    52,
+    0.045
+   ],
+   "2": [
+    860,
+    19,
+    0.022
+   ],
+   "3": [
+    460,
+    4,
+    0.009
+   ],
+   "4": [
+    145,
+    2,
+    0.014
+   ],
+   "5": [
+    75,
+    2,
+    0.027
+   ],
+   "6": [
+    45,
+    0,
+    0.0
+   ]
+  },
+  "accept_by_iter_block": {
+   "1-10": 0.12,
+   "11-20": 0.021,
+   "21-30": 0.021,
+   "31-40": 0.023
+  },
+  "below_threshold_with_abs_ic_ge_0.03_and_mut_lt_0.9": 74,
+  "below_threshold_n": 2107,
+  "accept_by_parent_icir_quartile": [
+   0.1,
+   0.044,
+   0.033,
+   0.008
+  ],
+  "reproposals": 1788,
+  "reproposals_of_rejected": 1319,
+  "copies_of_parent": 112,
+  "copies_of_trace_ancestor": 31,
+  "distinct_candidates": 1212,
+  "op_share_early": {
+   "Div": 0.763,
+   "Sub": 0.449,
+   "TsCorr": 0.373,
+   "TsMean": 0.259,
+   "TsRank": 0.136,
+   "Add": 0.128,
+   "TsStd": 0.099,
+   "Abs": 0.097,
+   "TsSum": 0.068,
+   "TsMaxDiff": 0.064,
+   "GetGreater": 0.063,
+   "Ref": 0.061,
+   "TsDelta": 0.055,
+   "TsMax": 0.052,
+   "TsMin": 0.035,
+   "TsSkew": 0.033,
+   "TsMinMaxDiff": 0.031,
+   "TsMad": 0.027,
+   "TsMinDiff": 0.025,
+   "Mul": 0.023,
+   "Less": 0.021,
+   "TsMed": 0.017,
+   "TsIr": 0.017,
+   "Rank": 0.017,
+   "TsCov": 0.013,
+   "TsPctChange": 0.011,
+   "Sign": 0.011,
+   "Greater": 0.009,
+   "GetLess": 0.007,
+   "TsKurt": 0.007,
+   "TsWMA": 0.007,
+   "TsEMA": 0.004,
+   "Log": 0.003,
+   "SLog1p": 0.001,
+   "TsRatio": 0.001,
+   "TsZScore": 0.001
+  },
+  "op_share_late": {
+   "Div": 0.628,
+   "Sub": 0.427,
+   "TsCorr": 0.372,
+   "TsMean": 0.248,
+   "TsRank": 0.184,
+   "TsDelta": 0.163,
+   "TsStd": 0.159,
+   "TsCov": 0.143,
+   "Add": 0.131,
+   "Mul": 0.068,
+   "TsSkew": 0.064,
+   "TsMax": 0.061,
+   "TsIr": 0.037,
+   "TsMed": 0.036,
+   "TsMad": 0.036,
+   "Abs": 0.031,
+   "GetGreater": 0.031,
+   "TsMaxDiff": 0.029,
+   "GetLess": 0.023,
+   "TsMinMaxDiff": 0.021,
+   "TsPctChange": 0.019,
+   "TsMin": 0.015,
+   "TsSum": 0.013,
+   "Rank": 0.011,
+   "Ref": 0.007,
+   "TsKurt": 0.007,
+   "Sign": 0.004,
+   "TsWMA": 0.004,
+   "TsRatio": 0.003,
+   "TsVar": 0.003,
+   "TsMinDiff": 0.001
+  },
+  "feat_share_early": {
+   "close": 0.603,
+   "high": 0.512,
+   "low": 0.445,
+   "open": 0.247,
+   "volume": 0.22,
+   "vwap": 0.18
+  },
+  "feat_share_late": {
+   "close": 0.52,
+   "high": 0.507,
+   "volume": 0.481,
+   "low": 0.456,
+   "vwap": 0.281,
+   "open": 0.133
+  },
+  "template_top_early": [
+   [
+    "TsCorr(Div,Div,N)",
+    167
+   ],
+   [
+    "Div(Sub,Add)",
+    46
+   ],
+   [
+    "Div(TsMean,F)",
+    32
+   ],
+   [
+    "TsRank(Div,N)",
+    28
+   ],
+   [
+    "TsCorr(F,F,N)",
+    24
+   ],
+   [
+    "Div(TsMean,TsMean)",
+    23
+   ]
+  ],
+  "template_top_late": [
+   [
+    "TsCorr(Div,Div,N)",
+    130
+   ],
+   [
+    "Div(TsStd,Add)",
+    57
+   ],
+   [
+    "TsCorr(F,F,N)",
+    51
+   ],
+   [
+    "Div(TsMean,F)",
+    43
+   ],
+   [
+    "TsCov(TsDelta,TsRank,N)",
+    41
+   ],
+   [
+    "TsCorr(TsRank,TsRank,N)",
+    22
+   ]
+  ],
+  "rolling_with_literal_window_share": 0.679,
+  "rolling_literal_accept": 0.04,
+  "pct_d_accept": 0.06,
+  "window_choice": {
+   "20": 199,
+   "10": 181,
+   "30": 364,
+   "5": 204
+  },
+  "parent_topic_calls": {
+   "Intraday price movements": 103,
+   "Intraday volume movements": 135,
+   "Interday price movements": 212,
+   "<empty>": 5,
+   "Price volatility": 139,
+   "Relationship between volume and prices": 6
+  },
+  "final_pool_roots": [
+   [
+    "Div(TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))",
+    17
+   ],
+   [
+    "Div($high, $close)",
+    10
+   ],
+   [
+    "Div(TsStd(Mul(Abs(Sub(Div($close, Ref($close, 1)), 1.0)), $volume), %d), Add(TsMean(Mul(Abs(Sub(Div($close, Ref($close, 1)), 1.0)), $volume), %d), 0.000001))",
+    5
+   ],
+   [
+    "Div(TsMean(GetGreater(Sub($high, $low), GetGreater(Abs(Sub($high, Ref($close, 1))),Abs(Sub($low, Ref($close, 1))) )), %d), $close)",
+    4
+   ],
+   [
+    "Div(TsMax($high, %d), $close)",
+    4
+   ]
+  ],
+  "final_pool_n_roots": 10,
+  "final_pool_unmapped": 0,
+  "final_pool_depth_hist": {
+   "3": 15,
+   "2": 22,
+   "5": 1,
+   "4": 4,
+   "0": 1,
+   "6": 2,
+   "1": 5
+  },
+  "final_pool_templates": [
+   [
+    "TsCorr(Div,Div,N)",
+    8
+   ],
+   [
+    "Div(TsStd,Add)",
+    7
+   ],
+   [
+    "TsCorr(F,F,N)",
+    3
+   ],
+   [
+    "Div(TsMean,TsMean)",
+    2
+   ],
+   [
+    "Div(Sub,Add)",
+    2
+   ]
+  ],
+  "final_pool_feat_share": {
+   "volume": 0.62,
+   "high": 0.54,
+   "low": 0.46,
+   "close": 0.42,
+   "vwap": 0.16,
+   "open": 0.1
+  },
+  "final_pool_op_share": {
+   "Div": 0.64,
+   "Sub": 0.42,
+   "TsMean": 0.32,
+   "TsStd": 0.32,
+   "TsCorr": 0.28,
+   "TsCov": 0.26,
+   "Add": 0.2,
+   "Mul": 0.14,
+   "TsDelta": 0.1,
+   "TsMax": 0.1
+  },
+  "pool1_survivors_in_final": 7,
+  "final_canon": [
+   "Div(Sub(TsMax($high,20),TsMed($close,20)),TsMad($close,20))",
+   "Div(Sub(TsMax($volume,20),TsMin($volume,20)),Add(TsMean($volume,20),1e-06))",
+   "Div(Sub(TsSum($volume,5),TsSum($volume,20)),Add(TsStd($volume,20),1e-06))",
+   "Div(TsCov($vwap,$volume,5),TsStd($vwap,5))",
+   "Div(TsMax($high,20),TsMax($vwap,20))",
+   "Div(TsMax(Sub($high,$low),20),TsStd(Sub($high,$low),20))",
+   "Div(TsMean(TsCov(Sub($high,$low),$volume,10),10),$close)",
+   "Div(TsMean(TsCov(Sub($high,$low),$volume,20),20),TsMean($close,20))",
+   "Div(TsMean(TsMad(Sub($high,$low),30),30),TsMean($close,30))",
+   "Div(TsStd($volume,10),TsMean($volume,10))",
+   "Div(TsStd($volume,30),Add(TsMean($volume,30),1e-06))",
+   "Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),30),Add(TsMean(Mul(Sub(Div($high,$low),1.0),$volume),30),1e-06))",
+   "Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),60),Add(TsMean(Mul(Sub(Div($high,$low),1.0),$volume),60),1e-06))",
+   "Div(TsStd(Mul(Sub(Div($high,$low),1.0),TsStd($volume,20)),20),Add(TsMean(Mul(Sub(Div($high,$low),1.0),TsStd($volume,20)),20),1e-06))",
+   "Div(TsStd(Mul(TsMinMaxDiff($high,20),$volume),20),Add(TsMean(Mul(TsMinMaxDiff($high,20),$volume),20),1e-06))",
+   "Div(TsStd(Sub($high,$low),20),TsMean(Sub($high,$low),20))",
+   "Div(TsStd(Sub($high,$low),30),Add(TsMean(Sub($high,$low),30),1e-06))",
+   "Div(TsStd(TsDelta($volume,1),30),Add(TsMean(Abs(TsDelta($volume,1)),30),0.0001))",
+   "Mul(Rank(TsCov($volume,$close,10)),Rank(TsStd($volume,10)))",
+   "Mul(TsCorr($close,$volume,10),TsRank($volume,10))",
+   "Mul(TsCorr($close,$volume,10),TsStd($volume,10))",
+   "Sub(TsMax($volume,20),TsMin($volume,20))",
+   "Sub(TsMean($volume,10),TsMed($volume,10))",
+   "Sub(TsMean($volume,20),TsMed($volume,20))",
+   "Sub(TsMean(GetGreater(TsDelta($volume,1),0.0),10),TsMean(GetLess(TsDelta($volume,1),0.0),10))",
+   "TsCorr($close,$volume,20)",
+   "TsCorr($close,$volume,30)",
+   "TsCorr($close,Log(Add($volume,1.0)),10)",
+   "TsCorr($high,$volume,10)",
+   "TsCorr(Div($high,$open),Div($low,$open),15)",
+   "TsCorr(Div($high,$open),Div($low,$open),20)",
+   "TsCorr(Div($high,$open),Div($low,$open),30)",
+   "TsCorr(Div($high,$open),Div($low,$open),60)",
+   "TsCorr(Div($high,$vwap),Div($low,$close),20)",
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),20)",
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),60)",
+   "TsCorr(Div(Sub($high,$open),$open),Div(Sub($high,$low),$open),60)",
+   "TsCov($volume,$close,10)",
+   "TsCov($volume,Div(Sub($high,$low),$close),10)",
+   "TsCov($volume,TsRank($close,10),10)",
+   "TsCov(Div($close,$vwap),Div($high,$low),20)",
+   "TsCov(Div($high,$vwap),Div($low,$vwap),10)",
+   "TsCov(Sub($high,$low),$volume,10)",
+   "TsCov(TsDelta($volume,1),TsDelta($close,1),10)",
+   "TsCov(TsDelta($volume,1),TsRank($close,10),10)",
+   "TsCov(TsDelta($volume,1),TsRank($close,10),20)",
+   "TsIr($volume,30)",
+   "TsMad(Div($close,$vwap),10)",
+   "TsStd(Div(Sub($high,$low),$close),10)",
+   "TsStd(Div(Sub($high,$low),$close),20)"
+  ]
+ },
+ "main_csi500_s2": {
+  "n_calls": 600,
+  "n_candidates": 3000,
+  "outcomes": {
+   "pool_rejected": 604,
+   "below_threshold": 2227,
+   "inserted_higher_icir": 137,
+   "invalid": 26,
+   "inserted_lower_mutic": 5,
+   "invalid_node": 1
+  },
+  "parents": {
+   "distinct": 106,
+   "selected_mean": 5.660377358490566,
+   "selected_max": 22,
+   "sterile_ge3": 35,
+   "calls_on_sterile": 194,
+   "calls_on_sterile_share": 0.3233333333333333,
+   "calls_with_zero_accept": 501,
+   "worst": [
+    [
+     "Div(Sub(TsSum(GetGreater(Sub($high, Ref($close, 1)), 0.0), %d), TsSum(GetGreater(Sub(Ref($close, 1), $high), 0.0), %d)), Add(TsSum(Abs(Sub($high, Ref($close, 1))), %d), 0.000001))",
+     12,
+     0,
+     1,
+     [
+      2,
+      3,
+      4,
+      "...",
+      17,
+      28
+     ]
+    ],
+    [
+     "Sub(1.0, Div(TsStd($volume, 20), Add(TsMean($volume, 20), 0.000001)))",
+     11,
+     0,
+     3,
+     [
+      10,
+      11,
+      12,
+      "...",
+      19,
+      28
+     ]
+    ],
+    [
+     "TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)",
+     10,
+     0,
+     2,
+     [
+      5,
+      6,
+      7,
+      "...",
+      11,
+      12
+     ]
+    ],
+    [
+     "TsCorr(Div($high, $open), Div($low, $open), 10)",
+     10,
+     0,
+     3,
+     [
+      5,
+      6,
+      7,
+      "...",
+      18,
+      27
+     ]
+    ],
+    [
+     "TsCorr(Div($high, $vwap), Div($low, $close), 20)",
+     10,
+     0,
+     4,
+     [
+      12,
+      13,
+      14,
+      "...",
+      26,
+      30
+     ]
+    ]
+   ]
+  },
+  "accept_by_parent_depth": {
+   "0": [
+    240,
+    53,
+    0.221
+   ],
+   "1": [
+    1020,
+    46,
+    0.045
+   ],
+   "2": [
+    835,
+    20,
+    0.024
+   ],
+   "3": [
+    490,
+    15,
+    0.031
+   ],
+   "4": [
+    270,
+    5,
+    0.019
+   ],
+   "5": [
+    65,
+    1,
+    0.015
+   ],
+   "6": [
+    35,
+    2,
+    0.057
+   ],
+   "7": [
+    45,
+    0,
+    0.0
+   ]
+  },
+  "accept_by_iter_block": {
+   "1-10": 0.111,
+   "11-20": 0.021,
+   "21-30": 0.027,
+   "31-40": 0.031
+  },
+  "below_threshold_with_abs_ic_ge_0.03_and_mut_lt_0.9": 88,
+  "below_threshold_n": 2227,
+  "accept_by_parent_icir_quartile": [
+   0.099,
+   0.04,
+   0.036,
+   0.015
+  ],
+  "reproposals": 1715,
+  "reproposals_of_rejected": 1257,
+  "copies_of_parent": 118,
+  "copies_of_trace_ancestor": 46,
+  "distinct_candidates": 1285,
+  "op_share_early": {
+   "Div": 0.788,
+   "Sub": 0.517,
+   "TsCorr": 0.423,
+   "TsMean": 0.267,
+   "Add": 0.22,
+   "TsRank": 0.157,
+   "Abs": 0.143,
+   "TsSum": 0.113,
+   "GetGreater": 0.103,
+   "TsStd": 0.095,
+   "Ref": 0.089,
+   "TsMaxDiff": 0.068,
+   "TsMax": 0.043,
+   "TsMin": 0.028,
+   "Less": 0.027,
+   "TsMinMaxDiff": 0.027,
+   "TsSkew": 0.025,
+   "Mul": 0.024,
+   "TsIr": 0.02,
+   "TsMad": 0.015,
+   "TsDelta": 0.013,
+   "TsCov": 0.013,
+   "TsMinDiff": 0.013,
+   "TsMed": 0.008,
+   "Greater": 0.008,
+   "TsPctChange": 0.008,
+   "TsWMA": 0.005,
+   "Rank": 0.004,
+   "Log": 0.003,
+   "SLog1p": 0.001,
+   "GetLess": 0.001,
+   "Sign": 0.001,
+   "Pow": 0.001
+  },
+  "op_share_late": {
+   "Div": 0.689,
+   "Sub": 0.572,
+   "TsCorr": 0.325,
+   "Add": 0.323,
+   "TsMean": 0.269,
+   "Ref": 0.228,
+   "Mul": 0.212,
+   "Abs": 0.211,
+   "TsSum": 0.197,
+   "TsStd": 0.183,
+   "TsCov": 0.163,
+   "TsRank": 0.099,
+   "TsMaxDiff": 0.095,
+   "TsDelta": 0.069,
+   "Sign": 0.043,
+   "TsSkew": 0.033,
+   "TsMax": 0.032,
+   "SLog1p": 0.027,
+   "TsMad": 0.027,
+   "TsMinMaxDiff": 0.021,
+   "TsMin": 0.02,
+   "Log": 0.016,
+   "TsMinDiff": 0.015,
+   "TsPctChange": 0.012,
+   "TsIr": 0.012,
+   "TsMed": 0.011,
+   "Rank": 0.011,
+   "GetGreater": 0.008,
+   "TsKurt": 0.005,
+   "TsRatio": 0.004,
+   "TsEMA": 0.003,
+   "TsVar": 0.003,
+   "Greater": 0.003
+  },
+  "feat_share_early": {
+   "close": 0.601,
+   "high": 0.548,
+   "low": 0.415,
+   "open": 0.335,
+   "vwap": 0.281,
+   "volume": 0.249
+  },
+  "feat_share_late": {
+   "volume": 0.676,
+   "close": 0.545,
+   "high": 0.427,
+   "low": 0.344,
+   "vwap": 0.26,
+   "open": 0.176
+  },
+  "template_top_early": [
+   [
+    "TsCorr(Div,Div,N)",
+    215
+   ],
+   [
+    "Div(Sub,Add)",
+    83
+   ],
+   [
+    "TsMean(Div,N)",
+    67
+   ],
+   [
+    "Div(TsSum,Add)",
+    27
+   ],
+   [
+    "Sub(N,Div)",
+    27
+   ],
+   [
+    "Sub(TsRank,N)",
+    25
+   ]
+  ],
+  "template_top_late": [
+   [
+    "Div(TsSum,Add)",
+    140
+   ],
+   [
+    "TsCorr(Div,Div,N)",
+    90
+   ],
+   [
+    "TsMean(Div,N)",
+    33
+   ],
+   [
+    "Div(TsStd,TsMean)",
+    27
+   ],
+   [
+    "TsCorr(F,F,N)",
+    23
+   ],
+   [
+    "Div(TsStd,Add)",
+    22
+   ]
+  ],
+  "rolling_with_literal_window_share": 0.727,
+  "rolling_literal_accept": 0.04,
+  "pct_d_accept": 0.068,
+  "window_choice": {
+   "20": 285,
+   "10": 151,
+   "30": 269,
+   "5": 105
+  },
+  "parent_topic_calls": {
+   "Intraday price movements": 121,
+   "Intraday volume movements": 183,
+   "Interday price movements": 172,
+   "<empty>": 2,
+   "Price volatility": 87,
+   "Relationship between volume and prices": 35
+  },
+  "final_pool_roots": [
+   [
+    "Div(TsMean($volume, %d), Add($volume, 0.000001))",
+    13
+   ],
+   [
+    "Div(Sub(TsSum(GetGreater(Sub($volume, Ref($volume, 1)), 0.0), %d), TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d)), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))",
+    10
+   ],
+   [
+    "Div(TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))",
+    6
+   ],
+   [
+    "Div($high, $close)",
+    6
+   ],
+   [
+    "TsCorr(Div($close, Ref($close, 1)), Log(Add(Div($volume, Ref($volume, 1)), 1.0)), %d)",
+    5
+   ]
+  ],
+  "final_pool_n_roots": 11,
+  "final_pool_unmapped": 0,
+  "final_pool_depth_hist": {
+   "3": 8,
+   "2": 19,
+   "1": 4,
+   "4": 11,
+   "7": 2,
+   "0": 1,
+   "5": 5
+  },
+  "final_pool_templates": [
+   [
+    "Div(TsSum,Add)",
+    10
+   ],
+   [
+    "TsCorr(Div,Div,N)",
+    6
+   ],
+   [
+    "TsCorr(F,F,N)",
+    3
+   ],
+   [
+    "TsCov(TsDelta,TsMaxDiff,N)",
+    3
+   ],
+   [
+    "Sub(N,Div)",
+    2
+   ]
+  ],
+  "final_pool_feat_share": {
+   "volume": 0.76,
+   "high": 0.48,
+   "close": 0.4,
+   "low": 0.32,
+   "vwap": 0.24,
+   "open": 0.08
+  },
+  "final_pool_op_share": {
+   "Div": 0.66,
+   "Sub": 0.54,
+   "Add": 0.34,
+   "TsMean": 0.32,
+   "TsCorr": 0.26,
+   "TsCov": 0.24,
+   "TsStd": 0.22,
+   "Mul": 0.22,
+   "TsSum": 0.2,
+   "Abs": 0.2
+  },
+  "pool1_survivors_in_final": 2,
+  "final_canon": [
+   "Div(Sub(TsMax($volume,30),TsMin($volume,30)),Add(TsMean($volume,30),1e-06))",
+   "Div(TsMad(Div(Sub($high,$low),$close),30),TsMed(Div(Sub($high,$low),$close),30))",
+   "Div(TsMax(Sub($high,$low),30),TsMean($close,30))",
+   "Div(TsStd($volume,10),TsMean($volume,10))",
+   "Div(TsStd(Div($close,$vwap),10),TsMean(Div($close,$vwap),10))",
+   "Div(TsStd(Mul(Sub($high,$low),$volume),30),Add(TsMean(Mul(Sub($high,$low),$volume),30),1e-06))",
+   "Div(TsStd(Sub($high,$low),30),Add(TsMean(Sub($high,$low),30),1e-06))",
+   "Div(TsSum(Mul(Sub($close,$open),$volume),20),Add(TsSum(Abs(Sub($close,$open)),20),0.0001))",
+   "Div(TsSum(Mul(Sub($close,$open),$volume),20),Add(TsSum(Mul($vwap,$volume),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($high,Ref($high,1)))),30),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),30),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($vwap,Ref($vwap,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($vwap,TsMean($vwap,20)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($high,Ref($high,1))),10),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),TsStd(Sub($high,Ref($high,1)),10)),10),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($low,Ref($low,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),10),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),TsStd(Sub($close,Ref($close,1)),10)),10),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Abs(Sub($vwap,Ref($vwap,1))),20),1e-06))",
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),TsStd($vwap,20)),20),1e-06))",
+   "Sub(1.0,Div(TsMean(Abs(Sub($volume,Ref($volume,1))),20),Add(TsMean(Abs(Sub($volume,Ref($volume,1))),20),TsStd(Sub($volume,Ref($volume,1)),20))))",
+   "Sub(1.0,Div(TsStd($volume,20),Add(TsMean($volume,20),1e-06)))",
+   "Sub(TsMax($volume,10),TsMin($volume,10))",
+   "Sub(TsMax($volume,20),TsMin($volume,20))",
+   "Sub(TsMean($volume,20),TsMed($volume,20))",
+   "TsCorr($close,$volume,30)",
+   "TsCorr($close,Log(Add($volume,1.0)),10)",
+   "TsCorr($high,$volume,10)",
+   "TsCorr($volume,$close,20)",
+   "TsCorr(Div($high,$open),Div($low,$open),20)",
+   "TsCorr(Div($high,$open),Div($low,$open),60)",
+   "TsCorr(Div($high,$vwap),Div($low,$close),20)",
+   "TsCorr(Div($high,$vwap),Div($low,$close),60)",
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),20)",
+   "TsCorr(Div(Sub($close,TsMean($close,10)),TsStd($close,10)),SLog1p(Div(Sub($volume,TsMean($volume,10)),TsStd($volume,10))),20)",
+   "TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($vwap,$low),$vwap),60)",
+   "TsCorr(Div(Sub($vwap,TsMean($vwap,10)),TsMean($vwap,10)),SLog1p(Div(Sub($volume,TsMean($volume,10)),TsMean($volume,10))),10)",
+   "TsCorr(TsDelta($close,5),TsDelta($volume,5),20)",
+   "TsCov($volume,$high,10)",
+   "TsCov($volume,Div(Sub($high,$low),Add($close,0.0001)),10)",
+   "TsCov($volume,Sub($high,$low),10)",
+   "TsCov($volume,TsMaxDiff($high,10),10)",
+   "TsCov($volume,TsRank($close,10),10)",
+   "TsCov(Div(Sub($high,$low),$close),Div($volume,TsMean($volume,10)),10)",
+   "TsCov(Div(Sub($high,$low),$close),Div($volume,TsMean($volume,10)),20)",
+   "TsCov(TsDelta($volume,1),TsDelta($close,1),10)",
+   "TsCov(TsDelta($volume,1),TsDelta($high,1),10)",
+   "TsCov(TsDelta($volume,1),TsMaxDiff($close,10),10)",
+   "TsCov(TsDelta($volume,1),TsMaxDiff($high,10),10)",
+   "TsCov(TsDelta($volume,5),TsMaxDiff($high,10),10)",
+   "TsMad(Div($volume,TsMean($volume,10)),10)",
+   "TsMean(Div(TsMaxDiff($high,30),TsMean($close,30)),30)",
+   "TsStd(Div($high,$low),20)"
+  ]
+ },
+ "_overlap": {
+  "csi1000": {
+   "pairwise_common": [
+    5,
+    7,
+    4
+   ],
+   "in_all": 2
+  },
+  "csi300": {
+   "pairwise_common": [
+    5,
+    9,
+    1
+   ],
+   "in_all": 1
+  },
+  "csi500": {
+   "pairwise_common": [
+    11,
+    10,
+    13
+   ],
+   "in_all": 6
+  },
+  "all_9_runs": 1
+ }
+}

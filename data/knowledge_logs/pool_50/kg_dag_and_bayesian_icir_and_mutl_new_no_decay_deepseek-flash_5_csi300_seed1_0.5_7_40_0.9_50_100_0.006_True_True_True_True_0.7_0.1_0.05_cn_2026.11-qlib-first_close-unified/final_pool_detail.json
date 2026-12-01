@@ -1,0 +1,356 @@
+{
+  "candidates_total": 3000,
+  "llm_calls_total": 600,
+  "factors": [
+    {
+      "expression": "Div(TsStd(Div(Sub($high,$low),$close),20),TsMean(Div(Sub($high,$low),$close),20))",
+      "train_ic": 0.04500482603907585,
+      "train_icir": -0.3905844163627307,
+      "topic": "Interday price movements",
+      "explanation": "20-day coefficient of variation of the daily range-to-close ratio, measuring the relative variability of intraday price range normalized by close, a dimensionless volatility-of-range indicator."
+    },
+    {
+      "expression": "TsCorr(Div($high,$vwap),Div($low,$vwap),30)",
+      "train_ic": 0.06819207221269608,
+      "train_icir": 0.4760209323670591,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 30-day rolling correlation between the high-to-VWAP ratio and the low-to-VWAP ratio, a longer-window version that smooths noise to reveal slow-moving co-movement of deviations above and below VWAP."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$open),10),TsDelta(Div($low,$open),10),30)",
+      "train_ic": 0.04656176269054413,
+      "train_icir": 0.4552610788978003,
+      "topic": "Interday price movements",
+      "explanation": "30-day rolling correlation between the 10-day changes in high-to-open and low-to-open ratios, capturing co-movement of intraday boundary positions relative to the day's opening price."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$open),10),TsDelta(Div($low,$open),10),60)",
+      "train_ic": 0.05701451748609543,
+      "train_icir": 0.5060999571837737,
+      "topic": "Interday price movements",
+      "explanation": "60-day rolling correlation between the 10-day changes in high-to-open and low-to-open ratios, capturing longer-term co-movement of intraday boundary positions relative to the open."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$vwap),10),TsDelta(Div($low,$vwap),10),20)",
+      "train_ic": 0.05456327646970749,
+      "train_icir": 0.42946720214176315,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between the 10-day changes in high-to-vwap and low-to-vwap ratios, capturing how upper and lower price boundaries move relative to the daily average price over time."
+    },
+    {
+      "expression": "Div(TsSum(Sub($close,TsMean($close,30)),30),Add(TsStd($close,30),1e-06))",
+      "train_ic": 0.04389530047774315,
+      "train_icir": 0.31783729389349125,
+      "topic": "Intraday price movements",
+      "explanation": "Intraday mean-reversion strength: sums deviations of close from its rolling mean and scales by rolling volatility, a z-score-like measure of cumulative intraday price displacement."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),20)",
+      "train_ic": 0.03547730669379234,
+      "train_icir": 0.3376012810200482,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 20-day rolling correlation between the normalized intraday price change and the normalized VWAP deviation from open relative to VWAP. This captures whether efficient intraday moves are aligned with VWAP trading above or below the open in percentage terms, indicating intraday buying or selling pressure."
+    },
+    {
+      "expression": "TsCorr(Div($high,$open),Div($low,$open),20)",
+      "train_ic": 0.04725899174809456,
+      "train_icir": 0.47498767199461706,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 20-day rolling correlation between the high-to-open ratio and the low-to-open ratio, measuring how the upper and lower boundaries relative to the open move together over a longer horizon."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$vwap),10),TsDelta(Div($low,$vwap),10),30)",
+      "train_ic": 0.06179545447230339,
+      "train_icir": 0.4699236566729849,
+      "topic": "Interday price movements",
+      "explanation": "30-day rolling correlation between 10-day changes in high-to-vwap and low-to-vwap ratios, measuring co-movement of upper and lower price boundaries relative to the volume-weighted average price."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$vwap),5),TsDelta(Div($low,$vwap),5),30)",
+      "train_ic": 0.058624882251024246,
+      "train_icir": 0.44591576006716044,
+      "topic": "Interday price movements",
+      "explanation": "30-day rolling correlation between the 5-day changes in high-to-vwap and low-to-vwap ratios, using a longer correlation window to capture persistent co-movement of upper and lower boundaries relative to vwap."
+    },
+    {
+      "expression": "TsCorr(TsPctChange(Div($high,$vwap),20),TsPctChange(Div($low,$vwap),20),20)",
+      "train_ic": 0.058729276061058044,
+      "train_icir": 0.4581713426866977,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between the 20-day percentage changes in high-to-vwap and low-to-vwap ratios, measuring co-movement of relative boundary shifts using a normalized change measure."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsDelta($vwap,1),40)",
+      "train_ic": 0.056762244552373886,
+      "train_icir": 0.48996703540113934,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 40-day rolling correlation between the range-normalized intraday price change and the daily change in VWAP. This captures whether efficient intraday moves are associated with VWAP momentum over a medium-to-long-term window."
+    },
+    {
+      "expression": "TsCorr(Div($high,$open),Div($low,$open),30)",
+      "train_ic": 0.05835378170013428,
+      "train_icir": 0.5315493576615598,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 30-day rolling correlation between the high-to-open ratio and the low-to-open ratio, measuring medium-term co-movement of intraday boundaries relative to the open."
+    },
+    {
+      "expression": "TsCorr(Div($high,$vwap),Div($low,$vwap),20)",
+      "train_ic": 0.06239554286003113,
+      "train_icir": 0.46652757045798077,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 20-day rolling correlation between the high-to-VWAP ratio and the low-to-VWAP ratio, a longer-window version that smooths short-term noise to reveal medium-term co-movement of deviations above and below VWAP."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),40)",
+      "train_ic": 0.05143367499113083,
+      "train_icir": 0.46793669061152904,
+      "topic": "Intraday price movements",
+      "explanation": "Adopts a 40-day window, offering a medium-to-long-term view of the alignment between range-normalized intraday price change and VWAP deviation from open relative to VWAP."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($close,$open),$vwap),20)",
+      "train_ic": 0.03902105987071991,
+      "train_icir": 0.36554031112185303,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 20-day rolling correlation between the normalized intraday price change and the intraday return measured relative to VWAP. This captures whether efficient moves from open to close are aligned with price moving away from VWAP, indicating sustained intraday momentum."
+    },
+    {
+      "expression": "TsCorr(Div($high,$open),Div($low,$open),40)",
+      "train_ic": 0.06508541107177734,
+      "train_icir": 0.5967344477835219,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 40-day rolling correlation between the high-to-open ratio and the low-to-open ratio, measuring the extended-term co-movement of the upper and lower boundaries relative to the open."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$open),10),TsDelta(Div($low,$open),10),40)",
+      "train_ic": 0.05010859668254852,
+      "train_icir": 0.4811400608936498,
+      "topic": "Interday price movements",
+      "explanation": "40-day rolling correlation between the 10-day changes in high-to-open and low-to-open ratios, capturing longer-term co-movement of intraday boundary positions relative to the open."
+    },
+    {
+      "expression": "Div(TsStd($volume,30),Add(TsMean($volume,30),1e-06))",
+      "train_ic": 0.06736844033002853,
+      "train_icir": -0.690493359254107,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression measures the coefficient of variation of volume over a rolling window, indicating the relative variability of trading volume."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$low),Add(Sub($high,$low),0.0001)),20)",
+      "train_ic": 0.04519464820623398,
+      "train_icir": 0.4339910849334058,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 20-day rolling correlation between normalized intraday price change and normalized VWAP-low deviation. This captures whether efficient intraday moves are associated with VWAP trading near the low or higher, reflecting intraday buying pressure and accumulation."
+    },
+    {
+      "expression": "TsCorr(TsMaxDiff($high,10),TsMinDiff($low,10),60)",
+      "train_ic": 0.04010432958602905,
+      "train_icir": 0.4105239093682368,
+      "topic": "Interday price movements",
+      "explanation": "60-day rolling correlation between the current high minus its 10-day maximum and the current low minus its 10-day minimum, capturing long-term co-movement of price extremes."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$vwap),5),TsDelta(Div($low,$vwap),5),20)",
+      "train_ic": 0.0545291006565094,
+      "train_icir": 0.4386905015772008,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between the 5-day changes in high-to-vwap and low-to-vwap ratios, using a shorter delta window to capture faster co-movement of upper and lower boundaries relative to vwap."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div(Sub($high,$open),$close),10),TsDelta(Div(Sub($open,$low),$close),10),20)",
+      "train_ic": 0.03794356808066368,
+      "train_icir": -0.38884962781744964,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between the 10-day changes in the upper-shadow-to-close ratio and the 10-day changes in the lower-shadow-to-close ratio, capturing co-movement of intraday rejection levels above and below the open relative to the close."
+    },
+    {
+      "expression": "TsCorr(TsPctChange($high,5),TsPctChange($low,5),20)",
+      "train_ic": 0.03516034409403801,
+      "train_icir": 0.35475568655870715,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between the 5-day percentage changes in daily high and daily low, measuring the co-movement of relative short-term price level shifts at the upper and lower boundaries."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$close),10),TsDelta(Div($low,$close),10),60)",
+      "train_ic": 0.05093427747488022,
+      "train_icir": 0.4279841806924931,
+      "topic": "Interday price movements",
+      "explanation": "60-day rolling correlation between the 10-day changes in high-to-close and low-to-close ratios, capturing longer-term co-movement of intraday boundary positions relative to the close."
+    },
+    {
+      "expression": "TsCorr($close,Log(Add($volume,1.0)),10)",
+      "train_ic": 0.05244303494691849,
+      "train_icir": -0.4143417674554056,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the time-series correlation between daily closing prices and the natural logarithm of trading volume over the past %d days, which is useful for identifying momentum or divergence patterns where price movements align with or deviate from volume trends."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$close),10),TsDelta(Div($low,$close),10),30)",
+      "train_ic": 0.041120365262031555,
+      "train_icir": 0.3668904907051025,
+      "topic": "Interday price movements",
+      "explanation": "30-day rolling correlation between the 10-day changes in high-to-close and low-to-close ratios, capturing longer-term co-movement of intraday boundary positions relative to the close."
+    },
+    {
+      "expression": "TsCorr(Div($high,$vwap),Div($low,$vwap),10)",
+      "train_ic": 0.04649065062403679,
+      "train_icir": 0.3992052458894652,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 10-day rolling correlation between the high-to-VWAP ratio and the low-to-VWAP ratio, revealing how deviations above and below the volume-weighted average price co-move."
+    },
+    {
+      "expression": "TsCorr(TsMaxDiff($high,10),TsMinDiff($low,10),30)",
+      "train_ic": 0.03502881899476051,
+      "train_icir": 0.34843690472359984,
+      "topic": "Interday price movements",
+      "explanation": "30-day rolling correlation between the current high minus its 10-day maximum and the current low minus its 10-day minimum, capturing longer-term co-movement of price extremes."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),$vwap),Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),20)",
+      "train_ic": 0.04920033738017082,
+      "train_icir": 0.4991014507057906,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 20-day rolling correlation between the intraday return relative to VWAP and the normalized VWAP deviation from open. This captures whether price moves away from VWAP are aligned with VWAP moving away from the open, indicating consistent intraday directional pressure."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$vwap),10),TsDelta(Div($low,$vwap),10),60)",
+      "train_ic": 0.06714252382516861,
+      "train_icir": 0.46965506148666564,
+      "topic": "Interday price movements",
+      "explanation": "60-day rolling correlation between the 10-day changes in high-to-vwap and low-to-vwap ratios, capturing the long-term co-movement of upper and lower price boundaries relative to the daily average price."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsRank(TsDelta($vwap,1),20),20)",
+      "train_ic": 0.047589633613824844,
+      "train_icir": -0.43568382924450344,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 20-day rolling correlation between normalized intraday price change and the time-series rank of the daily VWAP change over 20 days. This measures whether efficient intraday moves are associated with VWAP changes that are extreme relative to their recent history, capturing persistence in volume-weighted price trends."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($close,$open),$vwap),60)",
+      "train_ic": 0.05723566934466362,
+      "train_icir": 0.47926796023294876,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 60-day rolling correlation between the normalized intraday price change and the intraday return measured relative to VWAP. This longer window captures the persistent alignment between efficient moves and VWAP-based returns, indicating long-term intraday momentum trends."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),30)",
+      "train_ic": 0.043631743639707565,
+      "train_icir": 0.3995718506687106,
+      "topic": "Intraday price movements",
+      "explanation": "Extends the original correlation to a 30-day window, measuring longer-term alignment between range-normalized intraday price change and VWAP deviation from open relative to VWAP for a smoother signal."
+    },
+    {
+      "expression": "TsCorr(Div($high,$open),Div($low,$open),60)",
+      "train_ic": 0.06901515275239944,
+      "train_icir": 0.5635716116245,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 60-day rolling correlation between the high-to-open ratio and the low-to-open ratio, measuring the long-term co-movement of the upper and lower boundaries relative to the open."
+    },
+    {
+      "expression": "TsCorr(TsIr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),20),TsIr(TsDelta($volume,1),20),20)",
+      "train_ic": 0.03731236979365349,
+      "train_icir": -0.3615575550993808,
+      "topic": "Intraday price movements",
+      "explanation": "Rolling correlation between the 20-day information ratios of intraday directional efficiency and volume change. Measures whether the consistency (risk-adjusted mean) of efficient moves aligns with the consistency of volume acceleration."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$low),Add(Sub($high,$low),0.0001)),30)",
+      "train_ic": 0.04984935373067856,
+      "train_icir": 0.44291502933407223,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 30-day rolling correlation between normalized intraday price change and normalized VWAP-low deviation, providing a medium-term view of intraday buying pressure."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),$vwap),TsRank(Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),20),20)",
+      "train_ic": 0.048417385667562485,
+      "train_icir": -0.5216835707617392,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 20-day rolling correlation between the intraday return relative to VWAP and the time-series rank of the normalized VWAP deviation from open. This captures whether price moves away from VWAP are aligned with the relative historical extremity of VWAP deviations, indicating consistent intraday directional pressure."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsDelta($vwap,1),60)",
+      "train_ic": 0.05767517164349556,
+      "train_icir": 0.4982684509713433,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 60-day rolling correlation between the normalized intraday price change and the daily change in VWAP. This long-term window captures whether efficient intraday moves are supported by VWAP momentum over a longer horizon."
+    },
+    {
+      "expression": "Div(Sub(TsMean($high,30),TsMean($low,30)),Add(TsStd(Sub($high,$low),30),1e-06))",
+      "train_ic": 0.057521212846040726,
+      "train_icir": 0.45898058117186186,
+      "topic": "Intraday price movements",
+      "explanation": "Intraday range asymmetry: difference between rolling mean high and rolling mean low, normalized by the rolling volatility of the daily high-low range, capturing directional bias in intraday price extremes."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),60)",
+      "train_ic": 0.05882994830608368,
+      "train_icir": 0.4875943758242444,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 60-day rolling correlation between the normalized intraday price change and the normalized VWAP deviation from open relative to VWAP. This longer window captures the persistent alignment between efficient intraday moves and VWAP-based buying or selling pressure."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$open),5),TsDelta(Div($low,$open),5),30)",
+      "train_ic": 0.048034895211458206,
+      "train_icir": 0.45656947073406384,
+      "topic": "Interday price movements",
+      "explanation": "30-day rolling correlation between the 5-day changes in high-to-open and low-to-open ratios, focusing on faster boundary movements."
+    },
+    {
+      "expression": "TsCorr($volume,$close,30)",
+      "train_ic": 0.07449821382761002,
+      "train_icir": -0.5316117892172627,
+      "topic": "Intraday volume movements",
+      "explanation": "Rolling correlation between volume and close price over a window, measuring the degree to which intraday price movements are accompanied by volume changes."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsDelta($vwap,1),20)",
+      "train_ic": 0.05023186653852463,
+      "train_icir": 0.4334993239433262,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 20-day rolling correlation between the normalized intraday price change and the daily change in VWAP. This captures whether efficient intraday moves are associated with VWAP momentum, indicating whether price moves are supported by volume-weighted average price trends."
+    },
+    {
+      "expression": "Div(Sub(TsMax(Div(Sub($close,$low),Add(Sub($high,$low),1e-06)),30),TsMin(Div(Sub($close,$low),Add(Sub($high,$low),1e-06)),30)),Add(TsMean(Div(Sub($close,$low),Add(Sub($high,$low),1e-06)),30),1e-06))",
+      "train_ic": 0.0372476764023304,
+      "train_icir": -0.24782544523337335,
+      "topic": "Intraday price movements",
+      "explanation": "Range-normalized intraday close position: the difference between the rolling maximum and minimum of the close location divided by its rolling mean, capturing the stability or oscillation of intraday buying pressure."
+    },
+    {
+      "expression": "Div(Sub(TsMax($volume,10),TsMin($volume,10)),Add(TsMean($volume,10),1e-06))",
+      "train_ic": 0.03716721758246422,
+      "train_icir": -0.41246039914164423,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression calculates the rolling range of volume (max minus min) divided by the rolling mean volume over a 10-day window. It quantifies the relative variability or dispersion of volume, indicating the stability of trading activity."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,$open),Sub($high,$low)),TsDelta($volume,1),20)",
+      "train_ic": 0.03885563090443611,
+      "train_icir": -0.3448056271127087,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the 20-day rolling correlation between the intraday price change normalized by the daily high-low range and the daily change in volume. This captures the relationship between the proportion of the daily range covered by the open-to-close move and changes in trading activity."
+    },
+    {
+      "expression": "TsCorr(TsPctChange(Div($high,$vwap),5),TsPctChange(Div($low,$vwap),5),20)",
+      "train_ic": 0.05482708290219307,
+      "train_icir": 0.44388462731230505,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between the 5-day percentage changes in high-to-vwap and low-to-vwap ratios, measuring co-movement of relative boundary shifts in percentage terms."
+    },
+    {
+      "expression": "TsCorr(TsDelta(Div($high,$vwap),20),TsDelta(Div($low,$vwap),20),20)",
+      "train_ic": 0.05646634101867676,
+      "train_icir": 0.4407940115926955,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between the 20-day changes in high-to-vwap and low-to-vwap ratios, using a longer delta window to capture slower co-movement of upper and lower boundaries relative to vwap."
+    },
+    {
+      "expression": "TsCorr(TsDelta($high,5),TsDelta($low,5),20)",
+      "train_ic": 0.03509853407740593,
+      "train_icir": 0.3437096104363901,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between the 5-day changes in daily high and daily low, measuring whether short-term movements in upper and lower price boundaries are synchronized."
+    }
+  ]
+}

@@ -1,0 +1,2865 @@
+{
+ "seed_pool_csi1000": {
+  "n": 29,
+  "train": 0.07087913155555725,
+  "train_icir": 0.5978488922119141,
+  "valid": 0.047861095517873764,
+  "valid_icir": 0.3555801808834076,
+  "test": 0.0554383285343647,
+  "test_icir": 0.3819672465324402
+ },
+ "main_csi1000_s0": {
+  "curve": {
+   "1": {
+    "n": 32,
+    "train": 0.09123802185058594,
+    "train_icir": 0.8173496127128601,
+    "valid": 0.04975975304841995,
+    "valid_icir": 0.4430125653743744,
+    "test": 0.060302238911390305,
+    "test_icir": 0.4147711992263794
+   },
+   "5": {
+    "n": 45,
+    "train": 0.09556518495082855,
+    "train_icir": 0.7571591138839722,
+    "valid": 0.06346739083528519,
+    "valid_icir": 0.4843198359012604,
+    "test": 0.06868024915456772,
+    "test_icir": 0.4406566619873047
+   },
+   "10": {
+    "n": 47,
+    "train": 0.09676341712474823,
+    "train_icir": 0.764441967010498,
+    "valid": 0.0650591105222702,
+    "valid_icir": 0.4920981526374817,
+    "test": 0.06999270617961884,
+    "test_icir": 0.45468243956565857
+   },
+   "20": {
+    "n": 49,
+    "train": 0.09285346418619156,
+    "train_icir": 0.7229241132736206,
+    "valid": 0.06844783574342728,
+    "valid_icir": 0.5123220086097717,
+    "test": 0.06979235261678696,
+    "test_icir": 0.43021583557128906
+   },
+   "30": {
+    "n": 50,
+    "train": 0.09592223912477493,
+    "train_icir": 0.7380504608154297,
+    "valid": 0.07071570307016373,
+    "valid_icir": 0.5207797884941101,
+    "test": 0.07169520109891891,
+    "test_icir": 0.43460190296173096
+   },
+   "40": {
+    "n": 50,
+    "train": 0.09874457120895386,
+    "train_icir": 0.7702839970588684,
+    "valid": 0.0707601010799408,
+    "valid_icir": 0.5272638201713562,
+    "test": 0.07344495505094528,
+    "test_icir": 0.4495852291584015
+   }
+  },
+  "final_singles": {
+   "TsStd(Div($close,Ref($close,1)),10)": {
+    "train": -0.058892738074064255,
+    "valid": -0.056319888681173325,
+    "test": -0.05237472802400589
+   },
+   "TsCov(Div(Sub($high,$low),$close),$volume,20)": {
+    "train": -0.0693439170718193,
+    "valid": -0.019841814413666725,
+    "test": -0.05069531127810478
+   },
+   "TsMean(Div(Sub($vwap,$close),Add(TsMaxDiff($close,10),0.0001)),10)": {
+    "train": 0.052193354815244675,
+    "valid": 0.04301625117659569,
+    "test": 0.03903554007411003
+   },
+   "TsMean(Div(Sub($close,$low),$low),5)": {
+    "train": -0.06973788887262344,
+    "valid": -0.062150634825229645,
+    "test": -0.06454037874937057
+   },
+   "TsMean(TsMinDiff(Div($high,$low),10),10)": {
+    "train": -0.060293376445770264,
+    "valid": -0.05580177158117294,
+    "test": -0.05780671909451485
+   },
+   "TsMean(Div(Sub($close,$open),$open),10)": {
+    "train": -0.06044503673911095,
+    "valid": -0.03135639429092407,
+    "test": -0.04899955540895462
+   },
+   "TsStd(Div(Sub($high,$open),$open),5)": {
+    "train": -0.05756864324212074,
+    "valid": -0.043037522584199905,
+    "test": -0.047927141189575195
+   },
+   "TsMean(Greater(Div($close,$vwap),1.0),10)": {
+    "train": -0.0784158855676651,
+    "valid": -0.06571531295776367,
+    "test": -0.06337373703718185
+   },
+   "TsMean(GetGreater(TsDelta($volume,1),0.0),10)": {
+    "train": -0.06438688188791275,
+    "valid": -0.012500029057264328,
+    "test": -0.04747874662280083
+   },
+   "Sub(TsMean($volume,20),TsMed($volume,20))": {
+    "train": -0.06008118763566017,
+    "valid": -0.012623443268239498,
+    "test": -0.031013572588562965
+   },
+   "Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),10),$close)": {
+    "train": -0.058167558163404465,
+    "valid": -0.06738623231649399,
+    "test": -0.05193125084042549
+   },
+   "TsMad(Div(Sub($high,$low),$close),20)": {
+    "train": -0.06762170791625977,
+    "valid": -0.06330709159374237,
+    "test": -0.05780644342303276
+   },
+   "TsStd(Div(Sub($high,$low),$close),30)": {
+    "train": -0.06763560324907303,
+    "valid": -0.059387460350990295,
+    "test": -0.059247393161058426
+   },
+   "TsMean(Greater(Div(Sub($close,$vwap),$vwap),0.0),5)": {
+    "train": -0.07066404819488525,
+    "valid": -0.05343022570014,
+    "test": -0.056117843836545944
+   },
+   "TsCov($volume,Sub($high,$low),20)": {
+    "train": -0.08301740884780884,
+    "valid": -0.06712091714143753,
+    "test": -0.060348402708768845
+   },
+   "TsMean(Div(TsStd(Div($close,$vwap),5),TsMean(Div($close,$vwap),5)),5)": {
+    "train": -0.05596257373690605,
+    "valid": -0.058559857308864594,
+    "test": -0.05111795291304588
+   },
+   "TsMean(Greater(TsCov(Sub($close,$vwap),$volume,5),0.0),10)": {
+    "train": -0.06688928604125977,
+    "valid": -0.05602313578128815,
+    "test": -0.05107959359884262
+   },
+   "TsMean(Greater(Sub($close,$vwap),0.0),5)": {
+    "train": -0.05358158424496651,
+    "valid": -0.05366550385951996,
+    "test": -0.03925640136003494
+   },
+   "TsCov(TsDelta($volume,1),TsDelta($vwap,1),20)": {
+    "train": -0.07725758105516434,
+    "valid": -0.046772368252277374,
+    "test": -0.053458698093891144
+   },
+   "TsCov($volume,$vwap,20)": {
+    "train": -0.06380024552345276,
+    "valid": -0.04783153161406517,
+    "test": -0.04759752005338669
+   },
+   "TsMean(Div(TsMean(Abs(Sub($close,Ref($close,1))),5),$close),5)": {
+    "train": -0.055620480328798294,
+    "valid": -0.05528496205806732,
+    "test": -0.048492804169654846
+   },
+   "TsCov($volume,TsRank($vwap,20),20)": {
+    "train": 0.058078911155462265,
+    "valid": 0.01087893731892109,
+    "test": 0.037214603275060654
+   },
+   "Div(TsSum(Greater($close,$vwap),10),Add(TsSum(Less($close,$vwap),10),0.0001))": {
+    "train": -0.06086459010839462,
+    "valid": -0.063327357172966,
+    "test": -0.05411522835493088
+   },
+   "TsCov(TsDelta($volume,5),$vwap,20)": {
+    "train": -0.05552297085523605,
+    "valid": -0.03195071965456009,
+    "test": -0.04220853000879288
+   },
+   "TsCorr($close,Log(Add($volume,1.0)),10)": {
+    "train": -0.05833284929394722,
+    "valid": -0.002511192113161087,
+    "test": -0.02761995606124401
+   },
+   "TsMean(Div(Sub($close,$open),$open),20)": {
+    "train": -0.06629253923892975,
+    "valid": -0.04659866541624069,
+    "test": -0.0553998239338398
+   },
+   "TsMean(Sub($close,$open),20)": {
+    "train": -0.054573461413383484,
+    "valid": -0.03385205939412117,
+    "test": -0.03562524542212486
+   },
+   "TsMean(Div(Sub($vwap,$close),Add(TsMean($close,10),0.0001)),10)": {
+    "train": 0.05507935583591461,
+    "valid": 0.03189151734113693,
+    "test": 0.03644241765141487
+   },
+   "TsMean(TsMad(Div($close,$open),5),5)": {
+    "train": -0.053247466683387756,
+    "valid": -0.056610893458127975,
+    "test": -0.05265752226114273
+   },
+   "TsIr($volume,20)": {
+    "train": 0.052709437906742096,
+    "valid": 7.196984370239079e-05,
+    "test": 0.027318257838487625
+   },
+   "TsCorr($volume,$close,20)": {
+    "train": -0.058783721178770065,
+    "valid": -0.00133033050224185,
+    "test": -0.023302633315324783
+   },
+   "Div(TsStd($volume,20),TsMean($volume,20))": {
+    "train": -0.056302763521671295,
+    "valid": -0.0059440056793391705,
+    "test": -0.030594205483794212
+   },
+   "TsMean(Abs(TsDelta(Div($vwap,$close),5)),5)": {
+    "train": -0.055121198296546936,
+    "valid": -0.057860784232616425,
+    "test": -0.05004454776644707
+   },
+   "TsMean(Greater(Div(Sub($close,$vwap),$vwap),0.0),3)": {
+    "train": -0.06240258365869522,
+    "valid": -0.04585262015461922,
+    "test": -0.04876630753278732
+   },
+   "TsMean(TsMinMaxDiff(Div($high,$low),10),10)": {
+    "train": -0.05687176063656807,
+    "valid": -0.05705967918038368,
+    "test": -0.05187837406992912
+   },
+   "TsMax(Div(Sub($high,$low),$close),20)": {
+    "train": -0.05556328967213631,
+    "valid": -0.05987478047609329,
+    "test": -0.05476155877113342
+   },
+   "TsStd(Div($close,$open),20)": {
+    "train": -0.054332539439201355,
+    "valid": -0.06824993342161179,
+    "test": -0.05415704473853111
+   },
+   "TsStd(Div(Sub($high,$low),$open),10)": {
+    "train": -0.06536161154508591,
+    "valid": -0.052281759679317474,
+    "test": -0.05209798738360405
+   },
+   "TsCorr($close,$volume,14)": {
+    "train": -0.06134842708706856,
+    "valid": -0.0029435185715556145,
+    "test": -0.027482658624649048
+   },
+   "Div(Sub(TsMax($high,5),TsMin($low,5)),$close)": {
+    "train": -0.052629005163908005,
+    "valid": -0.04876793548464775,
+    "test": -0.047080591320991516
+   },
+   "TsMean(Div(Sub($high,$open),$open),5)": {
+    "train": -0.06059405580163002,
+    "valid": -0.055313531309366226,
+    "test": -0.05841745063662529
+   },
+   "Div($close,TsMin($low,10))": {
+    "train": -0.052756842225790024,
+    "valid": -0.04214733466506004,
+    "test": -0.05136701464653015
+   },
+   "TsCorr($close,Div($high,$low),10)": {
+    "train": -0.05751081556081772,
+    "valid": -0.006561003625392914,
+    "test": -0.03046320751309395
+   },
+   "TsMean(Div(Abs(Sub($close,$open)),$open),10)": {
+    "train": -0.05400319769978523,
+    "valid": -0.06246769800782204,
+    "test": -0.05495390295982361
+   },
+   "TsMean(TsCorr($close,$volume,10),10)": {
+    "train": -0.06193166598677635,
+    "valid": -0.00818166509270668,
+    "test": -0.026348311454057693
+   },
+   "TsMean(Div(Sub($high,$low),$vwap),5)": {
+    "train": -0.059249162673950195,
+    "valid": -0.06442178040742874,
+    "test": -0.057345446199178696
+   },
+   "TsMean(Div(TsMinDiff($close,5),$close),5)": {
+    "train": -0.053595419973134995,
+    "valid": -0.035399407148361206,
+    "test": -0.05112983286380768
+   },
+   "Div(TsMinMaxDiff(Div($vwap,$close),10),TsMean(Div($vwap,$close),10))": {
+    "train": -0.05768994241952896,
+    "valid": -0.05599255487322807,
+    "test": -0.05224907398223877
+   },
+   "TsStd(Div(Sub($high,$low),$open),5)": {
+    "train": -0.052586328238248825,
+    "valid": -0.04293990135192871,
+    "test": -0.04460485279560089
+   },
+   "TsCov($volume,$vwap,10)": {
+    "train": -0.06523805111646652,
+    "valid": -0.03839794173836708,
+    "test": -0.053301069885492325
+   }
+  }
+ },
+ "main_csi1000_s1": {
+  "curve": {
+   "1": {
+    "n": 36,
+    "train": 0.08781365305185318,
+    "train_icir": 0.7705168724060059,
+    "valid": 0.050866954028606415,
+    "valid_icir": 0.4040529429912567,
+    "test": 0.061335690319538116,
+    "test_icir": 0.42267483472824097
+   },
+   "5": {
+    "n": 37,
+    "train": 0.0962030291557312,
+    "train_icir": 0.7453155517578125,
+    "valid": 0.06511423736810684,
+    "valid_icir": 0.45478135347366333,
+    "test": 0.07029224187135696,
+    "test_icir": 0.41931623220443726
+   },
+   "10": {
+    "n": 41,
+    "train": 0.09747122973203659,
+    "train_icir": 0.7696937322616577,
+    "valid": 0.06475348025560379,
+    "valid_icir": 0.4783616065979004,
+    "test": 0.07154707610607147,
+    "test_icir": 0.43128710985183716
+   },
+   "20": {
+    "n": 47,
+    "train": 0.09536407142877579,
+    "train_icir": 0.7435839176177979,
+    "valid": 0.06877956539392471,
+    "valid_icir": 0.49778199195861816,
+    "test": 0.07130865752696991,
+    "test_icir": 0.4227282404899597
+   },
+   "30": {
+    "n": 50,
+    "train": 0.09746944904327393,
+    "train_icir": 0.7732016444206238,
+    "valid": 0.07181638479232788,
+    "valid_icir": 0.5344375967979431,
+    "test": 0.07235653698444366,
+    "test_icir": 0.44835442304611206
+   },
+   "40": {
+    "n": 50,
+    "train": 0.09890270978212357,
+    "train_icir": 0.7870789170265198,
+    "valid": 0.07402531802654266,
+    "valid_icir": 0.5500800609588623,
+    "test": 0.07348054647445679,
+    "test_icir": 0.4611099362373352
+   }
+  },
+  "final_singles": {
+   "TsMean(Mul(Sub(Div($close,$vwap),Div($low,$vwap)),Div($volume,TsMean($volume,10))),10)": {
+    "train": -0.07536889612674713,
+    "valid": -0.049035485833883286,
+    "test": -0.05987243726849556
+   },
+   "TsMean(Mul(Div(Sub($close,$open),$vwap),Abs(Div(Sub($close,$vwap),$vwap))),20)": {
+    "train": -0.07409585267305374,
+    "valid": -0.06462412327528,
+    "test": -0.0499209426343441
+   },
+   "TsMean(Div(Sub($high,$open),$open),5)": {
+    "train": -0.06059405580163002,
+    "valid": -0.055313531309366226,
+    "test": -0.05841745063662529
+   },
+   "TsCorr($close,$volume,20)": {
+    "train": -0.058783721178770065,
+    "valid": -0.00133033050224185,
+    "test": -0.023302633315324783
+   },
+   "TsMax(Div($close,$vwap),10)": {
+    "train": -0.06846880167722702,
+    "valid": -0.06068088859319687,
+    "test": -0.05217185616493225
+   },
+   "TsMean(Mul(Sign(Sub($close,$vwap)),Abs(Div(Sub($close,$open),$vwap))),20)": {
+    "train": -0.05902329087257385,
+    "valid": -0.03811972960829735,
+    "test": -0.04946109279990196
+   },
+   "TsMin(Div(Sub($low,$vwap),$vwap),20)": {
+    "train": 0.05839134007692337,
+    "valid": 0.05657275393605232,
+    "test": 0.055167075246572495
+   },
+   "TsMean(TsCorr($close,$volume,10),20)": {
+    "train": -0.06021641939878464,
+    "valid": -0.013765797950327396,
+    "test": -0.02491813525557518
+   },
+   "TsMean(Mul(Div(Sub($close,$open),$open),Div(Sub($high,$low),$vwap)),20)": {
+    "train": -0.08274056762456894,
+    "valid": -0.057391900569200516,
+    "test": -0.059211067855358124
+   },
+   "TsCov(Sub($high,$low),$volume,20)": {
+    "train": -0.08301740884780884,
+    "valid": -0.06712091714143753,
+    "test": -0.060348402708768845
+   },
+   "Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),10),$close)": {
+    "train": -0.058167558163404465,
+    "valid": -0.06738623231649399,
+    "test": -0.05193125084042549
+   },
+   "TsMean(Sub(Div($close,$vwap),Div($open,$vwap)),10)": {
+    "train": -0.05837834253907204,
+    "valid": -0.027741510421037674,
+    "test": -0.04656096175312996
+   },
+   "TsCov($volume,$vwap,10)": {
+    "train": -0.06523805111646652,
+    "valid": -0.03839794173836708,
+    "test": -0.053301069885492325
+   },
+   "TsStd(Div(Sub($high,$low),$close),15)": {
+    "train": -0.0641574114561081,
+    "valid": -0.055557962507009506,
+    "test": -0.054341480135917664
+   },
+   "TsMean(Greater(TsDelta($close,1),TsDelta($volume,1)),10)": {
+    "train": -0.06343646347522736,
+    "valid": -0.013364608399569988,
+    "test": -0.04865554720163345
+   },
+   "Div(TsStd(Sub($high,$low),30),TsMean($close,30))": {
+    "train": -0.07630109786987305,
+    "valid": -0.059609200805425644,
+    "test": -0.06374106556177139
+   },
+   "TsMean(Mul(Sub($close,$open),Div(Sub($high,$low),$vwap)),20)": {
+    "train": -0.06489075720310211,
+    "valid": -0.0398140512406826,
+    "test": -0.035799503326416016
+   },
+   "Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),5),TsMean($close,5))": {
+    "train": -0.06497521698474884,
+    "valid": -0.0647069588303566,
+    "test": -0.057893455028533936
+   },
+   "TsMean(Div(Sub($low,$close),$close),5)": {
+    "train": 0.0687788799405098,
+    "valid": 0.06171323359012604,
+    "test": 0.06400123238563538
+   },
+   "TsMean(Mul(Div(Sub($close,$vwap),$vwap),Div(Sub($high,$low),$vwap)),20)": {
+    "train": -0.06529513001441956,
+    "valid": -0.055601026862859726,
+    "test": -0.046229779720306396
+   },
+   "TsMin(Div(Sub($low,$close),$close),5)": {
+    "train": 0.06237046420574188,
+    "valid": 0.053053855895996094,
+    "test": 0.053665053099393845
+   },
+   "TsMin(Div(Sub($low,$close),$close),20)": {
+    "train": 0.06795251369476318,
+    "valid": 0.06332125514745712,
+    "test": 0.05442849546670914
+   },
+   "Div(TsMax(Div($high,$close),20),TsMin(Div($low,$close),20))": {
+    "train": -0.05937342718243599,
+    "valid": -0.06212672218680382,
+    "test": -0.05579052492976189
+   },
+   "Div(TsMean(TsMad(Sub($high,$low),10),10),TsMean($close,10))": {
+    "train": -0.0590718574821949,
+    "valid": -0.05724964290857315,
+    "test": -0.051852140575647354
+   },
+   "TsCorr($close,Log(Add($volume,1.0)),10)": {
+    "train": -0.05833284929394722,
+    "valid": -0.002511192113161087,
+    "test": -0.02761995606124401
+   },
+   "Div(TsMax(Div($high,$open),20),TsMax(Div($low,$open),20))": {
+    "train": -0.06761128455400467,
+    "valid": -0.05761592462658882,
+    "test": -0.04929936304688454
+   },
+   "Mul(TsMin(Div(Sub($low,$vwap),$vwap),10),TsMax(Div(Sub($high,$vwap),$vwap),10))": {
+    "train": 0.06712798774242401,
+    "valid": 0.06347957253456116,
+    "test": 0.05547091364860535
+   },
+   "TsCov($volume,Sub($high,$low),10)": {
+    "train": -0.07755611091852188,
+    "valid": -0.060551583766937256,
+    "test": -0.060747187584638596
+   },
+   "TsMean(Sub(Div($close,$vwap),Div($low,$vwap)),10)": {
+    "train": -0.07321806252002716,
+    "valid": -0.07201346009969711,
+    "test": -0.06814511120319366
+   },
+   "TsMean(Mul(Sign(Sub($close,$open)),Abs(Div(Sub($close,$vwap),$vwap))),20)": {
+    "train": -0.0602506622672081,
+    "valid": -0.048945385962724686,
+    "test": -0.04340288043022156
+   },
+   "TsMad(Div(Sub($close,$vwap),$vwap),10)": {
+    "train": -0.05986223369836807,
+    "valid": -0.06565500795841217,
+    "test": -0.05493413284420967
+   },
+   "TsCov(TsDelta($volume,1),TsDelta($vwap,1),10)": {
+    "train": -0.07512685656547546,
+    "valid": -0.04131494089961052,
+    "test": -0.052804891020059586
+   },
+   "TsMean(Mul(Sub(Div($close,$vwap),Div($open,$vwap)),Div($volume,TsMean($volume,10))),10)": {
+    "train": -0.061822470277547836,
+    "valid": -0.026546619832515717,
+    "test": -0.04307565465569496
+   },
+   "TsMad($volume,10)": {
+    "train": -0.0695827454328537,
+    "valid": -0.013327343389391899,
+    "test": -0.04829664155840874
+   },
+   "TsMax(Div($close,$vwap),5)": {
+    "train": -0.06386025995016098,
+    "valid": -0.05279034748673439,
+    "test": -0.049142077565193176
+   },
+   "TsCov(Sub($close,$open),$volume,30)": {
+    "train": -0.05816606432199478,
+    "valid": -0.04547012969851494,
+    "test": -0.0346270427107811
+   },
+   "TsMin(Div($low,$close),10)": {
+    "train": 0.06790785491466522,
+    "valid": 0.05621955171227455,
+    "test": 0.05462779477238655
+   },
+   "TsMean(TsMax(Div($high,$open),10),20)": {
+    "train": -0.06059303879737854,
+    "valid": -0.06645994633436203,
+    "test": -0.04850572347640991
+   },
+   "TsStd(Div(Sub($high,$low),$open),10)": {
+    "train": -0.06536161154508591,
+    "valid": -0.052281759679317474,
+    "test": -0.05209798738360405
+   },
+   "TsMean(TsMinMaxDiff(Div($high,$low),20),5)": {
+    "train": -0.05773613974452019,
+    "valid": -0.05384569987654686,
+    "test": -0.05457756295800209
+   },
+   "Div(TsCov($close,$volume,10),Add(TsStd($close,10),0.0001))": {
+    "train": -0.07172463834285736,
+    "valid": -0.012978065758943558,
+    "test": -0.05041886493563652
+   },
+   "TsMean(Mul(Sub(Div($close,$vwap),Div($open,$vwap)),Div($volume,TsMean($volume,10))),20)": {
+    "train": -0.07014718651771545,
+    "valid": -0.03936169296503067,
+    "test": -0.048359066247940063
+   },
+   "TsStd(Div($high,$low),20)": {
+    "train": -0.06952838599681854,
+    "valid": -0.0624915212392807,
+    "test": -0.05874768644571304
+   },
+   "TsMax(Div($high,$open),10)": {
+    "train": -0.06494680047035217,
+    "valid": -0.05344131588935852,
+    "test": -0.05142594873905182
+   },
+   "TsMax(Div($high,TsMean($vwap,5)),5)": {
+    "train": -0.06362210959196091,
+    "valid": -0.04082603007555008,
+    "test": -0.0548882931470871
+   },
+   "TsMax(Div($high,TsMean($vwap,10)),10)": {
+    "train": -0.06567467004060745,
+    "valid": -0.048539552837610245,
+    "test": -0.05847819149494171
+   },
+   "TsMean(Mul(Sub($close,$open),$volume),20)": {
+    "train": -0.07347770035266876,
+    "valid": -0.041446518152952194,
+    "test": -0.05780980736017227
+   },
+   "TsMin(TsMin(Div(Sub($low,$close),$close),5),10)": {
+    "train": 0.0690898448228836,
+    "valid": 0.05953037366271019,
+    "test": 0.054879602044820786
+   },
+   "TsMean(TsStd(Div($high,$low),10),20)": {
+    "train": -0.05880436673760414,
+    "valid": -0.06338818371295929,
+    "test": -0.05551045387983322
+   },
+   "TsMax(Div(Sub($high,$open),$open),5)": {
+    "train": -0.05941406637430191,
+    "valid": -0.04743395373225212,
+    "test": -0.051541946828365326
+   }
+  }
+ },
+ "main_csi1000_s2": {
+  "curve": {
+   "1": {
+    "n": 29,
+    "train": 0.0838114395737648,
+    "train_icir": 0.6598328351974487,
+    "valid": 0.06151765212416649,
+    "valid_icir": 0.45879924297332764,
+    "test": 0.06284129619598389,
+    "test_icir": 0.3874398469924927
+   },
+   "5": {
+    "n": 42,
+    "train": 0.09356605261564255,
+    "train_icir": 0.7161739468574524,
+    "valid": 0.06463569402694702,
+    "valid_icir": 0.4672645330429077,
+    "test": 0.06820368021726608,
+    "test_icir": 0.4075516164302826
+   },
+   "10": {
+    "n": 45,
+    "train": 0.09149254858493805,
+    "train_icir": 0.6751593351364136,
+    "valid": 0.06987626105546951,
+    "valid_icir": 0.48953598737716675,
+    "test": 0.06845195591449738,
+    "test_icir": 0.38647937774658203
+   },
+   "20": {
+    "n": 45,
+    "train": 0.08827273547649384,
+    "train_icir": 0.6602476835250854,
+    "valid": 0.07135206460952759,
+    "valid_icir": 0.510354220867157,
+    "test": 0.06772342324256897,
+    "test_icir": 0.38331785798072815
+   },
+   "30": {
+    "n": 47,
+    "train": 0.09164376556873322,
+    "train_icir": 0.7079412341117859,
+    "valid": 0.06941521912813187,
+    "valid_icir": 0.5265395641326904,
+    "test": 0.06734272092580795,
+    "test_icir": 0.3840252161026001
+   },
+   "40": {
+    "n": 47,
+    "train": 0.09550359845161438,
+    "train_icir": 0.7699138522148132,
+    "valid": 0.0670214295387268,
+    "valid_icir": 0.5419645309448242,
+    "test": 0.06858931481838226,
+    "test_icir": 0.40325188636779785
+   }
+  },
+  "final_singles": {
+   "TsMax(Div($high,$open),20)": {
+    "train": -0.06733740121126175,
+    "valid": -0.057919587939977646,
+    "test": -0.049450088292360306
+   },
+   "TsMean(TsMinMaxDiff(Div($close,$vwap),5),5)": {
+    "train": -0.05604994297027588,
+    "valid": -0.05783824995160103,
+    "test": -0.05100100859999657
+   },
+   "Div(TsStd(Sub($high,$low),30),TsMean(Sub($high,$low),30))": {
+    "train": -0.0542914979159832,
+    "valid": -0.003048608312383294,
+    "test": -0.04171005263924599
+   },
+   "TsStd(Log(Div($high,$low)),20)": {
+    "train": -0.06919237226247787,
+    "valid": -0.06170831248164177,
+    "test": -0.058475036174058914
+   },
+   "TsMax(TsStd(Div($close,$vwap),5),20)": {
+    "train": -0.05613357573747635,
+    "valid": -0.06383912265300751,
+    "test": -0.04997291415929794
+   },
+   "TsStd(Div($close,$open),20)": {
+    "train": -0.054332539439201355,
+    "valid": -0.06824993342161179,
+    "test": -0.05415704473853111
+   },
+   "TsCorr($high,$volume,10)": {
+    "train": -0.05621032416820526,
+    "valid": 0.001284748432226479,
+    "test": -0.026920095086097717
+   },
+   "TsMean(Less(TsDelta($close,1),TsDelta($volume,1)),10)": {
+    "train": 0.05522819235920906,
+    "valid": 0.012278802692890167,
+    "test": 0.04000371694564819
+   },
+   "TsMean(Div(Sub($close,$open),$vwap),20)": {
+    "train": -0.06425590068101883,
+    "valid": -0.04140599071979523,
+    "test": -0.05282033979892731
+   },
+   "Div(Sub(TsMax($high,10),TsMax($open,10)),Add(TsMax($high,10),TsMax($open,10)))": {
+    "train": -0.054978180676698685,
+    "valid": -0.04540254548192024,
+    "test": -0.042704999446868896
+   },
+   "Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),10),$close)": {
+    "train": -0.058167558163404465,
+    "valid": -0.06738623231649399,
+    "test": -0.05193125084042549
+   },
+   "TsMean(Div(Sub($high,$low),$close),5)": {
+    "train": -0.05826330557465553,
+    "valid": -0.06386779248714447,
+    "test": -0.05678710713982582
+   },
+   "Div(TsSum(Mul(Sub($close,$open),$volume),20),Add(TsSum(Abs(Sub($close,$open)),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsMean(Abs(TsDelta(Div($close,$vwap),5)),5)": {
+    "train": -0.056271087378263474,
+    "valid": -0.05867251381278038,
+    "test": -0.05067688971757889
+   },
+   "Div(TsSum(GetGreater(Sub($high,$low),TsMean(Sub($high,$low),20)),20),Add(TsSum(GetLess(Sub($high,$low),TsMean(Sub($high,$low),20)),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsMean(Div(Sub($close,$open),$open),10)": {
+    "train": -0.06044503673911095,
+    "valid": -0.03135639429092407,
+    "test": -0.04899955540895462
+   },
+   "TsMax(TsStd(Div($high,$low),10),30)": {
+    "train": -0.06191561743617058,
+    "valid": -0.0484626442193985,
+    "test": -0.05257382243871689
+   },
+   "TsCorr($close,$volume,20)": {
+    "train": -0.058783721178770065,
+    "valid": -0.00133033050224185,
+    "test": -0.023302633315324783
+   },
+   "TsMean(TsStd(Div(Sub($high,$low),$vwap),20),40)": {
+    "train": -0.05437181890010834,
+    "valid": -0.04883073270320892,
+    "test": -0.045521900057792664
+   },
+   "TsStd(Div(Sub($high,$low),$close),10)": {
+    "train": -0.05910111218690872,
+    "valid": -0.04997251182794571,
+    "test": -0.04961516708135605
+   },
+   "Sub(TsMax(Div($high,$open),10),TsMin(Div($low,$open),10))": {
+    "train": -0.06027204915881157,
+    "valid": -0.05885996297001839,
+    "test": -0.05342838540673256
+   },
+   "Div(TsMad(Div($close,$vwap),20),TsMean(Div($close,$vwap),20))": {
+    "train": -0.05501888319849968,
+    "valid": -0.07403305917978287,
+    "test": -0.052661146968603134
+   },
+   "TsMax(TsStd(Div($close,$open),5),20)": {
+    "train": -0.05417301133275032,
+    "valid": -0.06196128576993942,
+    "test": -0.05184689909219742
+   },
+   "Rank(TsMax(TsMinMaxDiff(Div($high,$low),30),30))": {
+    "train": -0.055189099162817,
+    "valid": -0.04115258902311325,
+    "test": -0.03917253389954567
+   },
+   "TsCorr($close,Log(Add($volume,1.0)),10)": {
+    "train": -0.05833284929394722,
+    "valid": -0.002511192113161087,
+    "test": -0.02761995606124401
+   },
+   "TsMean(Div(Abs(Sub($close,$vwap)),$vwap),10)": {
+    "train": -0.06006460636854172,
+    "valid": -0.06334245949983597,
+    "test": -0.0532543808221817
+   },
+   "Rank(TsMinMaxDiff(Div($high,$low),30))": {
+    "train": -0.05624731630086899,
+    "valid": -0.04973277822136879,
+    "test": -0.048423945903778076
+   },
+   "Rank(TsCov(Div($close,$open),Div($high,$low),20))": {
+    "train": -0.06194888800382614,
+    "valid": -0.03302907943725586,
+    "test": -0.0285485852509737
+   },
+   "TsMean(SLog1p(Sub($close,$open)),20)": {
+    "train": -0.05572155863046646,
+    "valid": -0.038661982864141464,
+    "test": -0.03924937918782234
+   },
+   "TsMax(TsStd(Div($high,$low),5),20)": {
+    "train": -0.05917556211352348,
+    "valid": -0.05383274704217911,
+    "test": -0.05438798666000366
+   },
+   "TsMean(TsStd(Div($high,$low),10),10)": {
+    "train": -0.059564150869846344,
+    "valid": -0.059348929673433304,
+    "test": -0.052776798605918884
+   },
+   "TsCov(Div(Sub($close,$open),$open),Div(Sub($high,$low),$open),10)": {
+    "train": -0.06606248766183853,
+    "valid": -0.03560865297913551,
+    "test": -0.0428917333483696
+   },
+   "TsMean(TsCorr($close,$volume,10),10)": {
+    "train": -0.06193166598677635,
+    "valid": -0.00818166509270668,
+    "test": -0.026348311454057693
+   },
+   "TsCov(TsStd(Div($close,$open),5),$volume,20)": {
+    "train": -0.05734015628695488,
+    "valid": -0.010002074763178825,
+    "test": -0.039464812725782394
+   },
+   "Rank(TsCov(Div($high,$low),$volume,30))": {
+    "train": -0.07125681638717651,
+    "valid": -0.03415059298276901,
+    "test": -0.04148472100496292
+   },
+   "TsMean(TsMinMaxDiff(Div($high,$low),10),20)": {
+    "train": -0.056645121425390244,
+    "valid": -0.06107078120112419,
+    "test": -0.054691243916749954
+   },
+   "Div(TsSum(GetGreater(Sub($high,$low),TsMean(Sub($high,$low),30)),30),Add(TsSum(Abs(Sub(Sub($high,$low),TsMean(Sub($high,$low),30))),30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsStd(Div($high,$open),10)": {
+    "train": -0.06841529905796051,
+    "valid": -0.05523049458861351,
+    "test": -0.053095076233148575
+   },
+   "TsCov(Div(Sub($high,$low),$close),Div($volume,TsMean($volume,20)),20)": {
+    "train": -0.061864569783210754,
+    "valid": -0.01884019374847412,
+    "test": -0.044238459318876266
+   },
+   "Div(TsMad(Sub($high,$low),30),TsMed(Sub($high,$low),30))": {
+    "train": -0.059027016162872314,
+    "valid": -0.006933698896318674,
+    "test": -0.04246595874428749
+   },
+   "TsMean(Div(Sub($close,$vwap),$vwap),10)": {
+    "train": -0.055425114929676056,
+    "valid": -0.031524598598480225,
+    "test": -0.03640483319759369
+   },
+   "TsMax(Div(Abs(Sub($close,$vwap)),$vwap),10)": {
+    "train": -0.05579536780714989,
+    "valid": -0.05409068614244461,
+    "test": -0.050245992839336395
+   },
+   "Div(TsMax($high,5),TsMin($low,5))": {
+    "train": -0.054122209548950195,
+    "valid": -0.049798790365457535,
+    "test": -0.049000084400177
+   },
+   "TsCorr($vwap,$volume,14)": {
+    "train": -0.057925526052713394,
+    "valid": 0.0004618000821210444,
+    "test": -0.02598576992750168
+   },
+   "Div(TsMinMaxDiff(Div($close,$vwap),20),TsMean(Div($close,$vwap),20))": {
+    "train": -0.05582420527935028,
+    "valid": -0.06341543048620224,
+    "test": -0.051367953419685364
+   },
+   "Sub(TsMean(Greater($volume,TsMean($volume,10)),10),TsMean(Less($volume,TsMean($volume,10)),10))": {
+    "train": -0.06906971335411072,
+    "valid": -0.013019713573157787,
+    "test": -0.04588169604539871
+   },
+   "TsStd(Div($close,Ref($close,1)),10)": {
+    "train": -0.058892738074064255,
+    "valid": -0.056319888681173325,
+    "test": -0.05237472802400589
+   },
+   "TsStd(Div(Sub($high,$low),$close),30)": {
+    "train": -0.06763560324907303,
+    "valid": -0.059387460350990295,
+    "test": -0.059247393161058426
+   },
+   "TsMax(Div($close,$vwap),10)": {
+    "train": -0.06846880167722702,
+    "valid": -0.06068088859319687,
+    "test": -0.05217185616493225
+   },
+   "Div(TsMax($high,10),TsMax($low,10))": {
+    "train": -0.06856244802474976,
+    "valid": -0.05208812654018402,
+    "test": -0.05638083815574646
+   }
+  }
+ },
+ "seed_pool_csi300": {
+  "n": 29,
+  "train": 0.05862915515899658,
+  "train_icir": 0.3689555525779724,
+  "valid": -0.017856189981102943,
+  "valid_icir": -0.08764731138944626,
+  "test": 0.0023425465915352106,
+  "test_icir": 0.018032880499958992
+ },
+ "main_csi300_s0": {
+  "curve": {
+   "1": {
+    "n": 29,
+    "train": 0.08162005245685577,
+    "train_icir": 0.5093420147895813,
+    "valid": -0.03099605068564415,
+    "valid_icir": -0.16470929980278015,
+    "test": 0.01721462607383728,
+    "test_icir": 0.11830025166273117
+   },
+   "5": {
+    "n": 43,
+    "train": 0.09840382635593414,
+    "train_icir": 0.5909786820411682,
+    "valid": -0.03912282735109329,
+    "valid_icir": -0.20851832628250122,
+    "test": 0.016902310773730278,
+    "test_icir": 0.11821838468313217
+   },
+   "10": {
+    "n": 46,
+    "train": 0.10416287183761597,
+    "train_icir": 0.6300740242004395,
+    "valid": -0.04295133799314499,
+    "valid_icir": -0.22933556139469147,
+    "test": 0.015156948007643223,
+    "test_icir": 0.09874233603477478
+   },
+   "20": {
+    "n": 46,
+    "train": 0.0992676168680191,
+    "train_icir": 0.5848909616470337,
+    "valid": -0.041754383593797684,
+    "valid_icir": -0.2062591314315796,
+    "test": 0.01042612548917532,
+    "test_icir": 0.0704941600561142
+   },
+   "30": {
+    "n": 41,
+    "train": 0.10096468031406403,
+    "train_icir": 0.5983749032020569,
+    "valid": -0.019046293571591377,
+    "valid_icir": -0.0940951406955719,
+    "test": 0.020206449553370476,
+    "test_icir": 0.12217030674219131
+   },
+   "40": {
+    "n": 43,
+    "train": 0.09642993658781052,
+    "train_icir": 0.5877572894096375,
+    "valid": -0.005642157979309559,
+    "valid_icir": -0.02875102497637272,
+    "test": 0.022795813158154488,
+    "test_icir": 0.13702641427516937
+   }
+  },
+  "final_singles": {
+   "TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),$volume,20)": {
+    "train": -0.050345778465270996,
+    "valid": -0.024502884596586227,
+    "test": -0.03254300355911255
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($open,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($open,1)))),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsMad(Div($volume,TsMean($volume,20)),20)": {
+    "train": -0.044486500322818756,
+    "valid": -0.0068015665747225285,
+    "test": -0.027189986780285835
+   },
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),10)": {
+    "train": 0.04649065062403679,
+    "valid": -0.03892908990383148,
+    "test": 0.009429569356143475
+   },
+   "Div(TsStd($volume,20),TsMean($volume,20))": {
+    "train": -0.05629414692521095,
+    "valid": -0.0017582839354872704,
+    "test": -0.023524459451436996
+   },
+   "TsCorr(TsPctChange($close,30),TsPctChange($volume,30),30)": {
+    "train": -0.0482989177107811,
+    "valid": 0.004190560430288315,
+    "test": -0.0040464457124471664
+   },
+   "Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsCorr($close,$volume,20)))": {
+    "train": 0.0467735156416893,
+    "valid": 0.0007505990797653794,
+    "test": 0.017781145870685577
+   },
+   "TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)": {
+    "train": -0.05751087889075279,
+    "valid": 0.0056119514629244804,
+    "test": 0.0014152261428534985
+   },
+   "TsCorr(Div(Sub($close,TsMin($low,20)),TsMinMaxDiff($high,20)),Div($volume,TsMean($volume,20)),20)": {
+    "train": -0.05360443890094757,
+    "valid": -0.012990939430892467,
+    "test": -0.020646721124649048
+   },
+   "TsMean(Div(TsMaxDiff($high,30),Sub($high,$low)),30)": {
+    "train": 0.051090680062770844,
+    "valid": -0.00605890154838562,
+    "test": -0.00503493333235383
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(Mul(TsStd($volume,20),TsStd($close,20)),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsIr($volume,30)": {
+    "train": 0.06432653218507767,
+    "valid": -0.0018910127691924572,
+    "test": 0.020058851689100266
+   },
+   "TsCorr(TsDelta($close,5),TsDelta($volume,5),20)": {
+    "train": -0.060565680265426636,
+    "valid": -0.01898411475121975,
+    "test": -0.024903133511543274
+   },
+   "TsCorr(TsEMA($close,20),TsEMA($volume,20),20)": {
+    "train": -0.05532907694578171,
+    "valid": 0.013092484325170517,
+    "test": 0.008166304789483547
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),20)": {
+    "train": 0.04725899174809456,
+    "valid": -0.03217652440071106,
+    "test": 0.011467497795820236
+   },
+   "Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))": {
+    "train": 0.05346095189452171,
+    "valid": 0.00025404038024134934,
+    "test": 0.014461231417953968
+   },
+   "Div(TsMax($volume,30),Add(TsMean($volume,30),0.0001))": {
+    "train": -0.05879683792591095,
+    "valid": 0.015573900192975998,
+    "test": -0.016947729513049126
+   },
+   "TsMean(Div(TsMaxDiff($high,30),TsMean(Sub($high,$low),30)),30)": {
+    "train": 0.04641946032643318,
+    "valid": -0.10980767011642456,
+    "test": -0.01667381264269352
+   },
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),20)": {
+    "train": 0.06239554286003113,
+    "valid": -0.041413482278585434,
+    "test": 0.01102372631430626
+   },
+   "Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsMean(TsCorr($close,$volume,5),20)))": {
+    "train": 0.04813118651509285,
+    "valid": 0.005416559986770153,
+    "test": 0.020227238535881042
+   },
+   "TsCorr($close,$volume,30)": {
+    "train": -0.07449821382761002,
+    "valid": -0.004541235975921154,
+    "test": -0.016245275735855103
+   },
+   "Div(TsStd(Div(Sub($high,$low),$open),20),Add(TsMean(Div(Sub($high,$low),$open),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsMean(TsCorr($high,$volume,20),20)": {
+    "train": -0.07475461065769196,
+    "valid": -0.02066395990550518,
+    "test": -0.011515977792441845
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($close,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr(TsDelta($close,20),TsDelta($volume,20),20)": {
+    "train": -0.053800713270902634,
+    "valid": -0.01424624677747488,
+    "test": -0.021523118019104004
+   },
+   "TsCorr($close,Log(Add($volume,1.0)),10)": {
+    "train": -0.05244303494691849,
+    "valid": 0.0028457159642130136,
+    "test": -0.019100766628980637
+   },
+   "TsCorr($vwap,$volume,15)": {
+    "train": -0.06119656562805176,
+    "valid": -0.0018194790463894606,
+    "test": -0.020699430257081985
+   },
+   "TsCorr(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1)),20)": {
+    "train": -0.05603805184364319,
+    "valid": -0.0015847466420382261,
+    "test": -0.02592269517481327
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsStd($volume,20),TsStd($vwap,20)),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr($close,TsEMA($volume,10),20)": {
+    "train": -0.05125654488801956,
+    "valid": -0.0015164412325248122,
+    "test": -0.01699976436793804
+   },
+   "Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))": {
+    "train": 0.06091416999697685,
+    "valid": -0.03772789612412453,
+    "test": -0.014367588795721531
+   },
+   "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Div(Sub($close,Ref($close,1)),Add(Abs(Sub($close,Ref($close,1))),0.0001)),30)": {
+    "train": -0.06147893890738487,
+    "valid": -0.015037832781672478,
+    "test": -0.030724385753273964
+   },
+   "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsRank($close,30),30)": {
+    "train": 0.05065659061074257,
+    "valid": 0.008480043150484562,
+    "test": 0.006044748704880476
+   },
+   "TsCorr($volume,$close,20)": {
+    "train": -0.0659661665558815,
+    "valid": -0.0020990194752812386,
+    "test": -0.02077103964984417
+   },
+   "TsMean(Div(TsStd(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),20)": {
+    "train": -0.04799550399184227,
+    "valid": 0.018983276560902596,
+    "test": -0.012193343602120876
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),60)": {
+    "train": 0.06901515275239944,
+    "valid": -0.006809522397816181,
+    "test": -0.0143510103225708
+   },
+   "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsMinDiff($close,30),30)": {
+    "train": -0.050990067422389984,
+    "valid": 0.002308985684067011,
+    "test": -0.006104184314608574
+   },
+   "TsCorr(TsDelta($vwap,5),TsDelta($volume,5),15)": {
+    "train": -0.060825180262327194,
+    "valid": -0.018485546112060547,
+    "test": -0.01987764984369278
+   },
+   "TsCorr($volume,$high,10)": {
+    "train": -0.05687433108687401,
+    "valid": 0.002364122774451971,
+    "test": -0.022633319720625877
+   },
+   "TsCorr(TsRank($close,10),TsRank($volume,10),20)": {
+    "train": -0.042560771107673645,
+    "valid": -0.021315373480319977,
+    "test": -0.02355116605758667
+   },
+   "Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,20)))": {
+    "train": 0.0637146383523941,
+    "valid": 0.004068377893418074,
+    "test": 0.01598357781767845
+   },
+   "TsCorr(TsEMA($close,10),TsEMA($volume,10),20)": {
+    "train": -0.052023813128471375,
+    "valid": 0.003295550122857094,
+    "test": -0.0032970185857266188
+   },
+   "Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))": {
+    "train": 0.0533527135848999,
+    "valid": -0.04056986793875694,
+    "test": -0.01563543826341629
+   },
+   "TsCorr(Div(Sub($close,TsMin($low,20)),TsMinMaxDiff($high,20)),$volume,20)": {
+    "train": -0.046612467616796494,
+    "valid": -0.013889945112168789,
+    "test": -0.0294986292719841
+   },
+   "Rank(TsCov($close,$volume,20))": {
+    "train": -0.04767649248242378,
+    "valid": -0.02956007607281208,
+    "test": -0.03107641637325287
+   },
+   "TsIr($volume,20)": {
+    "train": 0.04755477234721184,
+    "valid": 0.0012617199681699276,
+    "test": 0.017748968675732613
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsMean($volume,20),TsMean(Abs(Sub($vwap,Ref($vwap,1))),20)),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($close,1)))),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Sub(Rank(Greater($close,$open)),Rank(TsCov($close,$volume,10)))": {
+    "train": 0.04922958463430405,
+    "valid": -0.029190819710493088,
+    "test": -0.011872301809489727
+   },
+   "Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,10)))": {
+    "train": 0.052770115435123444,
+    "valid": 1.2259423783689272e-05,
+    "test": 0.014488057233393192
+   }
+  }
+ },
+ "main_csi300_s1": {
+  "curve": {
+   "1": {
+    "n": 27,
+    "train": 0.08417123556137085,
+    "train_icir": 0.5514995455741882,
+    "valid": -0.021109620109200478,
+    "valid_icir": -0.12001063674688339,
+    "test": 0.015219385735690594,
+    "test_icir": 0.1072159856557846
+   },
+   "5": {
+    "n": 39,
+    "train": 0.09355992823839188,
+    "train_icir": 0.6314072012901306,
+    "valid": -0.03847767040133476,
+    "valid_icir": -0.22099164128303528,
+    "test": 0.012907142750918865,
+    "test_icir": 0.09502443671226501
+   },
+   "10": {
+    "n": 41,
+    "train": 0.10338015109300613,
+    "train_icir": 0.6888771653175354,
+    "valid": -0.03762669488787651,
+    "valid_icir": -0.2092203050851822,
+    "test": 0.011601331643760204,
+    "test_icir": 0.08804162591695786
+   },
+   "20": {
+    "n": 40,
+    "train": 0.10122250765562057,
+    "train_icir": 0.7101733684539795,
+    "valid": -0.0387372151017189,
+    "valid_icir": -0.2350713163614273,
+    "test": 0.010870800353586674,
+    "test_icir": 0.08280761539936066
+   },
+   "30": {
+    "n": 42,
+    "train": 0.09090647846460342,
+    "train_icir": 0.6252868175506592,
+    "valid": -0.0326378308236599,
+    "valid_icir": -0.20584194362163544,
+    "test": 0.005058527458459139,
+    "test_icir": 0.03750162199139595
+   },
+   "40": {
+    "n": 45,
+    "train": 0.0907193124294281,
+    "train_icir": 0.606306254863739,
+    "valid": -0.030022945255041122,
+    "valid_icir": -0.1914532631635666,
+    "test": 0.0025429052766412497,
+    "test_icir": 0.018258627504110336
+   }
+  },
+  "final_singles": {
+   "Div(TsStd(Div(Sub($high,$low),$close),20),TsMean(Div(Sub($high,$low),$close),20))": {
+    "train": -0.04500482603907585,
+    "valid": 0.029337996616959572,
+    "test": -0.014430396258831024
+   },
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),30)": {
+    "train": 0.06819207221269608,
+    "valid": -0.03124539740383625,
+    "test": 0.00431459117680788
+   },
+   "TsCorr(TsDelta(Div($high,$open),10),TsDelta(Div($low,$open),10),30)": {
+    "train": 0.04656176269054413,
+    "valid": -0.025066835805773735,
+    "test": 0.005355737637728453
+   },
+   "TsCorr(TsDelta(Div($high,$open),10),TsDelta(Div($low,$open),10),60)": {
+    "train": 0.05701451748609543,
+    "valid": -0.03106846660375595,
+    "test": -0.009414399974048138
+   },
+   "TsCorr(TsDelta(Div($high,$vwap),10),TsDelta(Div($low,$vwap),10),20)": {
+    "train": 0.05456327646970749,
+    "valid": -0.0507156066596508,
+    "test": 0.0023425789549946785
+   },
+   "Div(TsSum(Sub($close,TsMean($close,30)),30),Add(TsStd($close,30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),20)": {
+    "train": 0.03547730669379234,
+    "valid": -0.02547305077314377,
+    "test": 0.0022376507986336946
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),20)": {
+    "train": 0.04725899174809456,
+    "valid": -0.03217652440071106,
+    "test": 0.011467497795820236
+   },
+   "TsCorr(TsDelta(Div($high,$vwap),10),TsDelta(Div($low,$vwap),10),30)": {
+    "train": 0.06179545447230339,
+    "valid": -0.03476039320230484,
+    "test": -0.0026257189456373453
+   },
+   "TsCorr(TsDelta(Div($high,$vwap),5),TsDelta(Div($low,$vwap),5),30)": {
+    "train": 0.058624882251024246,
+    "valid": -0.01652677170932293,
+    "test": -0.01019572839140892
+   },
+   "TsCorr(TsPctChange(Div($high,$vwap),20),TsPctChange(Div($low,$vwap),20),20)": {
+    "train": 0.058729276061058044,
+    "valid": -0.015926415100693703,
+    "test": 0.0051642064936459064
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsDelta($vwap,1),40)": {
+    "train": 0.056762244552373886,
+    "valid": -0.0044409786351025105,
+    "test": -0.014441507868468761
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),30)": {
+    "train": 0.05835378170013428,
+    "valid": -0.02228047139942646,
+    "test": 0.006647253874689341
+   },
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),20)": {
+    "train": 0.06239554286003113,
+    "valid": -0.041413482278585434,
+    "test": 0.01102372631430626
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),40)": {
+    "train": 0.05143367499113083,
+    "valid": -0.014890087768435478,
+    "test": -0.004320506472140551
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($close,$open),$vwap),20)": {
+    "train": 0.03902105987071991,
+    "valid": -0.03021889552474022,
+    "test": 0.010009823366999626
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),40)": {
+    "train": 0.06508541107177734,
+    "valid": -0.014330912381410599,
+    "test": -0.0014353517908602953
+   },
+   "TsCorr(TsDelta(Div($high,$open),10),TsDelta(Div($low,$open),10),40)": {
+    "train": 0.05010859668254852,
+    "valid": -0.018366623669862747,
+    "test": 0.0011744583025574684
+   },
+   "Div(TsStd($volume,30),Add(TsMean($volume,30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$low),Add(Sub($high,$low),0.0001)),20)": {
+    "train": 0.04519464820623398,
+    "valid": 0.006098113022744656,
+    "test": -0.002742685144767165
+   },
+   "TsCorr(TsMaxDiff($high,10),TsMinDiff($low,10),60)": {
+    "train": 0.04010432958602905,
+    "valid": -0.01154547929763794,
+    "test": -0.02702895738184452
+   },
+   "TsCorr(TsDelta(Div($high,$vwap),5),TsDelta(Div($low,$vwap),5),20)": {
+    "train": 0.0545291006565094,
+    "valid": -0.028607390820980072,
+    "test": 0.0026491652242839336
+   },
+   "TsCorr(TsDelta(Div(Sub($high,$open),$close),10),TsDelta(Div(Sub($open,$low),$close),10),20)": {
+    "train": -0.03794356808066368,
+    "valid": 0.03437338024377823,
+    "test": -0.0019463071366772056
+   },
+   "TsCorr(TsPctChange($high,5),TsPctChange($low,5),20)": {
+    "train": 0.03516034409403801,
+    "valid": -0.022715678438544273,
+    "test": 0.02181135304272175
+   },
+   "TsCorr(TsDelta(Div($high,$close),10),TsDelta(Div($low,$close),10),60)": {
+    "train": 0.05093427747488022,
+    "valid": -0.028558053076267242,
+    "test": 0.005096592474728823
+   },
+   "TsCorr($close,Log(Add($volume,1.0)),10)": {
+    "train": -0.05244303494691849,
+    "valid": 0.0028457159642130136,
+    "test": -0.019100766628980637
+   },
+   "TsCorr(TsDelta(Div($high,$close),10),TsDelta(Div($low,$close),10),30)": {
+    "train": 0.041120365262031555,
+    "valid": -0.024380670860409737,
+    "test": 0.016104450449347496
+   },
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),10)": {
+    "train": 0.04649065062403679,
+    "valid": -0.03892908990383148,
+    "test": 0.009429569356143475
+   },
+   "TsCorr(TsMaxDiff($high,10),TsMinDiff($low,10),30)": {
+    "train": 0.03502881899476051,
+    "valid": -0.02740653231739998,
+    "test": -0.014729985035955906
+   },
+   "TsCorr(Div(Sub($close,$open),$vwap),Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),20)": {
+    "train": 0.04920033738017082,
+    "valid": -0.03181175887584686,
+    "test": 0.01966685801744461
+   },
+   "TsCorr(TsDelta(Div($high,$vwap),10),TsDelta(Div($low,$vwap),10),60)": {
+    "train": 0.06714252382516861,
+    "valid": -0.03835306689143181,
+    "test": -0.010601582005620003
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsRank(TsDelta($vwap,1),20),20)": {
+    "train": -0.047589633613824844,
+    "valid": -0.016267849132418633,
+    "test": -0.0087610287591815
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($close,$open),$vwap),60)": {
+    "train": 0.05723566934466362,
+    "valid": 0.003597260918468237,
+    "test": -0.008562294766306877
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),30)": {
+    "train": 0.043631743639707565,
+    "valid": -0.023285802453756332,
+    "test": 0.0006103459163568914
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),60)": {
+    "train": 0.06901515275239944,
+    "valid": -0.006809522397816181,
+    "test": -0.0143510103225708
+   },
+   "TsCorr(TsIr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),20),TsIr(TsDelta($volume,1),20),20)": {
+    "train": -0.03731236979365349,
+    "valid": -0.020844165235757828,
+    "test": -0.009743371047079563
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$low),Add(Sub($high,$low),0.0001)),30)": {
+    "train": 0.04984935373067856,
+    "valid": 0.004920402076095343,
+    "test": -0.010792256332933903
+   },
+   "TsCorr(Div(Sub($close,$open),$vwap),TsRank(Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),20),20)": {
+    "train": -0.048417385667562485,
+    "valid": 0.025722326710820198,
+    "test": -0.015999898314476013
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsDelta($vwap,1),60)": {
+    "train": 0.05767517164349556,
+    "valid": -0.020429959520697594,
+    "test": -0.02926359511911869
+   },
+   "Div(Sub(TsMean($high,30),TsMean($low,30)),Add(TsStd(Sub($high,$low),30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div(Sub($vwap,$open),$vwap),60)": {
+    "train": 0.05882994830608368,
+    "valid": -0.010688102804124355,
+    "test": -0.015629760921001434
+   },
+   "TsCorr(TsDelta(Div($high,$open),5),TsDelta(Div($low,$open),5),30)": {
+    "train": 0.048034895211458206,
+    "valid": -0.007798302918672562,
+    "test": 0.0016468297690153122
+   },
+   "TsCorr($volume,$close,30)": {
+    "train": -0.07449821382761002,
+    "valid": -0.004541235975921154,
+    "test": -0.016245275735855103
+   },
+   "TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),TsDelta($vwap,1),20)": {
+    "train": 0.05023186653852463,
+    "valid": 0.0036802978720515966,
+    "test": 0.011052715592086315
+   },
+   "Div(Sub(TsMax(Div(Sub($close,$low),Add(Sub($high,$low),1e-06)),30),TsMin(Div(Sub($close,$low),Add(Sub($high,$low),1e-06)),30)),Add(TsMean(Div(Sub($close,$low),Add(Sub($high,$low),1e-06)),30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Div(Sub(TsMax($volume,10),TsMin($volume,10)),Add(TsMean($volume,10),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr(Div(Sub($close,$open),Sub($high,$low)),TsDelta($volume,1),20)": {
+    "train": -0.03885563090443611,
+    "valid": 0.0023300324101001024,
+    "test": -0.020859481766819954
+   },
+   "TsCorr(TsPctChange(Div($high,$vwap),5),TsPctChange(Div($low,$vwap),5),20)": {
+    "train": 0.05482708290219307,
+    "valid": -0.04388933256268501,
+    "test": 0.00561362924054265
+   },
+   "TsCorr(TsDelta(Div($high,$vwap),20),TsDelta(Div($low,$vwap),20),20)": {
+    "train": 0.05646634101867676,
+    "valid": -0.017475813627243042,
+    "test": 0.0011678229784592986
+   },
+   "TsCorr(TsDelta($high,5),TsDelta($low,5),20)": {
+    "train": 0.03509853407740593,
+    "valid": -0.01806442253291607,
+    "test": 0.012437596917152405
+   }
+  }
+ },
+ "main_csi300_s2": {
+  "curve": {
+   "1": {
+    "n": 34,
+    "train": 0.09598731994628906,
+    "train_icir": 0.5875367522239685,
+    "valid": -0.03401634842157364,
+    "valid_icir": -0.16436676681041718,
+    "test": 0.013661353848874569,
+    "test_icir": 0.10066819190979004
+   },
+   "5": {
+    "n": 41,
+    "train": 0.0999084860086441,
+    "train_icir": 0.6451134085655212,
+    "valid": -0.020281335338950157,
+    "valid_icir": -0.11311621218919754,
+    "test": 0.021439479663968086,
+    "test_icir": 0.14314913749694824
+   },
+   "10": {
+    "n": 43,
+    "train": 0.10356195271015167,
+    "train_icir": 0.6359713077545166,
+    "valid": -0.022397279739379883,
+    "valid_icir": -0.12062636017799377,
+    "test": 0.020709440112113953,
+    "test_icir": 0.12917494773864746
+   },
+   "20": {
+    "n": 46,
+    "train": 0.097462497651577,
+    "train_icir": 0.6200448870658875,
+    "valid": -0.005296632647514343,
+    "valid_icir": -0.029045619070529938,
+    "test": 0.027266250923275948,
+    "test_icir": 0.15586912631988525
+   },
+   "30": {
+    "n": 48,
+    "train": 0.09164229780435562,
+    "train_icir": 0.5940546989440918,
+    "valid": 0.007194752339273691,
+    "valid_icir": 0.038507889956235886,
+    "test": 0.029837284237146378,
+    "test_icir": 0.17266441881656647
+   },
+   "40": {
+    "n": 48,
+    "train": 0.09063566476106644,
+    "train_icir": 0.5803680419921875,
+    "valid": 0.011038124561309814,
+    "valid_icir": 0.05715372785925865,
+    "test": 0.029308736324310303,
+    "test_icir": 0.1671074628829956
+   }
+  },
+  "final_singles": {
+   "TsCorr(Sub(Div($close,Ref($close,5)),1.0),Sub(Div($volume,Ref($volume,5)),1.0),20)": {
+    "train": -0.05385473743081093,
+    "valid": -0.023116905242204666,
+    "test": -0.027837902307510376
+   },
+   "TsCorr(Log(Add(Div($high,Ref($high,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),20)": {
+    "train": -0.057910799980163574,
+    "valid": 0.0031244440469890833,
+    "test": -0.02189905010163784
+   },
+   "TsCorr(Log(Add(Div(TsMean($close,5),Ref(TsMean($close,5),1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),60)": {
+    "train": -0.05181743577122688,
+    "valid": -0.010536001063883305,
+    "test": 0.004649701062589884
+   },
+   "TsCorr(Log(Add(Div($high,Ref($close,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),20)": {
+    "train": -0.04926488175988197,
+    "valid": 0.0017846807604655623,
+    "test": -0.020311905071139336
+   },
+   "TsCorr(Greater($close,TsMean($close,20)),TsMean($volume,20),20)": {
+    "train": -0.04937027767300606,
+    "valid": 0.006955980323255062,
+    "test": 0.002159619238227606
+   },
+   "TsCorr(TsPctChange($close,20),TsPctChange($volume,20),60)": {
+    "train": -0.05291776731610298,
+    "valid": 0.00829054694622755,
+    "test": -0.0063357786275446415
+   },
+   "Rank(TsCov($close,$volume,30))": {
+    "train": -0.05343088135123253,
+    "valid": -0.026380937546491623,
+    "test": -0.029215574264526367
+   },
+   "TsMean(TsCorr($close,$volume,20),20)": {
+    "train": -0.07249373197555542,
+    "valid": -0.022770175710320473,
+    "test": -0.01808304898440838
+   },
+   "TsCorr(Log(Add(Div($vwap,Ref($vwap,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),60)": {
+    "train": -0.05394713580608368,
+    "valid": -0.011397399939596653,
+    "test": -0.01835394650697708
+   },
+   "TsCorr(TsMaxDiff($close,30),$volume,30)": {
+    "train": -0.048045918345451355,
+    "valid": -0.007757615298032761,
+    "test": -0.03212109953165054
+   },
+   "Div(TsStd(Div(Sub($high,$low),$open),20),Add(TsMean(Div(Sub($high,$low),$open),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),Div(Sub($volume,TsMean($volume,20)),TsStd($volume,20)),20)": {
+    "train": -0.054263610392808914,
+    "valid": -0.0281894039362669,
+    "test": -0.023602832108736038
+   },
+   "TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($vwap,$low),$vwap),20)": {
+    "train": -0.06239554286003113,
+    "valid": 0.0414135605096817,
+    "test": -0.011023737490177155
+   },
+   "Div(TsStd($volume,20),TsMean($volume,20))": {
+    "train": -0.05629414692521095,
+    "valid": -0.0017582839354872704,
+    "test": -0.023524459451436996
+   },
+   "Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30))": {
+    "train": -0.05435528978705406,
+    "valid": 0.024083949625492096,
+    "test": -0.016566039994359016
+   },
+   "TsCorr(Div(Sub($close,TsMean($close,10)),TsStd($close,10)),Div(Sub($volume,TsMean($volume,10)),TsStd($volume,10)),30)": {
+    "train": -0.05777021497488022,
+    "valid": -0.025554107502102852,
+    "test": -0.025097733363509178
+   },
+   "TsCorr(TsDelta($close,10),TsDelta($volume,10),10)": {
+    "train": -0.05182398483157158,
+    "valid": -0.002750675193965435,
+    "test": -0.022481461986899376
+   },
+   "TsCorr(TsEMA($close,10),TsEMA($volume,10),20)": {
+    "train": -0.052023813128471375,
+    "valid": 0.003295550122857094,
+    "test": -0.0032970185857266188
+   },
+   "Div(TsMax($volume,20),Add(TsMean($volume,20),0.0001))": {
+    "train": -0.047513823956251144,
+    "valid": 0.006424895022064447,
+    "test": -0.02003028430044651
+   },
+   "TsCorr(Div(Sub($close,TsMean($close,10)),TsStd($close,10)),Div(Sub($volume,TsMean($volume,10)),TsStd($volume,10)),20)": {
+    "train": -0.05601038038730621,
+    "valid": -0.022640857845544815,
+    "test": -0.02380913496017456
+   },
+   "TsCorr(TsEMA($close,20),TsEMA($volume,20),20)": {
+    "train": -0.05532907694578171,
+    "valid": 0.013092484325170517,
+    "test": 0.008166304789483547
+   },
+   "TsCorr(Log(Add(Div($vwap,Ref($vwap,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),20)": {
+    "train": -0.053065065294504166,
+    "valid": -0.0038312794640660286,
+    "test": -0.025674672797322273
+   },
+   "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsRank($close,10),20)": {
+    "train": 0.05642903968691826,
+    "valid": 0.007886528968811035,
+    "test": 0.012886540032923222
+   },
+   "TsCov(Log(Add(Div($vwap,Ref($vwap,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),20)": {
+    "train": -0.05963754281401634,
+    "valid": -0.023286670446395874,
+    "test": -0.038108229637145996
+   },
+   "TsCorr(SLog1p(Div($volume,TsMean($volume,20))),SLog1p(Div($vwap,TsMean($vwap,20))),20)": {
+    "train": -0.05389874801039696,
+    "valid": -0.020678510889410973,
+    "test": -0.02221791259944439
+   },
+   "TsCorr($close,Log(Add($volume,1.0)),10)": {
+    "train": -0.05244303494691849,
+    "valid": 0.0028457159642130136,
+    "test": -0.019100766628980637
+   },
+   "Div(TsMad(Sub($high,$low),30),TsMean(Sub($high,$low),30))": {
+    "train": -0.062620609998703,
+    "valid": 0.020460037514567375,
+    "test": -0.023914391174912453
+   },
+   "TsCorr(Greater($close,TsMean($close,20)),$volume,20)": {
+    "train": -0.04942242056131363,
+    "valid": 0.0034549927804619074,
+    "test": -0.008121930994093418
+   },
+   "Div(TsStd(Sub($close,$vwap),30),TsMean(Sub($high,$low),30))": {
+    "train": -0.048725392669439316,
+    "valid": 0.011676887981593609,
+    "test": 0.0026257745921611786
+   },
+   "TsCorr(TsDelta($close,30),$volume,30)": {
+    "train": -0.04766339808702469,
+    "valid": -0.008542961440980434,
+    "test": -0.018535984680056572
+   },
+   "TsCorr(TsPctChange($close,30),TsPctChange($volume,30),30)": {
+    "train": -0.0482989177107811,
+    "valid": 0.004190560430288315,
+    "test": -0.0040464457124471664
+   },
+   "TsCorr(TsRank($close,5),TsRank($volume,5),20)": {
+    "train": -0.047582417726516724,
+    "valid": -0.01978948339819908,
+    "test": -0.023577997460961342
+   },
+   "TsIr($volume,20)": {
+    "train": 0.04755477234721184,
+    "valid": 0.0012617199681699276,
+    "test": 0.017748968675732613
+   },
+   "TsCorr($close,$volume,20)": {
+    "train": -0.0659661665558815,
+    "valid": -0.0020990194752812386,
+    "test": -0.02077103964984417
+   },
+   "TsCorr(TsDelta($close,20),TsDelta($volume,20),20)": {
+    "train": -0.053800713270902634,
+    "valid": -0.01424624677747488,
+    "test": -0.021523118019104004
+   },
+   "TsCorr(Div(Sub($close,TsMean($close,5)),TsStd($close,5)),Div(Sub($volume,TsMean($volume,5)),TsStd($volume,5)),20)": {
+    "train": -0.06337431073188782,
+    "valid": -0.017418958246707916,
+    "test": -0.02578066475689411
+   },
+   "TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),60)": {
+    "train": -0.06901517510414124,
+    "valid": 0.006809458136558533,
+    "test": 0.014351001009345055
+   },
+   "Div(TsSum(Mul(TsDelta($volume,1),Sign(TsDelta($close,1))),20),Add(TsSum(Abs(TsDelta($volume,1)),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr(TsDelta($close,1),TsDelta($volume,1),30)": {
+    "train": -0.052415769547224045,
+    "valid": -0.017648303881287575,
+    "test": -0.033346787095069885
+   },
+   "TsCorr(Log(Add(Div($close,Ref($close,1)),1.0)),Log(Add(Div($volume,Ref($volume,1)),1.0)),60)": {
+    "train": -0.04801034554839134,
+    "valid": -0.029574252665042877,
+    "test": -0.02908681146800518
+   },
+   "TsCorr(TsDelta($volume,5),TsDelta($vwap,5),15)": {
+    "train": -0.060825180262327194,
+    "valid": -0.018485546112060547,
+    "test": -0.01987764984369278
+   },
+   "TsCorr(TsDelta($close,5),TsDelta($volume,5),10)": {
+    "train": -0.04921166971325874,
+    "valid": -0.013459322974085808,
+    "test": -0.015729466453194618
+   },
+   "TsCov(TsDelta($volume,1),TsDelta($low,1),20)": {
+    "train": -0.04856828600168228,
+    "valid": -0.008667574264109135,
+    "test": -0.012251617386937141
+   },
+   "TsCorr(Greater($close,$open),$volume,10)": {
+    "train": -0.05027598887681961,
+    "valid": 0.00024507762282155454,
+    "test": -0.02096562087535858
+   },
+   "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Log(Add(Div($vwap,Ref($vwap,1)),1.0)),30)": {
+    "train": -0.05574452131986618,
+    "valid": -0.02295565791428089,
+    "test": -0.027432642877101898
+   },
+   "TsCorr(SLog1p(TsDelta($close,5)),SLog1p(TsDelta($volume,5)),20)": {
+    "train": -0.05464692413806915,
+    "valid": -0.022131813690066338,
+    "test": -0.022137422114610672
+   },
+   "TsCorr(TsPctChange($close,10),TsPctChange($volume,10),20)": {
+    "train": -0.049271780997514725,
+    "valid": -0.023779956623911858,
+    "test": -0.028614824637770653
+   },
+   "Div(Sub(TsMax($volume,30),TsMin($volume,30)),TsMean($volume,30))": {
+    "train": -0.06367800384759903,
+    "valid": 0.012303118593990803,
+    "test": -0.019689222797751427
+   },
+   "TsCorr(TsMinDiff($close,30),$volume,30)": {
+    "train": -0.06828364729881287,
+    "valid": -0.01134647335857153,
+    "test": -0.030865440145134926
+   },
+   "TsCorr($close,$volume,30)": {
+    "train": -0.07449821382761002,
+    "valid": -0.004541235975921154,
+    "test": -0.016245275735855103
+   }
+  }
+ },
+ "seed_pool_csi500": {
+  "n": 29,
+  "train": 0.047213949263095856,
+  "train_icir": 0.39147326350212097,
+  "valid": 0.011815113015472889,
+  "valid_icir": 0.09903468191623688,
+  "test": 0.023197785019874573,
+  "test_icir": 0.15894567966461182
+ },
+ "main_csi500_s0": {
+  "curve": {
+   "1": {
+    "n": 32,
+    "train": 0.05663014575839043,
+    "train_icir": 0.49431827664375305,
+    "valid": 0.0016103447414934635,
+    "valid_icir": 0.019103286787867546,
+    "test": 0.03387217968702316,
+    "test_icir": 0.24144776165485382
+   },
+   "5": {
+    "n": 42,
+    "train": 0.07427018880844116,
+    "train_icir": 0.5604215264320374,
+    "valid": 0.01333628036081791,
+    "valid_icir": 0.12034454196691513,
+    "test": 0.04111718013882637,
+    "test_icir": 0.2463483363389969
+   },
+   "10": {
+    "n": 43,
+    "train": 0.07886497676372528,
+    "train_icir": 0.6047752499580383,
+    "valid": 0.009219356812536716,
+    "valid_icir": 0.08922681957483292,
+    "test": 0.04310775175690651,
+    "test_icir": 0.2626490890979767
+   },
+   "20": {
+    "n": 40,
+    "train": 0.078972227871418,
+    "train_icir": 0.6381937861442566,
+    "valid": 0.004501607734709978,
+    "valid_icir": 0.05004933476448059,
+    "test": 0.04301482066512108,
+    "test_icir": 0.28272026777267456
+   },
+   "30": {
+    "n": 42,
+    "train": 0.07912320643663406,
+    "train_icir": 0.6238493323326111,
+    "valid": 0.006084510590881109,
+    "valid_icir": 0.06611720472574234,
+    "test": 0.04360685870051384,
+    "test_icir": 0.28179043531417847
+   },
+   "40": {
+    "n": 42,
+    "train": 0.07522282749414444,
+    "train_icir": 0.5811857581138611,
+    "valid": 0.013280406594276428,
+    "valid_icir": 0.12220488488674164,
+    "test": 0.037648480385541916,
+    "test_icir": 0.2424623817205429
+   }
+  },
+  "final_singles": {
+   "TsCorr($close,$volume,20)": {
+    "train": -0.04441932588815689,
+    "valid": 0.004948460031300783,
+    "test": -0.01001815963536501
+   },
+   "TsCov(TsRank($high,5),TsDelta($volume,5),10)": {
+    "train": 0.04042460396885872,
+    "valid": -0.0003644409298431128,
+    "test": 0.013142192736268044
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),60)": {
+    "train": 0.04838312044739723,
+    "valid": -0.0023857816122472286,
+    "test": 0.008289455436170101
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),10),Add(TsSum(Abs(Sub($vwap,Ref($vwap,1))),10),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCov(Div(Sub($close,$open),$open),Div(Sub($high,$low),$open),10)": {
+    "train": -0.03665788099169731,
+    "valid": -0.011447332799434662,
+    "test": -0.022676439955830574
+   },
+   "Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),30),Add(TsMed(Mul(Sub(Div($high,$low),1.0),$volume),30),0.0001))": {
+    "train": -0.03839630261063576,
+    "valid": 0.026344215497374535,
+    "test": -0.024821875616908073
+   },
+   "TsMean(TsStd(Div(Sub($high,$low),TsMean($close,10)),10),10)": {
+    "train": -0.03588997572660446,
+    "valid": -0.02761649340391159,
+    "test": -0.04035961627960205
+   },
+   "TsCov(TsDelta($high,5),$volume,10)": {
+    "train": -0.04117976874113083,
+    "valid": -0.02722867578268051,
+    "test": -0.023557953536510468
+   },
+   "Div(TsStd(Sub($high,$low),20),Add(TsMean(Sub($high,$low),20),0.0001))": {
+    "train": -0.03755494952201843,
+    "valid": 0.02217918634414673,
+    "test": -0.02503645420074463
+   },
+   "TsCov(Sub($high,$low),$volume,10)": {
+    "train": -0.049910206347703934,
+    "valid": -0.034145910292863846,
+    "test": -0.03547319397330284
+   },
+   "Rank(TsCov($close,$volume,10))": {
+    "train": -0.04978476092219353,
+    "valid": -0.02364085614681244,
+    "test": -0.01733659952878952
+   },
+   "Div(TsStd($volume,30),Add(TsMean($volume,30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCov(TsDelta($high,10),$volume,10)": {
+    "train": -0.04001733288168907,
+    "valid": -0.018628302961587906,
+    "test": -0.023738641291856766
+   },
+   "TsCorr(Sub($high,$low),$close,20)": {
+    "train": -0.03691403940320015,
+    "valid": -0.0047085899859666824,
+    "test": -0.015973664820194244
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),20)": {
+    "train": 0.036823660135269165,
+    "valid": -0.0239447932690382,
+    "test": 0.02411472611129284
+   },
+   "Sub(TsMax($volume,10),TsMin($volume,10))": {
+    "train": -0.044834036380052567,
+    "valid": -0.0012497813440859318,
+    "test": -0.020888660103082657
+   },
+   "Sub(TsCorr(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1)),30),TsCorr(Sub($volume,Ref($volume,1)),Abs(Sub($close,Ref($close,1))),30))": {
+    "train": -0.03681335598230362,
+    "valid": -0.012957008555531502,
+    "test": -0.005504375323653221
+   },
+   "TsCorr($volume,$close,30)": {
+    "train": -0.048604320734739304,
+    "valid": -0.0006582256173714995,
+    "test": -0.005944386124610901
+   },
+   "Div(TsSum(Mul(Sub($close,$open),$volume),10),Add(TsSum(Abs(Sub($close,$open)),10),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr($high,$volume,10)": {
+    "train": -0.04260382801294327,
+    "valid": 0.006449819076806307,
+    "test": -0.011522226966917515
+   },
+   "TsCov(TsDelta($high,5),TsDelta($volume,5),10)": {
+    "train": -0.043322332203388214,
+    "valid": -0.03055473603308201,
+    "test": -0.021848585456609726
+   },
+   "TsCov($high,$volume,10)": {
+    "train": -0.043954603374004364,
+    "valid": -0.022002285346388817,
+    "test": -0.026601899415254593
+   },
+   "TsCov(Div(Sub($high,$open),$open),Div(Sub($close,$low),$low),60)": {
+    "train": -0.05132187157869339,
+    "valid": -0.0395081490278244,
+    "test": -0.046978868544101715
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),10),Add(TsSum(Abs(Sub($close,Ref($close,1))),10),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr($close,Log(Add($volume,1.0)),10)": {
+    "train": -0.041156843304634094,
+    "valid": 0.007319980766624212,
+    "test": -0.010536352172493935
+   },
+   "TsMean(TsCov(Div($close,Ref($close,1)),Div($volume,Ref($volume,1)),10),10)": {
+    "train": -0.03688628599047661,
+    "valid": -0.003089204663410783,
+    "test": -0.014505553059279919
+   },
+   "TsCorr(TsDelta($close,20),TsDelta($volume,20),20)": {
+    "train": -0.03946477547287941,
+    "valid": -0.0032654425594955683,
+    "test": -0.01050705835223198
+   },
+   "Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),30),Add(TsMean(Mul(Sub(Div($high,$low),1.0),$volume),30),0.0001))": {
+    "train": -0.035331081598997116,
+    "valid": 0.03412727639079094,
+    "test": -0.02251450903713703
+   },
+   "Div(TsStd(Sub($high,$low),30),TsMean($close,30))": {
+    "train": -0.042864151298999786,
+    "valid": -0.03420001640915871,
+    "test": -0.04701736569404602
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($vwap,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCov(TsPctChange($high,5),TsPctChange($volume,5),20)": {
+    "train": -0.03911616653203964,
+    "valid": -3.471295940471464e-06,
+    "test": -0.019861111417412758
+   },
+   "Div(TsStd($volume,10),TsMean($volume,10))": {
+    "train": -0.04219864308834076,
+    "valid": 0.018405331298708916,
+    "test": -0.01288254652172327
+   },
+   "TsCov(TsRank($high,5),$volume,10)": {
+    "train": 0.04101498797535896,
+    "valid": 0.007291625719517469,
+    "test": 0.017736271023750305
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Abs(Sub($vwap,Ref($vwap,1))),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsStd(Div(Sub($high,$low),$close),20)": {
+    "train": -0.035218797624111176,
+    "valid": -0.03092227317392826,
+    "test": -0.03878985345363617
+   },
+   "Div(TsCov($high,$volume,10),Add(TsStd($high,10),0.0001))": {
+    "train": -0.05186406895518303,
+    "valid": 0.004390284884721041,
+    "test": -0.018589038401842117
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($high,Ref($high,1)))),30),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr(TsDelta($high,5),TsDelta($volume,5),10)": {
+    "train": -0.036682646721601486,
+    "valid": 0.001056921319104731,
+    "test": -0.006190382409840822
+   },
+   "TsCov(TsDelta($high,1),TsDelta($volume,1),5)": {
+    "train": -0.04476373270153999,
+    "valid": -0.03625471144914627,
+    "test": -0.02867131680250168
+   },
+   "TsCov($high,$volume,5)": {
+    "train": -0.04001143202185631,
+    "valid": -0.031011683866381645,
+    "test": -0.026988374069333076
+   },
+   "TsCov(TsPctChange($high,5),$volume,10)": {
+    "train": -0.04365873336791992,
+    "valid": -0.0017201282316818833,
+    "test": -0.017597660422325134
+   },
+   "Div(TsCov($high,$volume,5),Add(TsStd($high,5),0.0001))": {
+    "train": -0.04510799050331116,
+    "valid": -0.0034692988265305758,
+    "test": -0.02056289277970791
+   },
+   "Div(TsStd($volume,20),Add(TsMean($volume,20),0.0001))": {
+    "train": -0.04820761829614639,
+    "valid": 0.027418462559580803,
+    "test": -0.019755767658352852
+   },
+   "Rank(TsCorr($high,$volume,5))": {
+    "train": -0.036259863525629044,
+    "valid": 0.0023879576474428177,
+    "test": -0.00860311184078455
+   },
+   "TsIr($volume,30)": {
+    "train": 0.042317360639572144,
+    "valid": -0.027938317507505417,
+    "test": 0.026058068498969078
+   },
+   "TsCov(TsDelta($high,1),TsDelta($volume,1),10)": {
+    "train": -0.05210113152861595,
+    "valid": -0.041787177324295044,
+    "test": -0.03222072497010231
+   },
+   "Rank(TsCov($high,$volume,5))": {
+    "train": -0.04264059662818909,
+    "valid": -0.026811568066477776,
+    "test": -0.018976131454110146
+   },
+   "TsCov(Div(Sub($close,$open),$open),Div(Sub($high,$low),$open),20)": {
+    "train": -0.044350773096084595,
+    "valid": -0.021432790905237198,
+    "test": -0.02813885174691677
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($vwap,Ref($vwap,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Sub(TsMean($volume,20),TsMed($volume,20))": {
+    "train": -0.04337098449468613,
+    "valid": 0.010643590241670609,
+    "test": -0.01750561036169529
+   }
+  }
+ },
+ "main_csi500_s1": {
+  "curve": {
+   "1": {
+    "n": 33,
+    "train": 0.06333701312541962,
+    "train_icir": 0.4853792190551758,
+    "valid": 0.01629219390451908,
+    "valid_icir": 0.13678209483623505,
+    "test": 0.03610771894454956,
+    "test_icir": 0.22725912928581238
+   },
+   "5": {
+    "n": 41,
+    "train": 0.06950604915618896,
+    "train_icir": 0.5382039546966553,
+    "valid": 0.01627204567193985,
+    "valid_icir": 0.14722391963005066,
+    "test": 0.0377369225025177,
+    "test_icir": 0.22754868865013123
+   },
+   "10": {
+    "n": 43,
+    "train": 0.07520529627799988,
+    "train_icir": 0.5975161194801331,
+    "valid": 0.007773547433316708,
+    "valid_icir": 0.08172670751810074,
+    "test": 0.041935622692108154,
+    "test_icir": 0.2689163386821747
+   },
+   "20": {
+    "n": 43,
+    "train": 0.08105262368917465,
+    "train_icir": 0.6437296271324158,
+    "valid": 0.007569244131445885,
+    "valid_icir": 0.0840281993150711,
+    "test": 0.04251965880393982,
+    "test_icir": 0.2736068665981293
+   },
+   "30": {
+    "n": 45,
+    "train": 0.08123942464590073,
+    "train_icir": 0.6537083387374878,
+    "valid": 0.0006651240400969982,
+    "valid_icir": 0.0077229831367731094,
+    "test": 0.04127303510904312,
+    "test_icir": 0.28717756271362305
+   },
+   "40": {
+    "n": 42,
+    "train": 0.07850589603185654,
+    "train_icir": 0.6072888970375061,
+    "valid": 0.004370187874883413,
+    "valid_icir": 0.04126151278614998,
+    "test": 0.03671686723828316,
+    "test_icir": 0.250880628824234
+   }
+  },
+  "final_singles": {
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),20)": {
+    "train": 0.0393037348985672,
+    "valid": -0.01767740026116371,
+    "test": 0.0101777957752347
+   },
+   "Div(TsMean(TsMad(Sub($high,$low),30),30),TsMean($close,30))": {
+    "train": -0.03840401768684387,
+    "valid": -0.02195238508284092,
+    "test": -0.03937842324376106
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),20)": {
+    "train": 0.036823660135269165,
+    "valid": -0.0239447932690382,
+    "test": 0.02411472611129284
+   },
+   "Div(TsStd(Mul(TsMinMaxDiff($high,20),$volume),20),Add(TsMean(Mul(TsMinMaxDiff($high,20),$volume),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCov(Sub($high,$low),$volume,10)": {
+    "train": -0.049910206347703934,
+    "valid": -0.034145910292863846,
+    "test": -0.03547319397330284
+   },
+   "Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),60),Add(TsMean(Mul(Sub(Div($high,$low),1.0),$volume),60),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Div(TsStd(TsDelta($volume,1),30),Add(TsMean(Abs(TsDelta($volume,1)),30),0.0001))": {
+    "train": -0.03290629759430885,
+    "valid": 0.023771977052092552,
+    "test": -0.015082739293575287
+   },
+   "Div(TsStd($volume,30),Add(TsMean($volume,30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Div(TsMax(Sub($high,$low),20),TsStd(Sub($high,$low),20))": {
+    "train": 0.03277587890625,
+    "valid": 0.0033915110398083925,
+    "test": 0.01807919330894947
+   },
+   "Mul(TsCorr($close,$volume,10),TsStd($volume,10))": {
+    "train": -0.051581624895334244,
+    "valid": 0.007211259100586176,
+    "test": -0.01684083789587021
+   },
+   "Div(Sub(TsSum($volume,5),TsSum($volume,20)),Add(TsStd($volume,20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCov($volume,Div(Sub($high,$low),$close),10)": {
+    "train": -0.04743576794862747,
+    "valid": -0.002879697596654296,
+    "test": -0.02865326963365078
+   },
+   "Div(TsStd(Sub($high,$low),30),Add(TsMean(Sub($high,$low),30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCov(TsDelta($volume,1),TsRank($close,10),20)": {
+    "train": 0.05233749747276306,
+    "valid": 8.494667417835444e-05,
+    "test": 0.012534363195300102
+   },
+   "TsCov(TsDelta($volume,1),TsDelta($close,1),10)": {
+    "train": -0.047417450696229935,
+    "valid": -0.021213578060269356,
+    "test": -0.024516616016626358
+   },
+   "TsIr($volume,30)": {
+    "train": 0.042317360639572144,
+    "valid": -0.027938317507505417,
+    "test": 0.026058068498969078
+   },
+   "Sub(TsMax($volume,20),TsMin($volume,20))": {
+    "train": -0.045757487416267395,
+    "valid": -0.004651822615414858,
+    "test": -0.021125884726643562
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),60)": {
+    "train": 0.04838312044739723,
+    "valid": -0.0023857816122472286,
+    "test": 0.008289455436170101
+   },
+   "TsCov(Div($close,$vwap),Div($high,$low),20)": {
+    "train": -0.032821785658597946,
+    "valid": -0.027603715658187866,
+    "test": -0.025372283533215523
+   },
+   "TsCov($volume,TsRank($close,10),10)": {
+    "train": 0.04247406870126724,
+    "valid": 0.0023457659408450127,
+    "test": 0.01459543313831091
+   },
+   "TsCov(TsDelta($volume,1),TsRank($close,10),10)": {
+    "train": 0.04439235106110573,
+    "valid": 0.003056701272726059,
+    "test": 0.013958937488496304
+   },
+   "TsCorr(Div($high,$vwap),Div($low,$close),20)": {
+    "train": 0.04036791995167732,
+    "valid": -0.016289863735437393,
+    "test": 0.02460109069943428
+   },
+   "Sub(TsMean($volume,20),TsMed($volume,20))": {
+    "train": -0.04337098449468613,
+    "valid": 0.010643590241670609,
+    "test": -0.01750561036169529
+   },
+   "Mul(TsCorr($close,$volume,10),TsRank($volume,10))": {
+    "train": -0.03416886925697327,
+    "valid": 0.000980402692221105,
+    "test": -0.011286666616797447
+   },
+   "TsCorr($close,Log(Add($volume,1.0)),10)": {
+    "train": -0.041156843304634094,
+    "valid": 0.007319980766624212,
+    "test": -0.010536352172493935
+   },
+   "TsCorr(Div(Sub($high,$open),$open),Div(Sub($high,$low),$open),60)": {
+    "train": -0.033465851098299026,
+    "valid": -0.005841262638568878,
+    "test": -0.021307310089468956
+   },
+   "Div(TsMax($high,20),TsMax($vwap,20))": {
+    "train": -0.04186619818210602,
+    "valid": -0.029521791264414787,
+    "test": -0.03479532524943352
+   },
+   "TsCov($volume,$close,10)": {
+    "train": -0.041755273938179016,
+    "valid": -0.016328096389770508,
+    "test": -0.023754920810461044
+   },
+   "TsCorr($close,$volume,20)": {
+    "train": -0.04441932588815689,
+    "valid": 0.004948460031300783,
+    "test": -0.01001815963536501
+   },
+   "Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),30),Add(TsMean(Mul(Sub(Div($high,$low),1.0),$volume),30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Div(Sub(TsMax($high,20),TsMed($close,20)),TsMad($close,20))": {
+    "train": -0.0330362431704998,
+    "valid": 0.0061921919696033,
+    "test": -0.008837396278977394
+   },
+   "Div(TsStd($volume,10),TsMean($volume,10))": {
+    "train": -0.04219864308834076,
+    "valid": 0.018405331298708916,
+    "test": -0.01288254652172327
+   },
+   "Div(TsStd(Mul(Sub(Div($high,$low),1.0),TsStd($volume,20)),20),Add(TsMean(Mul(Sub(Div($high,$low),1.0),TsStd($volume,20)),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),15)": {
+    "train": 0.03543911501765251,
+    "valid": -0.024563368409872055,
+    "test": 0.02097371034324169
+   },
+   "Sub(TsMean(GetGreater(TsDelta($volume,1),0.0),10),TsMean(GetLess(TsDelta($volume,1),0.0),10))": {
+    "train": -0.04025701433420181,
+    "valid": -0.007538673467934132,
+    "test": -0.018880514428019524
+   },
+   "Div(Sub(TsMax($volume,20),TsMin($volume,20)),Add(TsMean($volume,20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCov(Div($high,$vwap),Div($low,$vwap),10)": {
+    "train": 0.044978223741054535,
+    "valid": 0.01949935220181942,
+    "test": 0.026108484715223312
+   },
+   "Div(TsStd(Sub($high,$low),20),TsMean(Sub($high,$low),20))": {
+    "train": -0.03753402829170227,
+    "valid": 0.022654108703136444,
+    "test": -0.024787219241261482
+   },
+   "Div(TsMean(TsCov(Sub($high,$low),$volume,10),10),$close)": {
+    "train": -0.046943966299295425,
+    "valid": -0.003141014603897929,
+    "test": -0.02498398721218109
+   },
+   "Div(TsMean(TsCov(Sub($high,$low),$volume,20),20),TsMean($close,20))": {
+    "train": -0.03880209103226662,
+    "valid": -0.008028320968151093,
+    "test": -0.02063201740384102
+   },
+   "Mul(Rank(TsCov($volume,$close,10)),Rank(TsStd($volume,10)))": {
+    "train": -0.05286525934934616,
+    "valid": -0.01351307611912489,
+    "test": -0.017975877970457077
+   },
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),60)": {
+    "train": 0.042260702699422836,
+    "valid": -0.005315058398991823,
+    "test": -0.006187779363244772
+   },
+   "TsStd(Div(Sub($high,$low),$close),10)": {
+    "train": -0.03487686440348625,
+    "valid": -0.026156950742006302,
+    "test": -0.03183337673544884
+   },
+   "TsStd(Div(Sub($high,$low),$close),20)": {
+    "train": -0.035218797624111176,
+    "valid": -0.03092227317392826,
+    "test": -0.03878985345363617
+   },
+   "TsMad(Div($close,$vwap),10)": {
+    "train": -0.03199305385351181,
+    "valid": -0.04086313024163246,
+    "test": -0.033091019839048386
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),30)": {
+    "train": 0.0404059961438179,
+    "valid": -0.019793391227722168,
+    "test": 0.02316243387758732
+   },
+   "Div(TsCov($vwap,$volume,5),TsStd($vwap,5))": {
+    "train": -0.041756100952625275,
+    "valid": -0.0017169007332995534,
+    "test": -0.017603212967514992
+   },
+   "TsCorr($close,$volume,30)": {
+    "train": -0.048604320734739304,
+    "valid": -0.0006582256173714995,
+    "test": -0.005944386124610901
+   },
+   "Sub(TsMean($volume,10),TsMed($volume,10))": {
+    "train": -0.03738990053534508,
+    "valid": 0.00393984280526638,
+    "test": -0.018516458570957184
+   },
+   "TsCorr($high,$volume,10)": {
+    "train": -0.04260382801294327,
+    "valid": 0.006449819076806307,
+    "test": -0.011522226966917515
+   }
+  }
+ },
+ "main_csi500_s2": {
+  "curve": {
+   "1": {
+    "n": 37,
+    "train": 0.0463159941136837,
+    "train_icir": 0.33909863233566284,
+    "valid": 0.020926399156451225,
+    "valid_icir": 0.15862151980400085,
+    "test": 0.03566770628094673,
+    "test_icir": 0.19660767912864685
+   },
+   "5": {
+    "n": 40,
+    "train": 0.0668930783867836,
+    "train_icir": 0.5335720181465149,
+    "valid": 0.002201047958806157,
+    "valid_icir": 0.023998374119400978,
+    "test": 0.03696950897574425,
+    "test_icir": 0.22676530480384827
+   },
+   "10": {
+    "n": 39,
+    "train": 0.07325968891382217,
+    "train_icir": 0.5894743800163269,
+    "valid": -0.0011038357624784112,
+    "valid_icir": -0.012764726765453815,
+    "test": 0.03738386556506157,
+    "test_icir": 0.2395043969154358
+   },
+   "20": {
+    "n": 39,
+    "train": 0.07348918169736862,
+    "train_icir": 0.6162181496620178,
+    "valid": -0.003577103838324547,
+    "valid_icir": -0.044700365513563156,
+    "test": 0.036955107003450394,
+    "test_icir": 0.24936503171920776
+   },
+   "30": {
+    "n": 36,
+    "train": 0.0790214017033577,
+    "train_icir": 0.6340439319610596,
+    "valid": -0.005002375692129135,
+    "valid_icir": -0.05430065840482712,
+    "test": 0.03563589230179787,
+    "test_icir": 0.244318425655365
+   },
+   "40": {
+    "n": 37,
+    "train": 0.07950679212808609,
+    "train_icir": 0.6199424266815186,
+    "valid": 0.008328590542078018,
+    "valid_icir": 0.08289994299411774,
+    "test": 0.03650597855448723,
+    "test_icir": 0.23767299950122833
+   }
+  },
+  "final_singles": {
+   "Sub(1.0,Div(TsStd($volume,20),Add(TsMean($volume,20),1e-06)))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCov($volume,Div(Sub($high,$low),Add($close,0.0001)),10)": {
+    "train": -0.04743761569261551,
+    "valid": -0.002882276428863406,
+    "test": -0.028654972091317177
+   },
+   "TsCorr(TsDelta($close,5),TsDelta($volume,5),20)": {
+    "train": -0.04028982296586037,
+    "valid": -0.0002082600985886529,
+    "test": -0.009344111196696758
+   },
+   "Div(TsStd(Mul(Sub($high,$low),$volume),30),Add(TsMean(Mul(Sub($high,$low),$volume),30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Div(TsMad(Div(Sub($high,$low),$close),30),TsMed(Div(Sub($high,$low),$close),30))": {
+    "train": -0.033430423587560654,
+    "valid": 0.015620485879480839,
+    "test": -0.02561008185148239
+   },
+   "TsCorr($high,$volume,10)": {
+    "train": -0.04260382801294327,
+    "valid": 0.006449819076806307,
+    "test": -0.011522226966917515
+   },
+   "Div(TsSum(Mul(Sub($close,$open),$volume),20),Add(TsSum(Mul($vwap,$volume),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCov(TsDelta($volume,5),TsMaxDiff($high,10),10)": {
+    "train": -0.04124566912651062,
+    "valid": -0.021466059610247612,
+    "test": -0.016549812629818916
+   },
+   "TsStd(Div($high,$low),20)": {
+    "train": -0.037449780851602554,
+    "valid": -0.03209546208381653,
+    "test": -0.039731502532958984
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($vwap,TsMean($vwap,20)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Sub(1.0,Div(TsMean(Abs(Sub($volume,Ref($volume,1))),20),Add(TsMean(Abs(Sub($volume,Ref($volume,1))),20),TsStd(Sub($volume,Ref($volume,1)),20))))": {
+    "train": -0.03328888490796089,
+    "valid": 0.021439440548419952,
+    "test": -0.011968709528446198
+   },
+   "TsCov($volume,Sub($high,$low),10)": {
+    "train": -0.049910206347703934,
+    "valid": -0.034145910292863846,
+    "test": -0.03547319397330284
+   },
+   "TsMean(Div(TsMaxDiff($high,30),TsMean($close,30)),30)": {
+    "train": 0.03274649381637573,
+    "valid": -0.038923200219869614,
+    "test": 0.014456959441304207
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),TsStd($vwap,20)),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($vwap,Ref($vwap,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr($close,$volume,30)": {
+    "train": -0.048604320734739304,
+    "valid": -0.0006582256173714995,
+    "test": -0.005944386124610901
+   },
+   "TsCorr(Div(Sub($close,TsMean($close,10)),TsStd($close,10)),SLog1p(Div(Sub($volume,TsMean($volume,10)),TsStd($volume,10))),20)": {
+    "train": -0.03699766844511032,
+    "valid": 0.004238809458911419,
+    "test": -0.013857604004442692
+   },
+   "TsCov(TsDelta($volume,1),TsMaxDiff($high,10),10)": {
+    "train": -0.042193494737148285,
+    "valid": -0.03249788284301758,
+    "test": -0.023908047005534172
+   },
+   "TsCov(Div(Sub($high,$low),$close),Div($volume,TsMean($volume,10)),20)": {
+    "train": -0.03940531983971596,
+    "valid": 0.008945638313889503,
+    "test": -0.030962195247411728
+   },
+   "TsCov($volume,TsMaxDiff($high,10),10)": {
+    "train": -0.041148602962493896,
+    "valid": -0.03309885039925575,
+    "test": -0.01830403320491314
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),20)": {
+    "train": 0.036823660135269165,
+    "valid": -0.0239447932690382,
+    "test": 0.02411472611129284
+   },
+   "TsCorr(Div($high,$vwap),Div($low,$vwap),20)": {
+    "train": 0.0393037348985672,
+    "valid": -0.01767740026116371,
+    "test": 0.0101777957752347
+   },
+   "Div(TsMax(Sub($high,$low),30),TsMean($close,30))": {
+    "train": -0.035180479288101196,
+    "valid": -0.02668033353984356,
+    "test": -0.04464953392744064
+   },
+   "TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($vwap,$low),$vwap),60)": {
+    "train": -0.042260684072971344,
+    "valid": 0.0053150104358792305,
+    "test": 0.006187812890857458
+   },
+   "TsCorr($close,Log(Add($volume,1.0)),10)": {
+    "train": -0.041156843304634094,
+    "valid": 0.007319980766624212,
+    "test": -0.010536352172493935
+   },
+   "TsCorr(Div($high,$open),Div($low,$open),60)": {
+    "train": 0.04838312044739723,
+    "valid": -0.0023857816122472286,
+    "test": 0.008289455436170101
+   },
+   "TsCov($volume,TsRank($close,10),10)": {
+    "train": 0.04247406870126724,
+    "valid": 0.0023457659408450127,
+    "test": 0.01459543313831091
+   },
+   "TsCorr(Div(Sub($vwap,TsMean($vwap,10)),TsMean($vwap,10)),SLog1p(Div(Sub($volume,TsMean($volume,10)),TsMean($volume,10))),10)": {
+    "train": -0.03848731517791748,
+    "valid": 0.005116205662488937,
+    "test": -0.007928658276796341
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),10),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),TsStd(Sub($close,Ref($close,1)),10)),10),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr($volume,$close,20)": {
+    "train": -0.04441932588815689,
+    "valid": 0.004948460031300783,
+    "test": -0.01001815963536501
+   },
+   "TsCov($volume,$high,10)": {
+    "train": -0.043954603374004364,
+    "valid": -0.022002285346388817,
+    "test": -0.026601899415254593
+   },
+   "TsCov(Div(Sub($high,$low),$close),Div($volume,TsMean($volume,10)),10)": {
+    "train": -0.036485034972429276,
+    "valid": 0.0058734542690217495,
+    "test": -0.020842814818024635
+   },
+   "Sub(TsMean($volume,20),TsMed($volume,20))": {
+    "train": -0.04337098449468613,
+    "valid": 0.010643590241670609,
+    "test": -0.01750561036169529
+   },
+   "Div(TsSum(Mul(Sub($close,$open),$volume),20),Add(TsSum(Abs(Sub($close,$open)),20),0.0001))": {
+    "train": -0.04181535914540291,
+    "valid": 0.013179113157093525,
+    "test": -0.01990329474210739
+   },
+   "Div(TsStd(Sub($high,$low),30),Add(TsMean(Sub($high,$low),30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($low,Ref($low,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Sub(TsMax($volume,10),TsMin($volume,10))": {
+    "train": -0.044834036380052567,
+    "valid": -0.0012497813440859318,
+    "test": -0.020888660103082657
+   },
+   "TsCov(TsDelta($volume,1),TsDelta($high,1),10)": {
+    "train": -0.05210113152861595,
+    "valid": -0.041787177324295044,
+    "test": -0.03222072497010231
+   },
+   "Div(TsStd($volume,10),TsMean($volume,10))": {
+    "train": -0.04219864308834076,
+    "valid": 0.018405331298708916,
+    "test": -0.01288254652172327
+   },
+   "TsMad(Div($volume,TsMean($volume,10)),10)": {
+    "train": -0.034472525119781494,
+    "valid": 0.023765359073877335,
+    "test": -0.014623123221099377
+   },
+   "TsCov(TsDelta($volume,1),TsMaxDiff($close,10),10)": {
+    "train": -0.04964691027998924,
+    "valid": -0.0247491504997015,
+    "test": -0.019717983901500702
+   },
+   "TsCorr(Div($high,$vwap),Div($low,$close),20)": {
+    "train": 0.04036791995167732,
+    "valid": -0.016289863735437393,
+    "test": 0.02460109069943428
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($high,Ref($high,1)))),30),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Abs(Sub($vwap,Ref($vwap,1))),20),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "Div(Sub(TsMax($volume,30),TsMin($volume,30)),Add(TsMean($volume,30),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCov(TsDelta($volume,1),TsDelta($close,1),10)": {
+    "train": -0.047417450696229935,
+    "valid": -0.021213578060269356,
+    "test": -0.024516616016626358
+   },
+   "Div(TsStd(Div($close,$vwap),10),TsMean(Div($close,$vwap),10))": {
+    "train": -0.032222285866737366,
+    "valid": -0.03880203142762184,
+    "test": -0.03315959870815277
+   },
+   "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($high,Ref($high,1))),10),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),TsStd(Sub($high,Ref($high,1)),10)),10),1e-06))": {
+    "train": null,
+    "error": "ValueError('Invalid expression: 1e-06')",
+    "valid": null,
+    "test": null
+   },
+   "TsCorr(Div($high,$vwap),Div($low,$close),60)": {
+    "train": 0.04188554361462593,
+    "valid": 0.006533222272992134,
+    "test": 0.013745480217039585
+   },
+   "Sub(TsMax($volume,20),TsMin($volume,20))": {
+    "train": -0.045757487416267395,
+    "valid": -0.004651822615414858,
+    "test": -0.021125884726643562
+   }
+  }
+ }
+}

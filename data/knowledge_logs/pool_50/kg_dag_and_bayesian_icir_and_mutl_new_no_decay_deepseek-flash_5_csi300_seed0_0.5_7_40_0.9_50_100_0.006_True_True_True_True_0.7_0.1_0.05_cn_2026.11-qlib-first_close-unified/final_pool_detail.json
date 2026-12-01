@@ -1,0 +1,356 @@
+{
+  "candidates_total": 3000,
+  "llm_calls_total": 600,
+  "factors": [
+    {
+      "expression": "TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),$volume,20)",
+      "train_ic": 0.050345778465270996,
+      "train_icir": -0.4054562597269431,
+      "topic": "Intraday price movements",
+      "explanation": "This expression computes the correlation between the z-score of close (relative to its 20-day mean and standard deviation) and trading volume over 20 days. It captures whether high volume tends to occur when price is at extreme levels relative to its recent history, indicating potential trend exhaustion or continuation."
+    },
+    {
+      "expression": "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($open,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($open,1)))),20),1e-06))",
+      "train_ic": 0.05511964485049248,
+      "train_icir": -0.4190921031322158,
+      "topic": "Intraday volume movements",
+      "explanation": "Normalized covariance between daily volume changes and overnight price changes (close minus previous open) over 20 days, using the sum of absolute products as denominator to bound the ratio, capturing the co-movement of volume and overnight price movements."
+    },
+    {
+      "expression": "TsMad(Div($volume,TsMean($volume,20)),20)",
+      "train_ic": 0.044486500322818756,
+      "train_icir": -0.42515909312934586,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression first normalizes volume by its 20-day mean, then computes the 20-day median absolute deviation of this ratio. It measures the typical dispersion of relative volume, highlighting the stability or erraticness of volume fluctuations around its recent average."
+    },
+    {
+      "expression": "TsCorr(Div($high,$vwap),Div($low,$vwap),10)",
+      "train_ic": 0.04649065062403679,
+      "train_icir": 0.3992052458894652,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 10-day rolling correlation between the high-to-VWAP ratio and the low-to-VWAP ratio, measuring how the upper and lower price boundaries move together relative to the volume-weighted average price, which can indicate intraday trading pressure and mean-reversion tendencies."
+    },
+    {
+      "expression": "Div(TsStd($volume,20),TsMean($volume,20))",
+      "train_ic": 0.05629414692521095,
+      "train_icir": -0.57895516848665,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression computes the coefficient of variation of volume over the past 20 days, defined as the rolling standard deviation divided by the rolling mean. It measures the relative variability of volume, with higher values indicating more erratic and less consistent volume movements."
+    },
+    {
+      "expression": "TsCorr(TsPctChange($close,30),TsPctChange($volume,30),30)",
+      "train_ic": 0.0482989177107811,
+      "train_icir": -0.40887350894319663,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the correlation between the percentage change in closing price and the percentage change in volume over a rolling window, assessing whether price movements and volume movements co-move proportionally."
+    },
+    {
+      "expression": "Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsCorr($close,$volume,20)))",
+      "train_ic": 0.0467735156416893,
+      "train_icir": 0.3585625844058348,
+      "topic": "",
+      "explanation": "Cross-sectional difference between the rank of the normalized bullish gap and the rank of the 20-day close-volume correlation, using a longer window to smooth the price-volume relationship."
+    },
+    {
+      "expression": "TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)",
+      "train_ic": 0.05751087889075279,
+      "train_icir": -0.4785746235113573,
+      "topic": "Price volatility",
+      "explanation": "This expression computes the average coefficient of variation of the daily high-low range normalized by close, measuring the relative variability of intraday volatility over time."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,TsMin($low,20)),TsMinMaxDiff($high,20)),Div($volume,TsMean($volume,20)),20)",
+      "train_ic": 0.05360443890094757,
+      "train_icir": -0.4430087512019112,
+      "topic": "Intraday price movements",
+      "explanation": "This expression measures the correlation between the normalized range position (close relative to recent low and high-low range) and relative volume (volume divided by its 20-day mean) over 20 days. It captures whether high volume tends to occur when price is near the top or bottom of its recent range, providing insight into volume-price dynamics and potential trend confirmation."
+    },
+    {
+      "expression": "TsMean(Div(TsMaxDiff($high,30),Sub($high,$low)),30)",
+      "train_ic": 0.051090680062770844,
+      "train_icir": 0.5473227977451957,
+      "topic": "Price volatility",
+      "explanation": "This expression measures the average distance of the current high from its rolling maximum, normalized by the daily high-low range, reflecting how far the high is from its recent peak relative to intraday volatility."
+    },
+    {
+      "expression": "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(Mul(TsStd($volume,20),TsStd($close,20)),1e-06))",
+      "train_ic": 0.044990427792072296,
+      "train_icir": -0.40852482707686794,
+      "topic": "Intraday volume movements",
+      "explanation": "Normalized covariance between daily volume changes and daily price changes over 20 days, using the product of rolling standard deviations as the denominator, which is a classic correlation-like measure capturing the co-movement of volume and price."
+    },
+    {
+      "expression": "TsIr($volume,30)",
+      "train_ic": 0.06432653218507767,
+      "train_icir": 0.5678348540271783,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression calculates the rolling information ratio of volume, defined as the mean volume divided by its standard deviation, capturing the consistency and stability of intraday volume movements."
+    },
+    {
+      "expression": "TsCorr(TsDelta($close,5),TsDelta($volume,5),20)",
+      "train_ic": 0.060565680265426636,
+      "train_icir": -0.4527510193971672,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the correlation between the 5-day price change and the 5-day volume change over a 20-day window, highlighting whether price movements are accompanied by volume changes."
+    },
+    {
+      "expression": "TsCorr(TsEMA($close,20),TsEMA($volume,20),20)",
+      "train_ic": 0.05532907694578171,
+      "train_icir": -0.4872436217758816,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the correlation between the exponential moving averages of closing price and volume over a rolling window, capturing the co-movement of their smoothed trends."
+    },
+    {
+      "expression": "TsCorr(Div($high,$open),Div($low,$open),20)",
+      "train_ic": 0.04725899174809456,
+      "train_icir": 0.47498767199461706,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 20-day rolling correlation between the high-to-open ratio and the low-to-open ratio, measuring the longer-term symmetry of intraday price boundaries relative to the open."
+    },
+    {
+      "expression": "Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))",
+      "train_ic": 0.05346095189452171,
+      "train_icir": 0.3858889481647019,
+      "topic": "",
+      "explanation": "Cross-sectional difference between the rank of the 10-day time-series rank of close and the rank of the 20-day correlation between close and volume, capturing relative price trend strength adjusted for a longer-term price-volume relationship."
+    },
+    {
+      "expression": "Div(TsMax($volume,30),Add(TsMean($volume,30),0.0001))",
+      "train_ic": 0.05879683792591095,
+      "train_icir": -0.6501929556932899,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression measures the ratio of the rolling maximum volume to the rolling mean volume, highlighting the magnitude of volume spikes relative to typical trading activity, which can signal intraday liquidity shocks."
+    },
+    {
+      "expression": "TsMean(Div(TsMaxDiff($high,30),TsMean(Sub($high,$low),30)),30)",
+      "train_ic": 0.04641946032643318,
+      "train_icir": 0.34726421027023363,
+      "topic": "Price volatility",
+      "explanation": "This expression measures the average distance of the current high from its rolling maximum normalized by the average daily high-low range, capturing peak distance relative to typical daily range."
+    },
+    {
+      "expression": "TsCorr(Div($high,$vwap),Div($low,$vwap),20)",
+      "train_ic": 0.06239554286003113,
+      "train_icir": 0.46652757045798077,
+      "topic": "Interday price movements",
+      "explanation": "This expression calculates the 20-day rolling correlation between the high-to-vwap and low-to-vwap ratios, capturing how the upper and lower intraday price boundaries move together relative to the volume-weighted average price, which can signal changes in intraday trading pressure."
+    },
+    {
+      "expression": "Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsMean(TsCorr($close,$volume,5),20)))",
+      "train_ic": 0.04813118651509285,
+      "train_icir": 0.3719622257358111,
+      "topic": "",
+      "explanation": "Cross-sectional difference between the rank of the normalized bullish gap and the rank of the 20-day moving average of the 5-day close-volume correlation, smoothing the correlation signal over time."
+    },
+    {
+      "expression": "TsCorr($close,$volume,30)",
+      "train_ic": 0.07449821382761002,
+      "train_icir": -0.5316117892172627,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the rolling correlation between closing price and trading volume, indicating whether intraday price movements are accompanied by volume confirmation or divergence."
+    },
+    {
+      "expression": "Div(TsStd(Div(Sub($high,$low),$open),20),Add(TsMean(Div(Sub($high,$low),$open),20),1e-06))",
+      "train_ic": 0.04730552062392235,
+      "train_icir": -0.4112257888022065,
+      "topic": "Intraday price movements",
+      "explanation": "This expression replaces the close-to-open return with the intraday range (high-low) normalized by open, then multiplies by volume and computes the ratio of rolling standard deviation to rolling mean. It measures the volatility-adjusted volume of intraday trading range, capturing how abnormal the dispersion of daily price ranges is relative to recent norms."
+    },
+    {
+      "expression": "TsMean(TsCorr($high,$volume,20),20)",
+      "train_ic": 0.07475461065769196,
+      "train_icir": -0.5370961248726573,
+      "topic": "Price volatility",
+      "explanation": "This expression measures the average rolling correlation between daily high prices and trading volume, capturing the co-movement between price extremes and volume; lower correlation indicates greater price volatility as high prices are less supported by volume."
+    },
+    {
+      "expression": "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($close,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))",
+      "train_ic": 0.0564587339758873,
+      "train_icir": -0.46098747968167375,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression measures the covariance between daily volume changes and the sign of daily price changes over 20 days, normalized by total absolute volume changes, capturing whether volume increases align with price direction."
+    },
+    {
+      "expression": "TsCorr(TsDelta($close,20),TsDelta($volume,20),20)",
+      "train_ic": 0.053800713270902634,
+      "train_icir": -0.44522733095789935,
+      "topic": "Relationship between volume and prices",
+      "explanation": "Correlation between the d-day change in close price and the d-day change in volume, measuring whether price trends and volume trends move together over the same horizon."
+    },
+    {
+      "expression": "TsCorr($close,Log(Add($volume,1.0)),10)",
+      "train_ic": 0.05244303494691849,
+      "train_icir": -0.4143417674554056,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the time-series correlation between daily closing prices and the natural logarithm of trading volume over the past %d days, which is useful for identifying momentum or divergence patterns where price movements align with or deviate from volume trends."
+    },
+    {
+      "expression": "TsCorr($vwap,$volume,15)",
+      "train_ic": 0.06119656562805176,
+      "train_icir": -0.44120970017442274,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression computes the correlation between daily VWAP and trading volume over a 15-day window, capturing the relationship between the average traded price and volume pressure."
+    },
+    {
+      "expression": "TsCorr(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1)),20)",
+      "train_ic": 0.05603805184364319,
+      "train_icir": -0.4127349252198723,
+      "topic": "Intraday volume movements",
+      "explanation": "Rolling 20-day correlation between daily volume changes and daily VWAP changes, directly measuring the strength of intraday volume-price co-movement."
+    },
+    {
+      "expression": "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsStd($volume,20),TsStd($vwap,20)),1e-06))",
+      "train_ic": 0.046226777136325836,
+      "train_icir": -0.3885748857280154,
+      "topic": "Intraday volume movements",
+      "explanation": "Normalized covariance between daily volume changes and daily VWAP changes over 20 days, scaled by the product of their rolling standard deviations, yielding a correlation-like measure of intraday volume-price co-movement."
+    },
+    {
+      "expression": "TsCorr($close,TsEMA($volume,10),20)",
+      "train_ic": 0.05125654488801956,
+      "train_icir": -0.4206115815748893,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the correlation between closing price and the 10-day exponential moving average of volume over a 20-day window, highlighting how price movements relate to smoothed volume trends."
+    },
+    {
+      "expression": "Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))",
+      "train_ic": 0.06091416999697685,
+      "train_icir": 0.31963967200656274,
+      "topic": "",
+      "explanation": "Cross-sectional difference between the rank of the bullish indicator and the rank of the 20-day correlation between close and volume, using a longer window to smooth the price-volume relationship."
+    },
+    {
+      "expression": "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Div(Sub($close,Ref($close,1)),Add(Abs(Sub($close,Ref($close,1))),0.0001)),30)",
+      "train_ic": 0.06147893890738487,
+      "train_icir": -0.5006072514360632,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the time-series correlation between log-transformed daily volume growth and the sign of daily price returns, capturing how volume changes align with the direction of price movements."
+    },
+    {
+      "expression": "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsRank($close,30),30)",
+      "train_ic": 0.05065659061074257,
+      "train_icir": 0.4641357897427504,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression correlates log-transformed daily volume growth with the time-series rank of close price over a rolling window, capturing the relationship between volume changes and the price's position within its recent range."
+    },
+    {
+      "expression": "TsCorr($volume,$close,20)",
+      "train_ic": 0.0659661665558815,
+      "train_icir": -0.4682677617830799,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression calculates the 20-day rolling correlation between volume and closing price, indicating whether volume tends to increase on up days (positive correlation) or down days (negative correlation)."
+    },
+    {
+      "expression": "TsMean(Div(TsStd(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),20)",
+      "train_ic": 0.04799550399184227,
+      "train_icir": -0.41094959805949405,
+      "topic": "Price volatility",
+      "explanation": "This expression is similar to the original but uses a longer averaging window (20 days) for the coefficient of variation of the normalized high-low range, capturing longer-term volatility persistence."
+    },
+    {
+      "expression": "TsCorr(Div($high,$open),Div($low,$open),60)",
+      "train_ic": 0.06901515275239944,
+      "train_icir": 0.5635716116245,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 60-day rolling correlation between the high-to-open ratio and the low-to-open ratio, measuring the longer-term symmetry of intraday price boundaries relative to the open."
+    },
+    {
+      "expression": "TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsMinDiff($close,30),30)",
+      "train_ic": 0.050990067422389984,
+      "train_icir": -0.5038791964618449,
+      "topic": "Relationship between volume and prices",
+      "explanation": "Correlates log volume growth with the difference between current close and its rolling minimum, measuring whether volume increases when price is near its recent low."
+    },
+    {
+      "expression": "TsCorr(TsDelta($vwap,5),TsDelta($volume,5),15)",
+      "train_ic": 0.060825180262327194,
+      "train_icir": -0.4643697143000807,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the correlation between the 5-day changes in VWAP and the 5-day changes in volume over a 15-day window, capturing the co-movement of price and volume innovations."
+    },
+    {
+      "expression": "TsCorr($volume,$high,10)",
+      "train_ic": 0.05687433108687401,
+      "train_icir": -0.45561968943899656,
+      "topic": "Intraday volume movements",
+      "explanation": "Computes the rolling correlation between volume and daily high price over the past 10 days, providing a normalized measure of how volume co-moves with intraday price extremes."
+    },
+    {
+      "expression": "TsCorr(TsRank($close,10),TsRank($volume,10),20)",
+      "train_ic": 0.042560771107673645,
+      "train_icir": -0.41358331921767777,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the correlation between the time-series ranks of closing price and volume over a 10-day window, then correlates these ranks over a 20-day window, capturing the monotonic relationship between price and volume trends."
+    },
+    {
+      "expression": "Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,20)))",
+      "train_ic": 0.0637146383523941,
+      "train_icir": 0.4752161762983083,
+      "topic": "",
+      "explanation": "Cross-sectional difference between the rank of the 10-day time-series rank of the close-to-VWAP ratio and the rank of the 20-day close-volume correlation, using a longer window to smooth the price-volume relationship while measuring relative price trend strength adjusted for valuation relative to VWAP."
+    },
+    {
+      "expression": "TsCorr(TsEMA($close,10),TsEMA($volume,10),20)",
+      "train_ic": 0.052023813128471375,
+      "train_icir": -0.43717734765444705,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the correlation between the 10-day exponential moving averages of closing price and volume over a 20-day window, focusing on the co-movement of smoothed price and volume trends."
+    },
+    {
+      "expression": "Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))",
+      "train_ic": 0.0533527135848999,
+      "train_icir": 0.2937361625036492,
+      "topic": "",
+      "explanation": "Cross-sectional difference between the rank of the bullish indicator and the rank of the 10-day correlation between close and volume, using a longer window to smooth the price-volume relationship."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($close,TsMin($low,20)),TsMinMaxDiff($high,20)),$volume,20)",
+      "train_ic": 0.046612467616796494,
+      "train_icir": -0.3818381895879219,
+      "topic": "Intraday price movements",
+      "explanation": "This expression computes the time-series correlation between the normalized range position (close relative to recent low and high-low range) and trading volume over the same window. It captures whether high volume tends to occur when the price is near the top or bottom of its recent range, providing insight into volume-price dynamics and potential trend confirmation."
+    },
+    {
+      "expression": "Rank(TsCov($close,$volume,20))",
+      "train_ic": 0.04767649248242378,
+      "train_icir": -0.33102948946719823,
+      "topic": "Price volatility",
+      "explanation": "Cross-sectional rank of 20-day covariance between close price and volume: ranks stocks by the co-movement of price and volume, a proxy for volatility driven by trading activity."
+    },
+    {
+      "expression": "TsIr($volume,20)",
+      "train_ic": 0.04755477234721184,
+      "train_icir": 0.4209077422821311,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression calculates the rolling information ratio of volume over the past 20 days, which is the mean volume divided by its standard deviation. It measures the consistency of volume relative to its variability, with higher values indicating more stable and predictable volume patterns over a longer window."
+    },
+    {
+      "expression": "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsMean($volume,20),TsMean(Abs(Sub($vwap,Ref($vwap,1))),20)),1e-06))",
+      "train_ic": 0.05611765384674072,
+      "train_icir": -0.45578753990644416,
+      "topic": "Intraday volume movements",
+      "explanation": "Normalized covariance between daily volume changes and daily VWAP changes over 20 days, scaled by the product of average volume and average absolute VWAP change, capturing volume-price sensitivity relative to typical volume and price movement."
+    },
+    {
+      "expression": "Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($close,1)))),20),1e-06))",
+      "train_ic": 0.049499426037073135,
+      "train_icir": -0.3934814416526156,
+      "topic": "Intraday volume movements",
+      "explanation": "Normalized covariance between daily volume changes and daily price changes over 20 days, using the sum of absolute products as the denominator to bound the ratio between -1 and 1, capturing the co-movement of volume and price."
+    },
+    {
+      "expression": "Sub(Rank(Greater($close,$open)),Rank(TsCov($close,$volume,10)))",
+      "train_ic": 0.04922958463430405,
+      "train_icir": 0.275919893615726,
+      "topic": "",
+      "explanation": "Cross-sectional difference between the rank of the bullish indicator and the rank of the 10-day covariance between close and volume, adjusting bullishness for the absolute co-movement of price and volume."
+    },
+    {
+      "expression": "Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,10)))",
+      "train_ic": 0.052770115435123444,
+      "train_icir": 0.4343540528409086,
+      "topic": "",
+      "explanation": "Cross-sectional difference between the rank of the 10-day time-series rank of the close-to-VWAP ratio and the rank of the 10-day close-volume correlation, measuring relative price trend strength adjusted for the price-volume relationship and valuation relative to VWAP."
+    }
+  ]
+}

@@ -1,0 +1,1247 @@
+===== 2026-11-21 13:25:50 start/resume (attempt 1) =====
+Namespace(config='config/alphaprobe_main.json', seed=0, cuda=0, device='cuda:0', instruments='csi300', train_start='2016-01-01', train_end='2020-12-31', valid_start='2021-01-01', valid_end='2021-12-31', test_start='2022-01-01', test_end='2025-12-31', temp=0.5, pool_capacity=50, log_freq=1000, max_length=40, depth_limit=7, generate_num=5, top_k=15, depth_decay=0.05, embedding_model_name='C:/yifei/AlphaPROBE/models/Qwen3-Embedding-4B', use_res_correlation=True, use_semantic_similarity=True, use_edit_distance=True, separate_leaf_non_leaf=True, search_time=100, times_decay=0.1, start_times=2, ic_threshold=0.006, ic_mut_threshold=0.9, ic_new_threshold=0.45, icir_decay_threshold=0.7, threshold_ric=0.015, threshold_ricir=0.15, n_factors=15, chunk_size=180, window='inf', label_days=20, corr_threshold=0.95, ridge_alpha=1e-06, use_vif=False, linear_dep_tol=1e-10, resume=True, run_tag='cn_2026.11-qlib-first_close-unified', test_eval=False, candidate_budget=3000)
+E:/yifei/Alphadata/exports/cn_2026.11/qlib-first_close cn
+[38468:MainThread](2026-11-21 13:25:58,946) INFO - qlib.Initialization - [config.py:452] - default_conf: client.
+[38468:MainThread](2026-11-21 13:26:00,060) INFO - qlib.Initialization - [__init__.py:75] - qlib successfully initialized based on client settings.
+[38468:MainThread](2026-11-21 13:26:00,061) INFO - qlib.Initialization - [__init__.py:77] - data_path={'__DEFAULT_FREQ': WindowsPath('E:/yifei/Alphadata/exports/cn_2026.11/qlib-first_close')}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.83s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.70s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:05<00:00,  2.72s/it]
+[Pool Add] Div($high,$close)
+[Pool Add] Div(Sub($high,$low),$open)
+[Pool Add] Div(Sub(Less($open,$close),$low),$open)
+[Pool Add] Div(Sub(Less($open,$close),$low),Add(Sub($high,$low),1e-06))
+[Pool Add] Div(Sub($close,$open),Add(Sub($high,$low),1e-06))
+[Pool Add] Div(Sub(Sub(Mul(2.0,$close),$high),$low),$open)
+[Pool Add] Div(Sub(Sub(Mul(2.0,$close),$high),$low),Add(Sub($high,$low),1e-06))
+[Pool Add] Div(Sub($high,GetGreater($open,$close)),$open)
+[Pool Add] Div(Sub($high,GetGreater($open,$close)),Add(Sub($high,$low),1e-06))
+[Pool Add] Div(TsStd($close,10),$close)
+[Pool Add] Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),10),$close)
+[Pool Add] Sub(TsMean(Greater($close,Ref($close,1)),10),TsMean(Less($close,Ref($close,1)),10))
+[Pool Add] TsMean(Less($close,Ref($close,1)),10)
+[Pool Reject] TsMean(Greater($close,Ref($close,1)),10)
+[Pool Add] Div(TsMean($close,10),$close)
+[Pool Add] Div(TsMax($high,10),$close)
+[Pool Add] TsRank($close,10)
+[Pool Add] Div(Sub($close,TsMin($low,10)),Add(Sub(TsMax($high,10),TsMin($low,10)),1e-06))
+[Pool Add] Div(Sub(TsSum(GetGreater(Sub($close,Ref($close,1)),0.0),10),TsSum(GetGreater(Sub(Ref($close,1),$close),0.0),10)),Add(TsSum(Abs(Sub($close,Ref($close,1))),10),1e-06))
+[Pool Reject] Div(TsSum(GetGreater(Sub(Ref($close,1),$close),0.0),10),Add(TsSum(Abs(Sub($close,Ref($close,1))),10),1e-06))
+[Pool Reject] Div(TsSum(GetGreater(Sub($close,Ref($close,1)),0.0),10),Add(TsSum(Abs(Sub($close,Ref($close,1))),10),1e-06))
+[Pool Add] Div(TsStd(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),10),Add(TsMean(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),10),1e-06))
+[Pool Add] Div(TsMean($volume,10),Add($volume,1e-06))
+[Pool Add] Div(TsStd($volume,10),Add($volume,1e-06))
+[Pool Add] Div(Sub(TsSum(GetGreater(Sub($volume,Ref($volume,1)),0.0),10),TsSum(GetGreater(Sub(Ref($volume,1),$volume),0.0),10)),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),10),1e-06))
+[Pool Add] Div(TsSum(GetGreater(Sub($volume,Ref($volume,1)),0.0),10),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),10),1e-06))
+[Pool Add] Div(TsSum(GetGreater(Sub(Ref($volume,1),$volume),0.0),10),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),10),1e-06))
+[Pool Add] TsCorr(Div($close,Ref($close,1)),Log(Add(Div($volume,Ref($volume,1)),1.0)),10)
+[Pool Add] TsCorr($close,Log(Add($volume,1.0)),10)
+Log dir: data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi300_seed0_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+Langfuse tracing: on (session alphaprobe-csi300-20261121-132622)
+=== Iteration 1/100 ===
+Step 1: optimizing 15 nodes: ['TsMean(Less($close, Ref($close, 1)), %d)', 'TsRank($close, %d)', 'Sub(TsMean(Greater($close, Ref($close, 1)), %d), TsMean(Less($close, Ref($close, 1)), %d))', 'Div(Sub(TsSum(GetGreater(Sub($close, Ref($close, 1)), 0.0), %d), TsSum(GetGreater(Sub(Ref($close, 1), $close), 0.0), %d)), Add(TsSum(Abs(Sub($close, Ref($close, 1))), %d), 0.000001))', 'Div(TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))', 'Div(Sub(Less($open, $close), $low), $open)', 'Div($high, $close)', 'Div(TsStd(Mul(Abs(Sub(Div($close, Ref($close, 1)), 1.0)), $volume), %d), Add(TsMean(Mul(Abs(Sub(Div($close, Ref($close, 1)), 1.0)), $volume), %d), 0.000001))', 'Div(TsMean(GetGreater(Sub($high, $low), GetGreater(Abs(Sub($high, Ref($close, 1))),Abs(Sub($low, Ref($close, 1))) )), %d), $close)', 'Div(Sub($high, GetGreater($open, $close)), Add(Sub($high, $low), 0.000001))', 'Div(Sub(TsSum(GetGreater(Sub($volume, Ref($volume, 1)), 0.0), %d), TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d)), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))', 'Div(TsStd($close, %d), $close)', 'Div(Sub(Less($open, $close), $low), Add(Sub($high, $low), 0.000001))', 'Div(TsMean($volume, %d), Add($volume, 0.000001))', 'Div(TsSum(GetGreater(Sub($volume, Ref($volume, 1)), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))']
+optimizing step 1: 0it [00:00, ?it/s][Pool Reject] TsMean(Less($close,$open),30)
+[Pool Reject] TsMean(Greater($close,$vwap),30)
+[Pool Reject] TsSum(Less($close,Ref($close,1)),30)
+[Pool Reject] TsMean(Less($close,Ref($close,1)),30)
+optimizing step 1: 1it [00:04,  4.74s/it][Pool Add] TsRank(Div(Sub($close,$vwap),$vwap),30)
+Inserted new expression TsRank(Div(Sub($close,$vwap),$vwap),30) with ICIR 0.1842 higher than parent ICIR -0.0278, while current ic 0.0129, parent IC -0.0024.
+[Pool Add] TsRank(Div(Sub($close,$open),$open),30)
+Inserted new expression TsRank(Div(Sub($close,$open),$open),30) with ICIR 0.0801 higher than parent ICIR -0.0278, while current ic 0.0062, parent IC -0.0024.
+[Pool Reject] TsRank(Div(Sub($close,$vwap),$vwap),30)
+[Pool Reject] TsRank(Div(Sub($close,$vwap),TsStd($close,30)),30)
+optimizing step 1: 2it [00:10,  5.26s/it][Pool Reject] Sub(TsMean(Greater($close,$open),30),TsMean(Less($close,$open),30))
+[Pool Reject] Sub(TsMean(Greater($vwap,Ref($vwap,1)),30),TsMean(Less($vwap,Ref($vwap,1)),30))
+[Pool Add] TsIr(Sub($close,$open),30)
+Inserted new expression TsIr(Sub($close,$open),30) with ICIR 0.0709 higher than parent ICIR 0.0633, while current ic 0.0101, parent IC 0.0121.
+[Pool Add] TsSkew(Sub($close,$open),30)
+Inserted new expression TsSkew(Sub($close,$open),30) with ICIR -0.1321 higher than parent ICIR 0.0633, while current ic -0.0130, parent IC 0.0121.
+[Pool Add] Sub(TsMean(TsRank(Sub($close,$open),20),20),0.5)
+Inserted new expression Sub(TsMean(TsRank(Sub($close,$open),20),20),0.5) with ICIR 0.3154 higher than parent ICIR 0.0633, while current ic 0.0075, parent IC 0.0121.
+optimizing step 1: 3it [00:15,  5.32s/it][Pool Reject] Div(Sub($close,TsMin($low,14)),Add(Sub(TsMax($high,14),TsMin($low,14)),0.0001))
+[Pool Reject] Div(Sub($close,$vwap),Add(Sub($high,$low),0.0001))
+optimizing step 1: 4it [00:20,  5.11s/it][Pool Add] Div(TsSum(GetGreater(Sub($volume,Ref($volume,1)),0.0),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+Inserted new expression Div(TsSum(GetGreater(Sub($volume,Ref($volume,1)),0.0),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06)) with ICIR -0.1045 higher than parent ICIR 0.0807, while current ic -0.0091, parent IC 0.0076.
+[Pool Add] Sub(1.0,Div(TsSum(GetLess(Sub($volume,Ref($volume,1)),0.0),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06)))
+Inserted new expression Sub(1.0,Div(TsSum(GetLess(Sub($volume,Ref($volume,1)),0.0),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))) with ICIR 0.1115 higher than parent ICIR 0.0807, while current ic 0.0096, parent IC 0.0076.
+[Pool Add] TsCorr($volume,$close,20)
+Inserted new expression TsCorr($volume,$close,20) with ICIR -0.4683 higher than parent ICIR 0.0807, while current ic -0.0660, parent IC 0.0076.
+[Pool Add] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsStd($volume,20),1e-06))
+Inserted new expression Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsStd($volume,20),1e-06)) with ICIR -0.1992 higher than parent ICIR 0.0807, while current ic -0.0242, parent IC 0.0076.
+optimizing step 1: 5it [00:24,  4.65s/it][Pool Reject] Div(Sub(Less($open,$close),$low),TsMean($open,5))
+[Pool Reject] Div(Sub(Less($open,$close),$low),TsMax($open,5))
+optimizing step 1: 6it [00:27,  4.04s/it][Pool Add] TsCorr(Div(Sub($high,$close),$close),$volume,10)
+Inserted new expression TsCorr(Div(Sub($high,$close),$close),$volume,10) with ICIR -0.0664 higher than parent ICIR 0.0576, while current ic -0.0062, parent IC 0.0081.
+optimizing step 1: 7it [00:29,  3.55s/it][Pool Add] Div(TsStd(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),20),1e-06))
+Inserted new expression Div(TsStd(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),20),1e-06)) with ICIR -0.1499 higher than parent ICIR -0.0981, while current ic -0.0155, parent IC -0.0086.
+[Pool Add] Div(TsStd(Mul(Abs(Sub(Div($close,$open),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($close,$open),1.0)),$volume),20),1e-06))
+Inserted new expression Div(TsStd(Mul(Abs(Sub(Div($close,$open),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($close,$open),1.0)),$volume),20),1e-06)) with ICIR -0.2950 higher than parent ICIR -0.0981, while current ic -0.0291, parent IC -0.0086.
+[Pool Add] Div(TsStd(Mul(Abs(Sub(Div($close,$vwap),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($close,$vwap),1.0)),$volume),20),1e-06))
+Inserted new expression Div(TsStd(Mul(Abs(Sub(Div($close,$vwap),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($close,$vwap),1.0)),$volume),20),1e-06)) with ICIR -0.3007 higher than parent ICIR -0.0981, while current ic -0.0279, parent IC -0.0086.
+[Pool Add] Div(TsStd(Mul(Abs(Sub(Div($high,$low),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($high,$low),1.0)),$volume),20),1e-06))
+Inserted new expression Div(TsStd(Mul(Abs(Sub(Div($high,$low),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($high,$low),1.0)),$volume),20),1e-06)) with ICIR -0.3825 higher than parent ICIR -0.0981, while current ic -0.0424, parent IC -0.0086.
+[Pool Reject] Div(TsStd(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),20),1e-06))
+optimizing step 1: 8it [00:34,  3.91s/it][Pool Add] TsStd(Div(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),$close),30)
+Inserted new expression TsStd(Div(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),$close),30) with ICIR -0.1173 higher than parent ICIR 0.0030, while current ic -0.0201, parent IC 0.0006.
+[Pool Add] TsMean(Div(TsMaxDiff($high,30),$close),30)
+Inserted new expression TsMean(Div(TsMaxDiff($high,30),$close),30) with ICIR 0.2294 higher than parent ICIR 0.0030, while current ic 0.0356, parent IC 0.0006.
+optimizing step 1: 9it [00:40,  4.46s/it][Pool Add] TsCorr(Div(Sub($high,GetGreater($open,$close)),Add(Sub($high,$low),1e-06)),$volume,5)
+Inserted new expression TsCorr(Div(Sub($high,GetGreater($open,$close)),Add(Sub($high,$low),1e-06)),$volume,5) with ICIR -0.1621 higher than parent ICIR 0.0525, while current ic -0.0144, parent IC 0.0053.
+optimizing step 1: 10it [00:44,  4.53s/it][Pool Add] Div(TsSum(Sub($volume,Ref($volume,1)),30),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),30),0.0001))
+Inserted new expression Div(TsSum(Sub($volume,Ref($volume,1)),30),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),30),0.0001)) with ICIR -0.1447 higher than parent ICIR -0.0846, while current ic -0.0156, parent IC -0.0096.
+[Pool Add] TsCorr($volume,Sub($close,$open),30)
+Inserted new expression TsCorr($volume,Sub($close,$open),30) with ICIR -0.2151 higher than parent ICIR -0.0846, while current ic -0.0231, parent IC -0.0096.
+[Pool Add] Div(TsSum(Mul(Sub($close,$open),$volume),20),Add(TsSum(Mul(Abs(Sub($close,$open)),$volume),20),0.0001))
+Inserted new expression Div(TsSum(Mul(Sub($close,$open),$volume),20),Add(TsSum(Mul(Abs(Sub($close,$open)),$volume),20),0.0001)) with ICIR -0.1018 higher than parent ICIR -0.0846, while current ic -0.0141, parent IC -0.0096.
+optimizing step 1: 11it [00:52,  5.38s/it][Pool Add] Div(TsMaxDiff($high,20),$close)
+Inserted new expression Div(TsMaxDiff($high,20),$close) with ICIR 0.1043 higher than parent ICIR 0.0083, while current ic 0.0160, parent IC 0.0014.
+[Pool Add] Rank(TsStd($close,20))
+Inserted new expression Rank(TsStd($close,20)) with ICIR 0.1340 higher than parent ICIR 0.0083, while current ic 0.0268, parent IC 0.0014.
+optimizing step 1: 12it [00:56,  5.01s/it][Pool Add] Sub(Rank(Less($open,$close)),Rank(Div($low,$close)))
+Inserted new expression Sub(Rank(Less($open,$close)),Rank(Div($low,$close))) with ICIR 0.0908 higher than parent ICIR -0.0851, while current ic 0.0166, parent IC -0.0084.
+optimizing step 1: 13it [01:00,  4.88s/it][Pool Reject] TsCorr($close,$volume,10)
+[Pool Add] Div(TsStd($volume,10),Add(TsMean($volume,10),0.0001))
+Inserted new expression Div(TsStd($volume,10),Add(TsMean($volume,10),0.0001)) with ICIR -0.4279 higher than parent ICIR -0.0477, while current ic -0.0385, parent IC -0.0028.
+optimizing step 1: 14it [01:05,  4.70s/it][Pool Add] Div(TsSum(GetGreater(Sub($close,Ref($close,1)),0.0),30),Add(TsSum(Abs(Sub($close,Ref($close,1))),30),1e-06))
+[Pool Pop] Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),10),$close)
+Inserted new expression Div(TsSum(GetGreater(Sub($close,Ref($close,1)),0.0),30),Add(TsSum(Abs(Sub($close,Ref($close,1))),30),1e-06)) with ICIR 0.1149 higher than parent ICIR -0.0758, while current ic 0.0171, parent IC -0.0072.
+[Pool Add] Div(TsSum(GetGreater(Sub($volume,TsMean($volume,30)),0.0),30),Add(TsSum(Abs(Sub($volume,TsMean($volume,30))),30),1e-06))
+[Pool Pop] Div(Sub($close,$open),Add(Sub($high,$low),1e-06))
+Inserted new expression Div(TsSum(GetGreater(Sub($volume,TsMean($volume,30)),0.0),30),Add(TsSum(Abs(Sub($volume,TsMean($volume,30))),30),1e-06)) with ICIR -0.1521 higher than parent ICIR -0.0758, while current ic -0.0163, parent IC -0.0072.
+optimizing step 1: 15it [01:11,  5.35s/it]optimizing step 1: 15it [01:11,  4.80s/it]
+[curve] iter 1: candidates_total=75 combined_train_ic=0.08192749321460724
+=== Iteration 2/100 ===
+Step 2: optimizing 15 nodes: ['Div(TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))', 'Sub(TsMean(Greater($close, Ref($close, 1)), %d), TsMean(Less($close, Ref($close, 1)), %d))', 'Div($high, $close)', 'Div(Sub($high, GetGreater($open, $close)), Add(Sub($high, $low), 0.000001))', 'Div(TsStd($close, %d), $close)', 'Div(TsMean($volume, %d), Add($volume, 0.000001))', 'Div(TsSum(GetGreater(Sub($volume, Ref($volume, 1)), 0.0), %d), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))', 'Div(Sub(Less($open, $close), $low), Add(Sub($high, $low), 0.000001))', 'Sub(TsMean(TsRank(Sub($close, $open), %d), %d), 0.5)', 'Rank(TsStd($close, 20))', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'TsMean(Less($close, Ref($close, 1)), %d)', 'TsRank(Div(Sub($close, $vwap), $vwap), %d)', 'Sub(Rank(Less($open, $close)), Rank(Div($low, $close)))', 'Sub(1.0, Div(TsSum(GetLess(Sub($volume, Ref($volume, 1)), 0.0), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001)))']
+optimizing step 2: 0it [00:00, ?it/s][Pool Add] Div(TsSum(GetGreater(Sub($volume,TsMean($volume,10)),0.0),10),Add(TsSum(Abs(Sub($volume,TsMean($volume,10))),10),1e-06))
+[Pool Pop] Div(TsStd($close,10),$close)
+Inserted new expression Div(TsSum(GetGreater(Sub($volume,TsMean($volume,10)),0.0),10),Add(TsSum(Abs(Sub($volume,TsMean($volume,10))),10),1e-06)) with ICIR -0.1122 higher than parent ICIR 0.0807, while current ic -0.0135, parent IC 0.0076.
+optimizing step 2: 1it [00:04,  4.85s/it][Pool Reject] Sub(TsMean(Greater($close,$open),30),TsMean(Less($close,$open),30))
+[Pool Reject] Sub(TsMean(Greater($vwap,Ref($vwap,1)),30),TsMean(Less($vwap,Ref($vwap,1)),30))
+[Pool Add] Sub(TsMean(Greater($close,TsMean($close,30)),30),TsMean(Less($close,TsMean($close,30)),30))
+[Pool Pop] Div(Sub($high,$low),$open)
+Inserted new expression Sub(TsMean(Greater($close,TsMean($close,30)),30),TsMean(Less($close,TsMean($close,30)),30)) with ICIR 0.1281 higher than parent ICIR 0.0633, while current ic 0.0231, parent IC 0.0121.
+[Pool Reject] TsMean(Sub(Greater($close,Ref($close,1)),Less($close,Ref($close,1))),30)
+[Pool Reject] Sub(TsMean(Greater($high,Ref($high,1)),30),TsMean(Less($low,Ref($low,1)),30))
+optimizing step 2: 2it [00:11,  5.68s/it][Pool Add] TsCorr(Div($high,$close),Div($low,$close),10)
+[Pool Pop] TsRank($close,10)
+Inserted new expression TsCorr(Div($high,$close),Div($low,$close),10) with ICIR 0.2357 higher than parent ICIR 0.0576, while current ic 0.0231, parent IC 0.0081.
+optimizing step 2: 3it [00:15,  5.01s/it][Pool Reject] Div(Sub(GetLess($open,$close),$low),Add(Sub($high,$low),1e-06))
+[Pool Reject] Div(Sub($high,$close),Add(Sub($high,$low),1e-06))
+[Pool Add] Div(Sub($close,$vwap),Add(TsStd($close,5),1e-06))
+[Pool Pop] Div(TsMean($volume,10),Add($volume,1e-06))
+Inserted new expression Div(Sub($close,$vwap),Add(TsStd($close,5),1e-06)) with ICIR -0.1518 higher than parent ICIR 0.0525, while current ic -0.0162, parent IC 0.0053.
+optimizing step 2: 4it [00:19,  4.86s/it][Pool Reject] Div(TsMaxDiff($close,20),$close)
+[Pool Add] Div(TsMad(Div($close,$vwap),20),TsMean(Div($close,$vwap),20))
+[Pool Pop] Div(Sub($high,GetGreater($open,$close)),$open)
+Inserted new expression Div(TsMad(Div($close,$vwap),20),TsMean(Div($close,$vwap),20)) with ICIR -0.0597 higher than parent ICIR 0.0083, while current ic -0.0112, parent IC 0.0014.
+[Pool Reject] Rank(TsStd(Div(Sub($close,$vwap),$vwap),20))
+optimizing step 2: 5it [00:23,  4.52s/it][Pool Reject] TsCorr($volume,$close,10)
+[Pool Add] TsSkew($volume,10)
+[Pool Pop] Div(TsMean($close,10),$close)
+Inserted new expression TsSkew($volume,10) with ICIR -0.2466 higher than parent ICIR -0.0477, while current ic -0.0206, parent IC -0.0028.
+[Pool Add] Sub(TsMax($volume,10),TsMin($volume,10))
+[Pool Pop] Div(Sub($high,GetGreater($open,$close)),Add(Sub($high,$low),1e-06))
+Inserted new expression Sub(TsMax($volume,10),TsMin($volume,10)) with ICIR -0.1155 higher than parent ICIR -0.0477, while current ic -0.0137, parent IC -0.0028.
+[Pool Add] TsIr($volume,10)
+[Pool Pop] Div(Sub(Sub(Mul(2.0,$close),$high),$low),Add(Sub($high,$low),1e-06))
+Inserted new expression TsIr($volume,10) with ICIR 0.3031 higher than parent ICIR -0.0477, while current ic 0.0316, parent IC -0.0028.
+optimizing step 2: 6it [00:28,  4.50s/it][Pool Reject] Div(TsSum(GetGreater(Sub($close,Ref($close,1)),0.0),30),Add(TsSum(Abs(Sub($close,Ref($close,1))),30),1e-06))
+[Pool Reject] Div(TsSum(GetGreater(Sub($volume,TsMean($volume,30)),0.0),30),Add(TsSum(Abs(Sub($volume,TsMean($volume,30))),30),1e-06))
+optimizing step 2: 7it [00:34,  5.05s/it][Pool Add] Sub(Rank(Sub($close,$open)),Rank(Sub($high,$low)))
+[Pool Pop] TsCorr(Div(Sub($high,$close),$close),$volume,10)
+Inserted new expression Sub(Rank(Sub($close,$open)),Rank(Sub($high,$low))) with ICIR -0.1100 higher than parent ICIR -0.0851, while current ic -0.0185, parent IC -0.0084.
+optimizing step 2: 8it [00:38,  4.75s/it][Pool Reject] TsMean(TsRank(Sub($close,$vwap),20),20)
+optimizing step 2: 9it [00:45,  5.43s/it][Pool Add] Rank(TsSkew($close,20))
+[Pool Pop] TsRank(Div(Sub($close,$open),$open),30)
+Inserted new expression Rank(TsSkew($close,20)) with ICIR -0.2701 higher than parent ICIR 0.1340, while current ic -0.0280, parent IC 0.0268.
+[Pool Add] Rank(TsKurt($close,20))
+[Pool Pop] Div(Sub(TsSum(GetGreater(Sub($close,Ref($close,1)),0.0),10),TsSum(GetGreater(Sub(Ref($close,1),$close),0.0),10)),Add(TsSum(Abs(Sub($close,Ref($close,1))),10),1e-06))
+Inserted new expression Rank(TsKurt($close,20)) with ICIR -0.1748 higher than parent ICIR 0.1340, while current ic -0.0173, parent IC 0.0268.
+optimizing step 2: 10it [00:49,  4.86s/it]optimizing step 2: 11it [00:54,  5.13s/it][Pool Reject] TsMean(Less($close,$open),30)
+[Pool Reject] TsMean(Less($vwap,$open),30)
+[Pool Reject] TsMean(Less($close,TsMean($close,20)),20)
+[Pool Reject] TsMean(Less(TsRank($close,30),0.5),30)
+[Pool Reject] TsMean(Less($close,$vwap),30)
+optimizing step 2: 12it [01:00,  5.41s/it][Pool Reject] TsRank(Div(Sub($close,$vwap),TsStd(Div(Sub($close,$vwap),$vwap),30)),30)
+[Pool Add] TsRank(TsMean(Div(Sub($close,$vwap),$vwap),20),20)
+[Pool Pop] Div(Sub(Less($open,$close),$low),$open)
+Inserted new expression TsRank(TsMean(Div(Sub($close,$vwap),$vwap),20),20) with ICIR 0.2341 higher than parent ICIR 0.1842, while current ic 0.0170, parent IC 0.0129.
+optimizing step 2: 13it [01:07,  5.84s/it][Pool Add] Sub(Rank(Greater($close,$open)),Rank(Div($close,$high)))
+[Pool Pop] Div(TsSum(GetGreater(Sub($volume,Ref($volume,1)),0.0),10),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),10),1e-06))
+Inserted new expression Sub(Rank(Greater($close,$open)),Rank(Div($close,$high))) with ICIR 0.1404 higher than parent ICIR 0.0908, while current ic 0.0258, parent IC 0.0166.
+[Pool Add] Sub(Rank(TsIr(Less($open,$close),10)),Rank(TsIr(Div($low,$close),10)))
+[Pool Pop] Sub(TsMean(TsRank(Sub($close,$open),20),20),0.5)
+Inserted new expression Sub(Rank(TsIr(Less($open,$close),10)),Rank(TsIr(Div($low,$close),10))) with ICIR -0.2035 higher than parent ICIR 0.0908, while current ic -0.0220, parent IC 0.0166.
+[Pool Add] Sub(Rank(TsSkew(Less($open,$close),10)),Rank(TsSkew(Div($low,$close),10)))
+[Pool Pop] Div(TsSum(GetGreater(Sub(Ref($volume,1),$volume),0.0),10),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),10),1e-06))
+Inserted new expression Sub(Rank(TsSkew(Less($open,$close),10)),Rank(TsSkew(Div($low,$close),10))) with ICIR -0.2622 higher than parent ICIR 0.0908, while current ic -0.0241, parent IC 0.0166.
+optimizing step 2: 14it [01:12,  5.49s/it]optimizing step 2: 15it [01:17,  5.46s/it]optimizing step 2: 15it [01:17,  5.19s/it]
+[curve] iter 2: candidates_total=150 combined_train_ic=0.07938756793737411
+=== Iteration 3/100 ===
+Step 3: optimizing 15 nodes: ['TsRank(Div(Sub($close, $vwap), $vwap), %d)', 'Rank(TsStd($close, 20))', 'Sub(TsMean(Greater($close, Ref($close, 1)), %d), TsMean(Less($close, Ref($close, 1)), %d))', 'Div($high, $close)', 'Sub(Rank(Less($open, $close)), Rank(Div($low, $close)))', 'Div(Sub(Less($open, $close), $low), Add(Sub($high, $low), 0.000001))', 'Div(Sub(TsSum(GetGreater(Sub($volume, Ref($volume, 1)), 0.0), %d), TsSum(GetGreater(Sub(Ref($volume, 1), $volume), 0.0), %d)), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), %d), 0.000001))', 'Div(TsStd(Mul(Abs(Sub(Div($close, Ref($close, 1)), 1.0)), $volume), %d), Add(TsMean(Mul(Abs(Sub(Div($close, Ref($close, 1)), 1.0)), $volume), %d), 0.000001))', 'TsIr($volume, 10)', 'TsCorr(Div($high, $close), Div($low, $close), 10)', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'TsRank(TsMean(Div(Sub($close, $vwap), $vwap), %d), %d)', 'TsMean(Less($close, Ref($close, 1)), %d)', 'Sub(1.0, Div(TsSum(GetLess(Sub($volume, Ref($volume, 1)), 0.0), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001)))', 'Div(Sub($close, TsMin($low, %d)), Add(Sub(TsMax($high, %d), TsMin($low, %d)), 0.000001))']
+optimizing step 3: 0it [00:00, ?it/s][Pool Reject] TsRank(Div(Sub($close,$vwap),TsStd(Div(Sub($close,$vwap),$vwap),30)),30)
+optimizing step 3: 1it [00:07,  7.01s/it][Pool Reject] Rank(TsMad($close,20))
+[Pool Reject] Rank(TsSkew($close,20))
+[Pool Reject] Rank(TsKurt($close,20))
+optimizing step 3: 2it [00:11,  5.32s/it][Pool Reject] Sub(TsMean(Greater($close,$open),30),TsMean(Less($close,$open),30))
+[Pool Add] TsCorr($close,$volume,30)
+[Pool Pop] Div(TsStd($volume,10),Add($volume,1e-06))
+Inserted new expression TsCorr($close,$volume,30) with ICIR -0.5316 higher than parent ICIR 0.0633, while current ic -0.0745, parent IC 0.0121.
+[Pool Add] TsMean(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),30)
+[Pool Pop] Div($high,$close)
+Inserted new expression TsMean(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),30) with ICIR 0.1555 higher than parent ICIR 0.0633, while current ic 0.0227, parent IC 0.0121.
+[Pool Add] Sub(TsMean(TsRank($close,30),30),0.5)
+[Pool Pop] Div(Sub(Less($open,$close),$low),Add(Sub($high,$low),1e-06))
+Inserted new expression Sub(TsMean(TsRank($close,30),30),0.5) with ICIR -0.1785 higher than parent ICIR 0.0633, while current ic -0.0127, parent IC 0.0121.
+[Pool Reject] TsIr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),30)
+optimizing step 3: 3it [00:18,  6.05s/it][Pool Add] Rank(Div($high,$close))
+[Pool Pop] Div(TsStd(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),10),Add(TsMean(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),10),1e-06))
+Inserted new expression Rank(Div($high,$close)) with ICIR 0.1064 higher than parent ICIR 0.0576, while current ic 0.0148, parent IC 0.0081.
+[Pool Add] TsCorr(Div($high,$close),Div($close,$open),10)
+[Pool Pop] Div(TsSum(GetGreater(Sub($volume,Ref($volume,1)),0.0),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+Inserted new expression TsCorr(Div($high,$close),Div($close,$open),10) with ICIR -0.2066 higher than parent ICIR 0.0576, while current ic -0.0227, parent IC 0.0081.
+optimizing step 3: 4it [00:21,  5.21s/it][Pool Reject] Sub(Rank(TsIr(Less($open,$close),10)),Rank(TsIr(Div($low,$close),10)))
+optimizing step 3: 5it [00:26,  4.93s/it][Pool Reject] Div(Sub(Less($open,$close),$low),TsMean(Add(Sub($high,$low),0.0001),20))
+[Pool Add] Div(Sub(TsMean(Less($open,$close),20),$low),Add(Sub($high,$low),0.0001))
+[Pool Pop] Div(Sub(TsSum(GetGreater(Sub($volume,Ref($volume,1)),0.0),10),TsSum(GetGreater(Sub(Ref($volume,1),$volume),0.0),10)),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),10),1e-06))
+Inserted new expression Div(Sub(TsMean(Less($open,$close),20),$low),Add(Sub($high,$low),0.0001)) with ICIR -0.1283 higher than parent ICIR -0.0851, while current ic -0.0189, parent IC -0.0084.
+[Pool Reject] Div(Sub(Rank(Less($open,$close)),Rank($low)),Add(Rank($high),0.0001))
+optimizing step 3: 6it [00:31,  4.86s/it][Pool Add] Div(Sub(TsSum(GetGreater(Sub($close,$vwap),0.0),30),TsSum(GetGreater(Sub($vwap,$close),0.0),30)),Add(TsSum(Abs(Sub($close,$vwap)),30),1e-06))
+[Pool Pop] Sub(1.0,Div(TsSum(GetLess(Sub($volume,Ref($volume,1)),0.0),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06)))
+Inserted new expression Div(Sub(TsSum(GetGreater(Sub($close,$vwap),0.0),30),TsSum(GetGreater(Sub($vwap,$close),0.0),30)),Add(TsSum(Abs(Sub($close,$vwap)),30),1e-06)) with ICIR 0.0994 higher than parent ICIR -0.0846, while current ic 0.0156, parent IC -0.0096.
+[Pool Reject] TsCorr($volume,Sub($high,$low),30)
+[Pool Reject] Div(Sub(TsSum(GetGreater(Sub($volume,TsMean($volume,30)),0.0),30),TsSum(GetGreater(Sub(TsMean($volume,30),$volume),0.0),30)),Add(TsSum(Abs(Sub($volume,TsMean($volume,30))),30),1e-06))
+[Pool Add] TsSkew($volume,30)
+[Pool Pop] TsIr(Sub($close,$open),30)
+Inserted new expression TsSkew($volume,30) with ICIR -0.3571 higher than parent ICIR -0.0846, while current ic -0.0334, parent IC -0.0096.
+[Pool Add] Sub(TsRank($volume,30),TsRank($vwap,30))
+[Pool Pop] Div(TsMad(Div($close,$vwap),20),TsMean(Div($close,$vwap),20))
+Inserted new expression Sub(TsRank($volume,30),TsRank($vwap,30)) with ICIR 0.1645 higher than parent ICIR -0.0846, while current ic 0.0177, parent IC -0.0096.
+optimizing step 3: 7it [00:38,  5.55s/it][Pool Reject] Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),20),Add(TsMean(Mul(Sub(Div($high,$low),1.0),$volume),20),1e-06))
+[Pool Add] TsCorr(Sub(Div($close,$open),1.0),Div($volume,TsMean($volume,20)),20)
+[Pool Pop] Div(Sub($close,TsMin($low,10)),Add(Sub(TsMax($high,10),TsMin($low,10)),1e-06))
+Inserted new expression TsCorr(Sub(Div($close,$open),1.0),Div($volume,TsMean($volume,20)),20) with ICIR -0.2715 higher than parent ICIR -0.0981, while current ic -0.0300, parent IC -0.0086.
+optimizing step 3: 8it [00:44,  5.68s/it][Pool Reject] TsCorr($volume,$close,10)
+[Pool Add] TsCov($volume,$high,10)
+[Pool Pop] Sub(TsMean(Greater($close,Ref($close,1)),10),TsMean(Less($close,Ref($close,1)),10))
+Inserted new expression TsCov($volume,$high,10) with sufficient lower MutIC 0.4362 than parent expression mutic . Current ic -0.0301, parent IC 0.0316. Current icir -0.2404, parent ICIR 0.3031.
+optimizing step 3: 9it [00:48,  5.22s/it][Pool Add] TsCorr(Div($high,$open),Div($low,$open),10)
+[Pool Pop] Div(Sub(Sub(Mul(2.0,$close),$high),$low),$open)
+Inserted new expression TsCorr(Div($high,$open),Div($low,$open),10) with ICIR 0.3582 higher than parent ICIR 0.2357, while current ic 0.0332, parent IC 0.0231.
+[Pool Add] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+[Pool Pop] Sub(TsMean(TsRank($close,30),30),0.5)
+Inserted new expression TsCorr(Div($high,$vwap),Div($low,$vwap),10) with ICIR 0.3992 higher than parent ICIR 0.2357, while current ic 0.0465, parent IC 0.0231.
+optimizing step 3: 10it [00:53,  5.30s/it]optimizing step 3: 11it [00:58,  5.24s/it]optimizing step 3: 12it [01:05,  5.54s/it][Pool Reject] TsMean(Less($close,$vwap),20)
+[Pool Reject] TsMean(Greater($vwap,Ref($vwap,1)),20)
+optimizing step 3: 13it [01:08,  4.96s/it]optimizing step 3: 14it [01:14,  5.13s/it][Pool Add] Div(Sub($close,TsMin($low,30)),TsMinMaxDiff($high,30))
+[Pool Pop] TsRank(Div(Sub($close,$vwap),$vwap),30)
+Inserted new expression Div(Sub($close,TsMin($low,30)),TsMinMaxDiff($high,30)) with ICIR 0.1722 higher than parent ICIR 0.0769, while current ic 0.0254, parent IC 0.0115.
+[Pool Reject] Div(Sub(TsMean($close,30),TsMean($vwap,30)),TsStd($close,30))
+[Pool Reject] TsCorr($close,$volume,30)
+optimizing step 3: 15it [01:20,  5.43s/it]optimizing step 3: 15it [01:20,  5.36s/it]
+[curve] iter 3: candidates_total=225 combined_train_ic=0.09140101075172424
+=== Iteration 4/100 ===
+Step 4: optimizing 15 nodes: ['TsIr($volume, 10)', 'TsCorr(Div($high, $close), Div($low, $close), 10)', 'Rank(TsStd($close, 20))', 'Sub(Rank(Less($open, $close)), Rank(Div($low, $close)))', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)', 'Div(Sub($close, TsMin($low, %d)), TsMinMaxDiff($high, %d))', 'TsRank(TsMean(Div(Sub($close, $vwap), $vwap), %d), %d)', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'Sub(TsRank($volume, %d), TsRank($vwap, %d))', 'TsMean(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'Rank(Div($high, $close))', 'TsMean(Less($close, Ref($close, 1)), %d)', 'Sub(TsMean(Greater($close, TsMean($close, %d)), %d), TsMean(Less($close, TsMean($close, %d)), %d))', 'Div(TsMaxDiff($high, 20), $close)']
+optimizing step 4: 0it [00:00, ?it/s][Pool Reject] TsCorr($volume,$close,10)
+optimizing step 4: 1it [00:04,  4.79s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),10)
+[Pool Add] TsCorr(Div($high,$close),Div($low,$close),20)
+[Pool Pop] TsSkew(Sub($close,$open),30)
+Inserted new expression TsCorr(Div($high,$close),Div($low,$close),20) with ICIR 0.3252 higher than parent ICIR 0.2357, while current ic 0.0350, parent IC 0.0231.
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 4: 2it [00:09,  4.98s/it]optimizing step 4: 3it [00:13,  4.38s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(Div($close,$high)))
+optimizing step 4: 4it [00:18,  4.45s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+[Pool Add] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Pop] Div(TsMax($high,10),$close)
+Inserted new expression TsCorr(Div($high,$open),Div($low,$open),20) with ICIR 0.4750 higher than parent ICIR 0.3582, while current ic 0.0473, parent IC 0.0332.
+optimizing step 4: 5it [00:22,  4.55s/it]optimizing step 4: 6it [00:27,  4.59s/it][Pool Reject] Div(Sub($close,TsMin($low,30)),Add(TsMinMaxDiff($high,30),0.0001))
+optimizing step 4: 7it [00:33,  5.19s/it]optimizing step 4: 8it [00:39,  5.16s/it][Pool Add] TsMean(Div(TsMaxDiff($high,30),Sub($high,$low)),30)
+[Pool Pop] Div(TsSum(GetGreater(Sub($volume,TsMean($volume,10)),0.0),10),Add(TsSum(Abs(Sub($volume,TsMean($volume,10))),10),1e-06))
+Inserted new expression TsMean(Div(TsMaxDiff($high,30),Sub($high,$low)),30) with ICIR 0.5473 higher than parent ICIR 0.2294, while current ic 0.0511, parent IC 0.0356.
+optimizing step 4: 9it [00:45,  5.53s/it][Pool Reject] TsCorr($volume,$vwap,10)
+[Pool Reject] TsSkew($volume,10)
+[Pool Reject] TsIr(Sub($volume,$vwap),10)
+optimizing step 4: 10it [00:50,  5.26s/it]optimizing step 4: 11it [00:55,  5.35s/it][Pool Reject] Rank(Sub(Div($high,$close),Div($open,$close)))
+[Pool Reject] Rank(TsCorr(Div($high,$close),Div($low,$close),10))
+optimizing step 4: 12it [00:59,  4.92s/it][Pool Reject] TsMean(Less($vwap,$open),30)
+[Pool Reject] TsMean(Greater($close,$vwap),30)
+[Pool Reject] TsMean(Less($close,TsMean($close,20)),20)
+[Pool Reject] TsMean(Less($high,Ref($high,1)),30)
+optimizing step 4: 13it [01:04,  5.03s/it][Pool Reject] Sub(TsMean(Greater($vwap,TsMean($vwap,30)),30),TsMean(Less($vwap,TsMean($vwap,30)),30))
+[Pool Reject] TsMean(Sub(Greater($close,TsMean($close,30)),Less($close,TsMean($close,30))),30)
+[Pool Reject] Sub(TsMean(Greater($close,TsMed($close,30)),30),TsMean(Less($close,TsMed($close,30)),30))
+optimizing step 4: 14it [01:12,  5.69s/it][Pool Add] Div(TsMaxDiff($high,20),TsMinMaxDiff($close,20))
+[Pool Pop] Sub(TsMax($volume,10),TsMin($volume,10))
+Inserted new expression Div(TsMaxDiff($high,20),TsMinMaxDiff($close,20)) with ICIR 0.1161 higher than parent ICIR 0.1043, while current ic 0.0167, parent IC 0.0160.
+optimizing step 4: 15it [01:15,  5.04s/it]optimizing step 4: 15it [01:15,  5.04s/it]
+[curve] iter 4: candidates_total=300 combined_train_ic=0.09602613002061844
+=== Iteration 5/100 ===
+Step 5: optimizing 15 nodes: ['TsIr($volume, 10)', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'TsCorr(Div($high, $close), Div($low, $close), 10)', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'Div(TsMaxDiff($high, 20), $close)', 'Rank(TsStd($close, 20))', 'Sub(Rank(Less($open, $close)), Rank(Div($low, $close)))', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsRank(TsMean(Div(Sub($close, $vwap), $vwap), %d), %d)', 'Div(Sub($close, TsMin($low, %d)), TsMinMaxDiff($high, %d))', 'Sub(TsRank($volume, %d), TsRank($vwap, %d))', 'TsMean(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)']
+optimizing step 5: 0it [00:00, ?it/s][Pool Add] TsIr($volume,20)
+[Pool Pop] Div(TsSum(Mul(Sub($close,$open),$volume),20),Add(TsSum(Mul(Abs(Sub($close,$open)),$volume),20),0.0001))
+Inserted new expression TsIr($volume,20) with ICIR 0.4209 higher than parent ICIR 0.3031, while current ic 0.0476, parent IC 0.0316.
+[Pool Reject] TsCorr($volume,$close,10)
+optimizing step 5: 1it [00:04,  4.87s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+[Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 5: 2it [00:09,  4.87s/it][Pool Reject] TsCorr(Sub($high,$close),Sub($close,$low),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+[Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),10)
+optimizing step 5: 3it [00:14,  4.63s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean($close,30)),30)
+optimizing step 5: 4it [00:19,  5.05s/it]optimizing step 5: 5it [00:23,  4.51s/it][Pool Reject] Rank(TsSkew($close,20))
+optimizing step 5: 6it [00:27,  4.24s/it][Pool Add] Sub(Rank(TsCorr($close,$volume,10)),Rank(TsCorr($open,$volume,10)))
+[Pool Pop] TsCorr(Div(Sub($high,GetGreater($open,$close)),Add(Sub($high,$low),1e-06)),$volume,5)
+Inserted new expression Sub(Rank(TsCorr($close,$volume,10)),Rank(TsCorr($open,$volume,10))) with ICIR -0.2302 higher than parent ICIR 0.0908, while current ic -0.0213, parent IC 0.0166.
+optimizing step 5: 7it [00:31,  4.32s/it]optimizing step 5: 8it [00:38,  5.15s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 5: 9it [00:43,  5.07s/it][Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($low,$vwap),$vwap),10)
+optimizing step 5: 10it [00:48,  5.09s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Add] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+[Pool Pop] Rank(Div($high,$close))
+Inserted new expression TsCorr(Div($high,$vwap),Div($low,$vwap),20) with ICIR 0.4665 higher than parent ICIR 0.3252, while current ic 0.0624, parent IC 0.0350.
+optimizing step 5: 11it [00:53,  5.17s/it][Pool Add] TsRank(TsMean(Div(Sub($close,$vwap),$vwap),5),20)
+[Pool Pop] Div(TsStd(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),20),1e-06))
+Inserted new expression TsRank(TsMean(Div(Sub($close,$vwap),$vwap),5),20) with ICIR 0.2494 higher than parent ICIR 0.2341, while current ic 0.0173, parent IC 0.0170.
+[Pool Reject] TsRank(TsMean(Div(Sub($close,$vwap),$vwap),5),20)
+optimizing step 5: 12it [00:58,  4.91s/it][Pool Add] TsCorr(Div(Sub($close,TsMin($low,20)),TsMinMaxDiff($high,20)),$volume,20)
+[Pool Pop] Div(TsSum(Sub($volume,Ref($volume,1)),30),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),30),0.0001))
+Inserted new expression TsCorr(Div(Sub($close,TsMin($low,20)),TsMinMaxDiff($high,20)),$volume,20) with ICIR -0.3818 higher than parent ICIR 0.1722, while current ic -0.0466, parent IC 0.0254.
+optimizing step 5: 13it [01:03,  5.09s/it][Pool Reject] TsCorr($volume,$vwap,30)
+optimizing step 5: 14it [01:09,  5.35s/it][Pool Add] TsMean(Sub(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),0.5),30)
+[Pool Pop] Div(Sub(TsSum(GetGreater(Sub($close,$vwap),0.0),30),TsSum(GetGreater(Sub($vwap,$close),0.0),30)),Add(TsSum(Abs(Sub($close,$vwap)),30),1e-06))
+Inserted new expression TsMean(Sub(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),0.5),30) with ICIR 0.1889 higher than parent ICIR 0.1555, while current ic 0.0295, parent IC 0.0227.
+[Pool Add] TsMean(Div(Sub($close,$open),Add(TsMaxDiff($close,30),0.0001)),30)
+[Pool Pop] Div(TsMaxDiff($high,20),$close)
+Inserted new expression TsMean(Div(Sub($close,$open),Add(TsMaxDiff($close,30),0.0001)),30) with ICIR 0.1562 higher than parent ICIR 0.1555, while current ic 0.0229, parent IC 0.0227.
+optimizing step 5: 15it [01:16,  5.69s/it]optimizing step 5: 15it [01:16,  5.07s/it]
+[curve] iter 5: candidates_total=375 combined_train_ic=0.09696023166179657
+=== Iteration 6/100 ===
+Step 6: optimizing 15 nodes: ['TsCorr(Div($high, $open), Div($low, $open), 10)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsIr($volume, 10)', 'Div(Sub($close, TsMin($low, %d)), TsMinMaxDiff($high, %d))', 'TsMean(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsRank(TsMean(Div(Sub($close, $vwap), $vwap), %d), %d)', 'TsCorr(Div($high, $close), Div($low, $close), 10)', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'TsIr($volume, 20)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)', 'TsMean(Sub(Div(Sub($close, $low), Add(Sub($high, $low), 0.0001)), 0.5), %d)', 'TsRank(TsMean(Div(Sub($close, $vwap), $vwap), 5), 20)']
+optimizing step 6: 0it [00:00, ?it/s][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($low,$open),$open),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 6: 1it [00:05,  5.14s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 6: 2it [00:10,  5.50s/it][Pool Reject] TsCorr($close,$volume,10)
+optimizing step 6: 3it [00:15,  4.97s/it]optimizing step 6: 4it [00:19,  4.67s/it][Pool Reject] TsStd(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),20)
+[Pool Reject] TsMean(Sub(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),Div(Sub($high,$close),Add(Sub($high,$low),0.0001))),30)
+[Pool Add] TsMean(Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),30)
+[Pool Pop] Div(Sub($close,$vwap),Add(TsStd($close,5),1e-06))
+Inserted new expression TsMean(Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),30) with ICIR 0.1606 higher than parent ICIR 0.1555, while current ic 0.0189, parent IC 0.0227.
+optimizing step 6: 5it [00:25,  5.22s/it][Pool Reject] TsRank(TsMed(Div(Sub($close,$vwap),$vwap),5),20)
+optimizing step 6: 6it [00:30,  5.19s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),10)
+optimizing step 6: 7it [00:36,  5.22s/it]optimizing step 6: 8it [00:41,  5.42s/it]optimizing step 6: 9it [00:48,  5.65s/it][Pool Add] Div(TsStd($volume,20),TsMean($volume,20))
+[Pool Pop] Div(TsSum(GetGreater(Sub($volume,TsMean($volume,30)),0.0),30),Add(TsSum(Abs(Sub($volume,TsMean($volume,30))),30),1e-06))
+Inserted new expression Div(TsStd($volume,20),TsMean($volume,20)) with ICIR -0.5790 higher than parent ICIR 0.4209, while current ic -0.0563, parent IC 0.0476.
+[Pool Reject] TsCorr($close,$volume,20)
+optimizing step 6: 10it [00:52,  5.36s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 6: 11it [00:57,  5.08s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 6: 12it [01:01,  4.96s/it][Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 6: 13it [01:06,  4.79s/it][Pool Add] TsMean(Div(Sub($high,$vwap),Add(Sub($high,$low),0.0001)),30)
+[Pool Pop] Sub(Rank(Less($open,$close)),Rank(Div($low,$close)))
+Inserted new expression TsMean(Div(Sub($high,$vwap),Add(Sub($high,$low),0.0001)),30) with ICIR -0.2121 higher than parent ICIR 0.1889, while current ic -0.0211, parent IC 0.0295.
+[Pool Reject] TsMean(Sub(Div(Sub($vwap,$low),Add(Sub($high,$low),0.0001)),0.5),30)
+optimizing step 6: 14it [01:12,  5.23s/it]optimizing step 6: 15it [01:17,  5.07s/it]optimizing step 6: 15it [01:17,  5.15s/it]
+[curve] iter 6: candidates_total=450 combined_train_ic=0.09747432172298431
+=== Iteration 7/100 ===
+Step 7: optimizing 15 nodes: ['TsIr($volume, 20)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'TsMean(Sub(Div(Sub($close, $low), Add(Sub($high, $low), 0.0001)), 0.5), %d)', 'TsIr($volume, 10)', 'Div(Sub($close, TsMin($low, %d)), TsMinMaxDiff($high, %d))', 'TsRank(TsMean(Div(Sub($close, $vwap), $vwap), %d), %d)', 'TsMean(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)', 'Sub(TsRank($volume, %d), TsRank($vwap, %d))', 'TsRank(TsMean(Div(Sub($close, $vwap), $vwap), 5), 20)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)', 'Sub(TsMean(Greater($close, TsMean($close, %d)), %d), TsMean(Less($close, TsMean($close, %d)), %d))']
+optimizing step 7: 0it [00:00, ?it/s][Pool Reject] TsCorr($volume,$close,20)
+[Pool Reject] Div(TsStd($volume,20),Add(TsMean($volume,20),0.0001))
+optimizing step 7: 1it [00:05,  5.38s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 7: 2it [00:10,  5.30s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 7: 3it [00:14,  4.88s/it]optimizing step 7: 4it [00:21,  5.38s/it][Pool Reject] TsCorr($volume,$close,10)
+optimizing step 7: 5it [00:25,  4.96s/it]optimizing step 7: 6it [00:31,  5.29s/it][Pool Reject] TsMean(TsRank(Div(Sub($close,$vwap),$vwap),20),20)
+optimizing step 7: 7it [00:38,  5.79s/it][Pool Reject] TsStd(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),20)
+[Pool Add] TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),$volume,20)
+[Pool Pop] Div(TsMaxDiff($high,20),TsMinMaxDiff($close,20))
+Inserted new expression TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),$volume,20) with ICIR -0.1895 higher than parent ICIR 0.1555, while current ic -0.0186, parent IC 0.0227.
+[Pool Reject] Sub(TsMean(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),30),TsMean(Div(Sub($high,$close),Add(Sub($high,$low),0.0001)),30))
+optimizing step 7: 8it [00:45,  6.22s/it]optimizing step 7: 9it [00:51,  6.12s/it]optimizing step 7: 10it [00:54,  5.36s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Sub($high,$vwap),Sub($vwap,$low),20)
+optimizing step 7: 11it [01:00,  5.37s/it]optimizing step 7: 12it [01:04,  5.04s/it][Pool Reject] TsRank(TsMean(Div(Sub($close,$vwap),$vwap),5),60)
+optimizing step 7: 13it [01:10,  5.21s/it][Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($low,$vwap),$vwap),10)
+optimizing step 7: 14it [01:14,  5.08s/it][Pool Reject] Sub(TsMean(Greater(TsRank($close,20),0.5),20),TsMean(Less(TsRank($close,20),0.5),20))
+optimizing step 7: 15it [01:19,  5.03s/it]optimizing step 7: 15it [01:19,  5.32s/it]
+[curve] iter 7: candidates_total=525 combined_train_ic=0.09731297940015793
+=== Iteration 8/100 ===
+Step 8: optimizing 15 nodes: ['TsIr($volume, 20)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsMean(Sub(Div(Sub($close, $low), Add(Sub($high, $low), 0.0001)), 0.5), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'Div(Sub($close, TsMin($low, %d)), TsMinMaxDiff($high, %d))', 'TsIr($volume, 10)', 'TsCorr(Div($high, $close), Div($low, $close), 10)', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'TsRank(TsMean(Div(Sub($close, $vwap), $vwap), 5), 20)', 'Sub(TsMean(Greater($close, TsMean($close, %d)), %d), TsMean(Less($close, TsMean($close, %d)), %d))', 'Sub(Rank(Greater($close, $open)), Rank(Div($close, $high)))', 'TsMean(Div(Sub($vwap, $open), Add(Sub($high, $low), 0.0001)), %d)']
+optimizing step 8: 0it [00:00, ?it/s][Pool Reject] TsCorr($volume,$close,20)
+[Pool Add] TsMad(Div($volume,TsMean($volume,20)),20)
+[Pool Pop] TsRank(TsMean(Div(Sub($close,$vwap),$vwap),20),20)
+Inserted new expression TsMad(Div($volume,TsMean($volume,20)),20) with ICIR -0.4252 higher than parent ICIR 0.4209, while current ic -0.0445, parent IC 0.0476.
+optimizing step 8: 1it [00:05,  5.51s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 8: 2it [00:10,  5.45s/it][Pool Add] TsStd(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),30)
+[Pool Pop] Div(TsSum(GetGreater(Sub($close,Ref($close,1)),0.0),30),Add(TsSum(Abs(Sub($close,Ref($close,1))),30),1e-06))
+Inserted new expression TsStd(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),30) with ICIR -0.1999 higher than parent ICIR 0.1889, while current ic -0.0194, parent IC 0.0295.
+[Pool Reject] TsMean(Div(Sub($vwap,$low),Add(Sub($high,$low),0.0001)),30)
+optimizing step 8: 3it [00:17,  5.97s/it][Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+[Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),10)
+[Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($vwap,$low),$vwap),10)
+optimizing step 8: 4it [00:22,  5.76s/it]optimizing step 8: 5it [00:27,  5.22s/it][Pool Reject] TsCorr($volume,$close,10)
+optimizing step 8: 6it [00:31,  5.04s/it][Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 8: 7it [00:37,  5.12s/it][Pool Add] TsMean(Div(TsMaxDiff($high,30),TsMinMaxDiff($high,30)),30)
+[Pool Pop] TsRank(TsMean(Div(Sub($close,$vwap),$vwap),5),20)
+Inserted new expression TsMean(Div(TsMaxDiff($high,30),TsMinMaxDiff($high,30)),30) with ICIR 0.2822 higher than parent ICIR 0.2294, while current ic 0.0405, parent IC 0.0356.
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsStd($close,30)),30)
+[Pool Add] TsMean(Div(TsMaxDiff($high,30),TsMean(Sub($high,$low),30)),30)
+[Pool Pop] Rank(TsKurt($close,20))
+Inserted new expression TsMean(Div(TsMaxDiff($high,30),TsMean(Sub($high,$low),30)),30) with ICIR 0.3473 higher than parent ICIR 0.2294, while current ic 0.0464, parent IC 0.0356.
+optimizing step 8: 8it [00:43,  5.58s/it]optimizing step 8: 9it [00:49,  5.53s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 8: 10it [00:54,  5.49s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 8: 11it [00:58,  5.12s/it]optimizing step 8: 12it [01:03,  5.03s/it]optimizing step 8: 13it [01:08,  4.96s/it][Pool Reject] Sub(Rank(TsCorr($close,$volume,10)),Rank(TsCorr($open,$volume,10)))
+optimizing step 8: 14it [01:13,  5.05s/it]optimizing step 8: 15it [01:19,  5.34s/it]optimizing step 8: 15it [01:19,  5.32s/it]
+[curve] iter 8: candidates_total=600 combined_train_ic=0.0985315814614296
+=== Iteration 9/100 ===
+Step 9: optimizing 15 nodes: ['TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsMean(Sub(Div(Sub($close, $low), Add(Sub($high, $low), 0.0001)), 0.5), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'TsIr($volume, 20)', 'Rank(TsStd($close, 20))', 'TsMean(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'Div(Sub($close, TsMin($low, %d)), TsMinMaxDiff($high, %d))', 'TsIr($volume, 10)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)', 'Sub(Rank(Greater($close, $open)), Rank(Div($close, $high)))', 'Sub(TsRank($volume, %d), TsRank($vwap, %d))', 'TsMean(Div(Sub($vwap, $open), Add(Sub($high, $low), 0.0001)), %d)']
+optimizing step 9: 0it [00:00, ?it/s][Pool Reject] TsCorr(Sub($high,$close),Sub($close,$low),20)
+[Pool Reject] TsCorr(Sub(Div($high,$open),1.0),Sub(Div($low,$open),1.0),20)
+[Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($vwap,$low),$vwap),20)
+optimizing step 9: 1it [00:06,  6.35s/it][Pool Reject] TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),$volume,20)
+[Pool Reject] TsMean(Div(Sub($vwap,$low),Add(Sub($high,$low),0.0001)),30)
+optimizing step 9: 2it [00:12,  6.50s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),10)
+optimizing step 9: 3it [00:17,  5.81s/it][Pool Reject] TsCorr($volume,$close,20)
+optimizing step 9: 4it [00:21,  5.12s/it][Pool Reject] Rank(TsMad($close,20))
+[Pool Reject] Rank(TsSkew($close,20))
+[Pool Reject] Rank(TsKurt($close,20))
+optimizing step 9: 5it [00:25,  4.57s/it][Pool Reject] TsMean(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),30)
+optimizing step 9: 6it [00:31,  5.17s/it]optimizing step 9: 7it [00:36,  5.13s/it][Pool Reject] TsCorr($volume,$close,10)
+optimizing step 9: 8it [00:41,  4.82s/it]optimizing step 9: 9it [00:47,  5.27s/it][Pool Add] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+[Pool Pop] Sub(TsRank($volume,30),TsRank($vwap,30))
+Inserted new expression TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30) with ICIR -0.4786 higher than parent ICIR 0.2822, while current ic -0.0575, parent IC 0.0405.
+[Pool Reject] TsMean(Div(TsMad(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+optimizing step 9: 10it [00:54,  5.71s/it]optimizing step 9: 11it [00:59,  5.59s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 9: 12it [01:05,  5.68s/it][Pool Reject] Sub(Rank(TsCorr($close,$volume,10)),Rank(TsCorr($open,$volume,10)))
+optimizing step 9: 13it [01:10,  5.53s/it][Pool Reject] TsCorr($volume,$vwap,10)
+optimizing step 9: 14it [01:14,  5.19s/it]optimizing step 9: 15it [01:20,  5.34s/it]optimizing step 9: 15it [01:20,  5.37s/it]
+[curve] iter 9: candidates_total=675 combined_train_ic=0.09951623529195786
+=== Iteration 10/100 ===
+Step 10: optimizing 15 nodes: ['TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsMean(Sub(Div(Sub($close, $low), Add(Sub($high, $low), 0.0001)), 0.5), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'TsCorr(Div($high, $close), Div($low, $close), 10)', 'TsIr($volume, 20)', 'Rank(TsStd($close, 20))', 'TsMean(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(Div($close, $high)))', 'TsMean(Div(Sub($vwap, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsMean(Div(Sub($close, $open), Add(TsMaxDiff($close, %d), 0.0001)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)']
+optimizing step 10: 0it [00:00, ?it/s][Pool Reject] TsMean(Div(TsMad(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMinMaxDiff($low,30)),30)
+optimizing step 10: 1it [00:06,  6.31s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 10: 2it [00:11,  5.43s/it][Pool Reject] TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),$volume,20)
+optimizing step 10: 3it [00:16,  5.61s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 10: 4it [00:21,  5.05s/it][Pool Reject] TsCorr(Sub($high,$close),Sub($close,$low),10)
+[Pool Reject] TsCorr(Div($high,$open),Div($low,$open),10)
+[Pool Reject] TsCorr(Div($high,$close),Div($low,$close),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 10: 5it [00:26,  5.18s/it][Pool Reject] TsCorr($volume,$close,20)
+Expression TsRatio($volume, 20) is invalid: Unknown operator: TsRatio
+optimizing step 10: 6it [00:30,  4.78s/it][Pool Reject] Rank(TsCorr($close,$volume,20))
+optimizing step 10: 7it [00:34,  4.56s/it][Pool Reject] TsMean(Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),30)
+optimizing step 10: 8it [00:40,  5.05s/it]optimizing step 10: 9it [00:46,  5.35s/it]optimizing step 10: 10it [00:52,  5.40s/it][Pool Reject] TsMean(Div(Sub($high,$vwap),Add(Sub($high,$low),0.0001)),30)
+[Pool Reject] TsMean(Div(Sub($vwap,$low),Add(Sub($high,$low),0.0001)),30)
+optimizing step 10: 11it [00:58,  5.63s/it][Pool Reject] TsMean(TsRank(Sub($close,$open),20),20)
+[Pool Reject] TsMean(Div(Sub($close,$open),Add(Abs(Sub($close,$vwap)),0.0001)),30)
+optimizing step 10: 12it [01:04,  5.78s/it][Pool Add] TsCorr(Div($high,$open),Div($low,$open),60)
+[Pool Pop] Sub(Rank(Sub($close,$open)),Rank(Sub($high,$low)))
+Inserted new expression TsCorr(Div($high,$open),Div($low,$open),60) with ICIR 0.5636 higher than parent ICIR 0.4750, while current ic 0.0690, parent IC 0.0473.
+optimizing step 10: 13it [01:09,  5.58s/it][Pool Reject] TsCorr(Sub($high,$vwap),Sub($vwap,$low),20)
+optimizing step 10: 14it [01:15,  5.68s/it]optimizing step 10: 15it [01:22,  6.07s/it]optimizing step 10: 15it [01:22,  5.50s/it]
+[curve] iter 10: candidates_total=750 combined_train_ic=0.10151711106300354
+=== Iteration 11/100 ===
+Step 11: optimizing 15 nodes: ['TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsMean(Sub(Div(Sub($close, $low), Add(Sub($high, $low), 0.0001)), 0.5), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'Div(Sub($close, TsMin($low, %d)), TsMinMaxDiff($high, %d))', 'TsIr($volume, 10)', 'TsCorr(Div($high, $close), Div($low, $close), 10)', 'TsCorr(Div($high, $open), Div($low, $open), 60)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'TsMean(Div(Sub($close, $open), Add(TsMaxDiff($close, %d), 0.0001)), %d)', 'Sub(TsMean(Greater($close, TsMean($close, %d)), %d), TsMean(Less($close, TsMean($close, %d)), %d))', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)', 'TsMean(Less($close, Ref($close, 1)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(Div($close, $high)))']
+optimizing step 11: 0it [00:00, ?it/s][Pool Add] TsMean(TsCorr($high,$low,30),30)
+[Pool Pop] TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),$volume,20)
+Inserted new expression TsMean(TsCorr($high,$low,30),30) with ICIR 0.3683 higher than parent ICIR 0.2822, while current ic 0.0367, parent IC 0.0405.
+[Pool Add] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($high,30),30)),30)
+[Pool Pop] TsMean(Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),30)
+Inserted new expression TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($high,30),30)),30) with ICIR 0.2984 higher than parent ICIR 0.2822, while current ic 0.0394, parent IC 0.0405.
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMed(TsMinMaxDiff($high,30),30)),30)
+optimizing step 11: 1it [00:07,  7.14s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+[Pool Reject] TsCorr(Div($high,$open),Div($low,$open),60)
+optimizing step 11: 2it [00:11,  5.74s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 11: 3it [00:17,  5.47s/it]optimizing step 11: 4it [00:23,  5.85s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 11: 5it [00:28,  5.62s/it]optimizing step 11: 6it [00:34,  5.77s/it][Pool Reject] TsCorr($volume,$close,10)
+optimizing step 11: 7it [00:38,  4.96s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 11: 8it [00:43,  4.97s/it]Expression TsCorr(Div($high, $open), Div($low, $open), 120) is invalid: 
+Expression TsCorr(Div($high,$open),Div($low,$open),120) needs more history than the loaded data: OutOfDataRangeError()
+Expression TsCorr(TsRank(Div($high, $open), 60), TsRank(Div($low, $open), 60), 60) is invalid: 
+Expression TsCorr(TsRank(Div($high,$open),60),TsRank(Div($low,$open),60),60) needs more history than the loaded data: OutOfDataRangeError()
+optimizing step 11: 9it [00:46,  4.64s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+[Pool Add] TsMean(Div(TsMaxDiff($high,20),TsMean(TsMaxDiff($high,20),20)),20)
+[Pool Pop] Div(Sub(TsMean(Less($open,$close),20),$low),Add(Sub($high,$low),0.0001))
+Inserted new expression TsMean(Div(TsMaxDiff($high,20),TsMean(TsMaxDiff($high,20),20)),20) with sufficient lower MutIC 0.3754 than parent expression mutic . Current ic 0.0285, parent IC 0.0464. Current icir 0.2499, parent ICIR 0.3473.
+optimizing step 11: 10it [00:52,  5.02s/it]optimizing step 11: 11it [00:57,  5.06s/it]optimizing step 11: 12it [01:02,  4.88s/it][Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($low,$vwap),$vwap),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 11: 13it [01:07,  4.89s/it][Pool Reject] TsMean(Less($close,$open),30)
+[Pool Reject] TsMean(Less($vwap,$open),30)
+[Pool Reject] TsMean(Less($close,TsMean($close,20)),20)
+[Pool Reject] TsMean(Less($high,Ref($high,1)),30)
+[Pool Reject] TsMean(Less($close,$vwap),30)
+optimizing step 11: 14it [01:13,  5.36s/it][Pool Reject] Sub(Rank(TsMean(Greater($close,$open),5)),Rank(Div($close,$high)))
+[Pool Add] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,5)))
+[Pool Pop] TsStd(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),30)
+Inserted new expression Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,5))) with ICIR 0.2390 higher than parent ICIR 0.1404, while current ic 0.0417, parent IC 0.0258.
+optimizing step 11: 15it [01:17,  4.97s/it]optimizing step 11: 15it [01:17,  5.19s/it]
+[curve] iter 11: candidates_total=825 combined_train_ic=0.10098513215780258
+=== Iteration 12/100 ===
+Step 12: optimizing 15 nodes: ['TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'Sub(Rank(Greater($close, $open)), Rank(Div($close, $high)))', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsMean(Sub(Div(Sub($close, $low), Add(Sub($high, $low), 0.0001)), 0.5), %d)', 'TsIr($volume, 20)', 'Rank(TsStd($close, 20))', 'TsCorr(Div($high, $open), Div($low, $open), 60)', 'TsMean(TsCorr($high, $low, %d), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMaxDiff($high, %d), %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)', 'TsMean(Div(Sub($close, $open), Add(TsMaxDiff($close, %d), 0.0001)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)']
+optimizing step 12: 0it [00:00, ?it/s]optimizing step 12: 1it [00:04,  4.23s/it][Pool Add] TsMean(Div(TsStd(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),10)
+[Pool Pop] TsStd(Div(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),$close),30)
+Inserted new expression TsMean(Div(TsStd(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),10) with ICIR -0.3608 higher than parent ICIR 0.2822, while current ic -0.0400, parent IC 0.0405.
+optimizing step 12: 2it [00:08,  4.24s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 12: 3it [00:13,  4.49s/it][Pool Add] Rank(TsCorr(Greater($close,$open),Div($close,$high),10))
+[Pool Pop] TsSkew($volume,10)
+Inserted new expression Rank(TsCorr(Greater($close,$open),Div($close,$high),10)) with ICIR 0.2742 higher than parent ICIR 0.1404, while current ic 0.0269, parent IC 0.0258.
+optimizing step 12: 4it [00:17,  4.43s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 12: 5it [00:23,  4.92s/it][Pool Reject] TsStd(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),30)
+optimizing step 12: 6it [00:29,  5.22s/it][Pool Reject] TsCorr($volume,$close,20)
+optimizing step 12: 7it [00:33,  4.81s/it][Pool Reject] Rank(TsMad($close,20))
+[Pool Reject] Rank(TsSkew($close,20))
+optimizing step 12: 8it [00:36,  4.49s/it]optimizing step 12: 9it [00:41,  4.60s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+optimizing step 12: 10it [00:49,  5.42s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsStd($close,30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMad($close,30)),30)
+optimizing step 12: 11it [00:55,  5.67s/it][Pool Add] Sub(Rank(Greater($close,$open)),Rank(TsCov($close,$volume,10)))
+[Pool Pop] TsMean(Div(Sub($high,$vwap),Add(Sub($high,$low),0.0001)),30)
+Inserted new expression Sub(Rank(Greater($close,$open)),Rank(TsCov($close,$volume,10))) with ICIR 0.2759 higher than parent ICIR 0.2390, while current ic 0.0492, parent IC 0.0417.
+optimizing step 12: 12it [00:59,  5.29s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(GetGreater(Sub($high,$low),Abs(Sub($high,Ref($close,1)))),30)),30)
+optimizing step 12: 13it [01:06,  5.67s/it][Pool Reject] TsMean(Div(Sub($close,$open),Add(TsMean($volume,30),0.0001)),30)
+optimizing step 12: 14it [01:12,  5.72s/it]optimizing step 12: 15it [01:18,  5.79s/it]optimizing step 12: 15it [01:18,  5.20s/it]
+[curve] iter 12: candidates_total=900 combined_train_ic=0.09970280528068542
+=== Iteration 13/100 ===
+Step 13: optimizing 15 nodes: ['Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'Sub(Rank(Greater($close, $open)), Rank(Div($close, $high)))', 'TsMean(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'TsIr($volume, 10)', 'TsCorr(Div($high, $open), Div($low, $open), 60)', 'TsMean(TsCorr($high, $low, %d), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMaxDiff($high, %d), %d)), %d)', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'TsMean(Div(Sub($close, $open), Add(TsMaxDiff($close, %d), 0.0001)), %d)']
+optimizing step 13: 0it [00:00, ?it/s][Pool Add] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+[Pool Pop] Sub(Rank(TsCorr($close,$volume,10)),Rank(TsCorr($open,$volume,10)))
+Inserted new expression Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10))) with ICIR 0.2937 higher than parent ICIR 0.2390, while current ic 0.0534, parent IC 0.0417.
+[Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($vwap,$volume,5)))
+optimizing step 13: 1it [00:04,  4.85s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+optimizing step 13: 2it [00:11,  5.67s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($high,30),30)),30)
+optimizing step 13: 3it [00:17,  5.88s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 13: 4it [00:22,  5.68s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 13: 5it [00:27,  5.29s/it]optimizing step 13: 6it [00:32,  5.27s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 13: 7it [00:36,  5.02s/it][Pool Reject] TsCorr($volume,$close,10)
+[Pool Reject] Div(TsStd($volume,10),TsMean($volume,10))
+optimizing step 13: 8it [00:41,  4.91s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($low,$open),$open),60)
+optimizing step 13: 9it [00:46,  4.90s/it][Pool Reject] TsMean(TsIr(Div(Sub($high,$low),$close),30),30)
+optimizing step 13: 10it [00:52,  5.19s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsStd($close,30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($close,30),30)),30)
+optimizing step 13: 11it [00:58,  5.39s/it][Pool Add] Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,10)),10))
+[Pool Pop] TsMean(Less($close,Ref($close,1)),10)
+Inserted new expression Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,10)),10)) with ICIR -0.3273 higher than parent ICIR 0.2742, while current ic -0.0338, parent IC 0.0269.
+optimizing step 13: 12it [01:02,  5.11s/it]optimizing step 13: 13it [01:08,  5.25s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+Expression Sub(Rank(Greater($close, $open)), Rank(TsRatio($volume, 10))) is invalid: Unknown operator: TsRatio
+optimizing step 13: 14it [01:11,  4.70s/it]optimizing step 13: 15it [01:17,  5.00s/it]optimizing step 13: 15it [01:17,  5.15s/it]
+[curve] iter 13: candidates_total=975 combined_train_ic=0.09945826232433319
+=== Iteration 14/100 ===
+Step 14: optimizing 15 nodes: ['Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'Sub(Rank(Greater($close, $open)), Rank(Div($close, $high)))', 'Div(Sub($close, TsMin($low, %d)), TsMinMaxDiff($high, %d))', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsCorr(Div($high, $close), Div($low, $close), 10)', 'TsMean(TsCorr($high, $low, %d), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 60)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMaxDiff($high, %d), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)']
+optimizing step 14: 0it [00:00, ?it/s]optimizing step 14: 1it [00:05,  5.37s/it]optimizing step 14: 2it [00:09,  4.70s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($high,30),30)),30)
+optimizing step 14: 3it [00:15,  5.46s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 14: 4it [00:20,  5.23s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 14: 5it [00:25,  4.96s/it][Pool Reject] TsCorr($close,$volume,30)
+optimizing step 14: 6it [00:30,  5.10s/it]optimizing step 14: 7it [00:36,  5.20s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),10)
+[Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($vwap,$low),$vwap),10)
+optimizing step 14: 8it [00:40,  5.02s/it][Pool Reject] TsMean(TsIr(Div(Sub($high,$low),$close),30),30)
+optimizing step 14: 9it [00:46,  5.31s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),60)
+optimizing step 14: 10it [00:52,  5.35s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($high,30),30)),30)
+optimizing step 14: 11it [00:57,  5.41s/it]optimizing step 14: 12it [01:04,  5.73s/it][Pool Add] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+[Pool Pop] Sub(Rank(TsIr(Less($open,$close),10)),Rank(TsIr(Div($low,$close),10)))
+Inserted new expression Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20))) with ICIR 0.3196 higher than parent ICIR 0.2937, while current ic 0.0609, parent IC 0.0534.
+optimizing step 14: 13it [01:07,  5.08s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 14: 14it [01:11,  4.62s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 14: 15it [01:15,  4.63s/it]optimizing step 14: 15it [01:15,  5.06s/it]
+[curve] iter 14: candidates_total=1050 combined_train_ic=0.09854615479707718
+=== Iteration 15/100 ===
+Step 15: optimizing 15 nodes: ['Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsIr($volume, 20)', 'Rank(TsStd($close, 20))', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'TsMean(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsMean(TsCorr($high, $low, %d), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 60)', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMaxDiff($high, %d), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 20)))', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)']
+optimizing step 15: 0it [00:00, ?it/s][Pool Reject] Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,10)),10))
+optimizing step 15: 1it [00:04,  4.37s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+[Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($high,$volume,10)))
+optimizing step 15: 2it [00:08,  4.25s/it]optimizing step 15: 3it [00:12,  4.01s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMinMaxDiff($low,30)),30)
+optimizing step 15: 4it [00:18,  4.70s/it][Pool Reject] TsCorr($volume,$close,20)
+optimizing step 15: 5it [00:22,  4.64s/it][Pool Reject] TsMaxDiff(Div($high,$low),20)
+optimizing step 15: 6it [00:26,  4.54s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),60)
+optimizing step 15: 7it [00:31,  4.52s/it][Pool Reject] TsStd(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),20)
+[Pool Reject] TsMean(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),30)
+optimizing step 15: 8it [00:37,  4.97s/it]optimizing step 15: 9it [00:43,  5.36s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),60)
+Expression TsCorr(Div($high, $open), Div($low, $open), 120) is invalid: 
+Expression TsCorr(Div($high,$open),Div($low,$open),120) needs more history than the loaded data: OutOfDataRangeError()
+optimizing step 15: 10it [00:47,  4.89s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 15: 11it [00:51,  4.56s/it]optimizing step 15: 12it [00:57,  4.97s/it]optimizing step 15: 13it [01:01,  4.71s/it]optimizing step 15: 14it [01:05,  4.49s/it][Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($low,$vwap),$vwap),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 15: 15it [01:10,  4.60s/it]optimizing step 15: 15it [01:10,  4.67s/it]
+[curve] iter 15: candidates_total=1125 combined_train_ic=0.09854615479707718
+=== Iteration 16/100 ===
+Step 16: optimizing 15 nodes: ['Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'Sub(Rank(Greater($close, $open)), Rank(Div($close, $high)))', 'TsIr($volume, 10)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 20)))', 'TsMean(TsCorr($high, $low, %d), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 60)', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMaxDiff($high, %d), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)', 'Sub(TsMean(Greater($close, TsMean($close, %d)), %d), TsMean(Less($close, TsMean($close, %d)), %d))']
+optimizing step 16: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 16: 1it [00:04,  4.46s/it][Pool Reject] Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,10)),10))
+[Pool Add] Rank(TsCorr(Greater($close,$open),Div($close,$high),20))
+[Pool Pop] TsCorr(Div($high,$close),Div($close,$open),10)
+Inserted new expression Rank(TsCorr(Greater($close,$open),Div($close,$high),20)) with ICIR 0.2985 higher than parent ICIR 0.2742, while current ic 0.0330, parent IC 0.0269.
+optimizing step 16: 2it [00:08,  4.34s/it]optimizing step 16: 3it [00:14,  4.96s/it]optimizing step 16: 4it [00:21,  5.62s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 16: 5it [00:24,  4.93s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 16: 6it [00:28,  4.61s/it]optimizing step 16: 7it [00:34,  4.83s/it][Pool Reject] TsCorr($volume,$close,10)
+optimizing step 16: 8it [00:37,  4.53s/it]optimizing step 16: 9it [00:41,  4.30s/it][Pool Reject] TsMean(TsIr(Div(Sub($high,$low),$close),30),30)
+optimizing step 16: 10it [00:47,  4.86s/it]optimizing step 16: 11it [00:52,  4.73s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 16: 12it [00:56,  4.48s/it][Pool Reject] TsMean(Div(TsMaxDiff($close,30),TsMean(TsMinMaxDiff($close,30),30)),30)
+Expression TsMean(Div(TsMax(TsMaxDiff($high, 5), TsMaxDiff($low, 5)), TsMean(GetGreater(TsMaxDiff($high, 5), TsMaxDiff($low, 5)), 5)), 5) is invalid: Token TsMax not allowed here, stack: [TsMaxDiff($high,5), TsMaxDiff($low,5)].
+Expression TsMean(Div(TsMax(TsMaxDiff($high, 10), TsMaxDiff($low, 10)), TsMean(GetGreater(TsMaxDiff($high, 10), TsMaxDiff($low, 10)), 10)), 10) is invalid: Token TsMax not allowed here, stack: [TsMaxDiff($high,10), TsMaxDiff($low,10)].
+Expression TsMean(Div(TsMax(TsMaxDiff($high, 20), TsMaxDiff($low, 20)), TsMean(GetGreater(TsMaxDiff($high, 20), TsMaxDiff($low, 20)), 20)), 20) is invalid: Token TsMax not allowed here, stack: [TsMaxDiff($high,20), TsMaxDiff($low,20)].
+Expression TsMean(Div(TsMax(TsMaxDiff($high, 30), TsMaxDiff($low, 30)), TsMean(GetGreater(TsMaxDiff($high, 30), TsMaxDiff($low, 30)), 30)), 30) is invalid: Token TsMax not allowed here, stack: [TsMaxDiff($high,30), TsMaxDiff($low,30)].
+Expression TsMean(Div(TsMax(TsMaxDiff($high, 5), TsMaxDiff($low, 5)), TsMean(GetGreater(TsMaxDiff($high, 5), TsMaxDiff($low, 5)), 5)), 5) is invalid: Token TsMax not allowed here, stack: [TsMaxDiff($high,5), TsMaxDiff($low,5)].
+optimizing step 16: 13it [01:02,  5.04s/it]optimizing step 16: 14it [01:08,  5.46s/it]optimizing step 16: 15it [01:13,  5.19s/it]optimizing step 16: 15it [01:13,  4.90s/it]
+[curve] iter 16: candidates_total=1200 combined_train_ic=0.09854581952095032
+=== Iteration 17/100 ===
+Step 17: optimizing 15 nodes: ['Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'Div(Sub($close, TsMin($low, %d)), TsMinMaxDiff($high, %d))', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsIr($volume, 20)', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 20))', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 20)))', 'TsMean(TsCorr($high, $low, %d), %d)', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'TsMean(Div(Sub($close, $open), Add(TsMaxDiff($close, %d), 0.0001)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 60)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)']
+optimizing step 17: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 17: 1it [00:04,  4.01s/it][Pool Reject] Rank(TsCorr(Greater($close,$open),Div($close,$high),20))
+optimizing step 17: 2it [00:07,  3.99s/it]optimizing step 17: 3it [00:11,  3.85s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($high,30),30)),30)
+optimizing step 17: 4it [00:18,  4.99s/it]optimizing step 17: 5it [00:22,  4.77s/it]optimizing step 17: 6it [00:29,  5.36s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 17: 7it [00:34,  5.21s/it][Pool Reject] TsCorr($volume,$close,20)
+optimizing step 17: 8it [00:38,  4.90s/it][Pool Add] Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,20)),20))
+[Pool Pop] TsMean(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),30)
+Inserted new expression Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,20)),20)) with ICIR -0.3130 higher than parent ICIR 0.2985, while current ic -0.0366, parent IC 0.0330.
+optimizing step 17: 9it [00:43,  4.92s/it]optimizing step 17: 10it [00:47,  4.64s/it]optimizing step 17: 11it [00:52,  4.90s/it]optimizing step 17: 12it [00:58,  4.99s/it][Pool Reject] TsMean(Div(Sub($close,$open),Add(Abs(Sub($close,$vwap)),0.0001)),30)
+optimizing step 17: 13it [01:03,  5.18s/it]Expression TsCorr(Div($high, $open), Div($low, $open), 120) is invalid: 
+Expression TsCorr(Div($high,$open),Div($low,$open),120) needs more history than the loaded data: OutOfDataRangeError()
+optimizing step 17: 14it [01:07,  4.66s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 17: 15it [01:12,  4.86s/it]optimizing step 17: 15it [01:12,  4.83s/it]
+[curve] iter 17: candidates_total=1275 combined_train_ic=0.09782379120588303
+=== Iteration 18/100 ===
+Step 18: optimizing 15 nodes: ['Rank(TsCorr(Greater($close, $open), Div($close, $high), 20))', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'TsCorr(Div($high, $close), Div($low, $close), 10)', 'Rank(TsStd($close, 20))', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 20)))', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMaxDiff($high, %d), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'Sub(TsMean(Greater($close, TsMean($close, %d)), %d), TsMean(Less($close, TsMean($close, %d)), %d))', 'TsMean(TsCorr($high, $low, %d), %d)']
+optimizing step 18: 0it [00:00, ?it/s][Pool Add] Rank(TsCorr(TsRank($close,20),Div($close,$high),20))
+[Pool Pop] TsMean(Div(Sub($close,$open),Add(TsMaxDiff($close,30),0.0001)),30)
+Inserted new expression Rank(TsCorr(TsRank($close,20),Div($close,$high),20)) with ICIR -0.3032 higher than parent ICIR 0.2985, while current ic -0.0334, parent IC 0.0330.
+[Pool Reject] Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,20)),20))
+optimizing step 18: 1it [00:05,  5.65s/it][Pool Reject] Sub(Rank(TsMean(Greater($close,$open),5)),Rank(TsCorr($close,$volume,10)))
+optimizing step 18: 2it [00:09,  4.79s/it][Pool Reject] Rank(TsCorr(Greater($close,$open),Div($close,$high),20))
+[Pool Reject] Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,10)),10))
+optimizing step 18: 3it [00:14,  4.84s/it]optimizing step 18: 4it [00:20,  5.20s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),10)
+[Pool Add] TsCorr($high,$low,10)
+[Pool Pop] TsCorr($volume,Sub($close,$open),30)
+Inserted new expression TsCorr($high,$low,10) with ICIR 0.2774 higher than parent ICIR 0.2357, while current ic 0.0264, parent IC 0.0231.
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 18: 5it [00:25,  4.96s/it]Expression TsCorr(TsAbs(TsDelta($close, 1)), $volume, 20) is invalid: Unknown operator: TsAbs
+optimizing step 18: 6it [00:28,  4.48s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 18: 7it [00:33,  4.71s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+[Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($vwap,$volume,5)))
+[Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 18: 8it [00:38,  4.65s/it]optimizing step 18: 9it [00:42,  4.48s/it][Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($vwap,$low),$vwap),10)
+optimizing step 18: 10it [00:47,  4.61s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsStd($close,30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($close,30),30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(Abs(Sub($close,Ref($close,1))),30)),30)
+optimizing step 18: 11it [00:53,  5.09s/it]optimizing step 18: 12it [00:59,  5.38s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 18: 13it [01:03,  4.92s/it]optimizing step 18: 14it [01:09,  5.33s/it]optimizing step 18: 15it [01:15,  5.52s/it]optimizing step 18: 15it [01:15,  5.04s/it]
+[curve] iter 18: candidates_total=1350 combined_train_ic=0.09802545607089996
+=== Iteration 19/100 ===
+Step 19: optimizing 15 nodes: ['Rank(TsCorr(Greater($close, $open), Div($close, $high), 20))', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(Div($close, $high)))', 'Div(Sub($close, TsMin($low, %d)), TsMinMaxDiff($high, %d))', 'TsCorr($high, $low, 10)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 20)))', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 60)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)']
+optimizing step 19: 0it [00:00, ?it/s]optimizing step 19: 1it [00:05,  5.04s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 19: 2it [00:09,  4.66s/it][Pool Reject] Rank(TsCorr(Greater($close,$open),Div($close,$high),20))
+optimizing step 19: 3it [00:13,  4.41s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 19: 4it [00:18,  4.53s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($high,30),30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsStd($close,30),30)),30)
+optimizing step 19: 5it [00:25,  5.33s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+[Pool Reject] TsMean(Div(TsMad(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+optimizing step 19: 6it [00:31,  5.75s/it][Pool Reject] Sub(Rank(TsCorr($close,$volume,10)),Rank(TsCorr($open,$volume,10)))
+optimizing step 19: 7it [00:37,  5.66s/it][Pool Reject] Sub(Div(Sub($close,TsMin($low,30)),TsMinMaxDiff($high,30)),0.5)
+[Pool Reject] TsCorr($close,$volume,30)
+[Pool Reject] Div(Sub($close,$vwap),TsStd($close,5))
+optimizing step 19: 8it [00:43,  6.06s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),10)
+[Pool Reject] TsCorr(TsDelta($high,1),TsDelta($low,1),10)
+optimizing step 19: 9it [00:48,  5.61s/it]optimizing step 19: 10it [00:52,  5.17s/it]optimizing step 19: 11it [00:59,  5.75s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),60)
+optimizing step 19: 12it [01:05,  5.69s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 19: 13it [01:11,  5.75s/it][Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($low,$vwap),$vwap),10)
+optimizing step 19: 14it [01:16,  5.47s/it]optimizing step 19: 15it [01:23,  5.95s/it]optimizing step 19: 15it [01:23,  5.55s/it]
+[curve] iter 19: candidates_total=1425 combined_train_ic=0.09802545607089996
+=== Iteration 20/100 ===
+Step 20: optimizing 15 nodes: ['Rank(TsCorr(Greater($close, $open), Div($close, $high), 20))', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'TsIr($volume, 10)', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'TsCorr(Div($high, $close), Div($low, $close), 10)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsIr($volume, 20)', 'TsCorr($high, $low, 10)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMaxDiff($high, %d), %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'Sub(TsMean(Greater($close, TsMean($close, %d)), %d), TsMean(Less($close, TsMean($close, %d)), %d))', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 20)))', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'TsMean(TsCorr($high, $low, %d), %d)']
+optimizing step 20: 0it [00:00, ?it/s]optimizing step 20: 1it [00:04,  4.84s/it][Pool Add] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,10)))
+[Pool Pop] Sub(TsMean(Greater($close,TsMean($close,30)),30),TsMean(Less($close,TsMean($close,30)),30))
+Inserted new expression Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,10))) with ICIR 0.3198 higher than parent ICIR 0.2937, while current ic 0.0415, parent IC 0.0534.
+optimizing step 20: 2it [00:09,  4.51s/it][Pool Reject] TsCorr(Greater($close,$open),Div($volume,TsMean($volume,10)),10)
+optimizing step 20: 3it [00:13,  4.48s/it][Pool Reject] TsCorr($close,$volume,10)
+optimizing step 20: 4it [00:18,  4.47s/it]optimizing step 20: 5it [00:24,  5.04s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),10)
+[Pool Reject] TsCorr(Div($high,$close),Div($low,$close),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 20: 6it [00:28,  4.98s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 20: 7it [00:34,  5.26s/it][Pool Reject] TsCorr($volume,$close,20)
+optimizing step 20: 8it [00:38,  4.82s/it][Pool Reject] TsCorr(TsDelta($high,1),TsDelta($low,1),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+[Pool Reject] TsCorr(TsMad($high,10),TsMad($low,10),10)
+optimizing step 20: 9it [00:43,  4.85s/it]optimizing step 20: 10it [00:47,  4.70s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 20: 11it [00:51,  4.41s/it][Pool Reject] TsCorr($close,$volume,10)
+[Pool Reject] TsRank(TsDelta($close,5),10)
+optimizing step 20: 12it [00:56,  4.38s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($high,$volume,20)))
+optimizing step 20: 13it [01:00,  4.33s/it]optimizing step 20: 14it [01:05,  4.75s/it]Failed to export spans batch due to timeout, max retries or shutdown.
+Transient error ('Connection aborted.', ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)) encountered while exporting spans batch, retrying in 0.82s.
+optimizing step 20: 15it [01:26,  9.38s/it]optimizing step 20: 15it [01:26,  5.74s/it]
+[curve] iter 20: candidates_total=1500 combined_train_ic=0.0979737639427185
+=== Iteration 21/100 ===
+Step 21: optimizing 15 nodes: ['Rank(TsCorr(Greater($close, $open), Div($close, $high), 20))', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'Rank(TsStd($close, 20))', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'TsCorr($high, $low, 10)', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'TsCorr(Div($high, $open), Div($low, $open), 60)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsStd($volume, 20), 0.000001))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)']
+optimizing step 21: 0it [00:00, ?it/s]optimizing step 21: 1it [00:05,  5.14s/it][Pool Reject] Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,10)),10))
+optimizing step 21: 2it [00:10,  5.00s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 21: 3it [00:14,  4.65s/it][Pool Reject] Rank(TsSkew($close,20))
+[Pool Reject] Rank(TsKurt($close,20))
+optimizing step 21: 4it [00:18,  4.32s/it][Pool Reject] TsCorr(Sub($high,$open),Sub($open,$low),20)
+[Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 21: 5it [00:22,  4.49s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 21: 6it [00:27,  4.69s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+optimizing step 21: 7it [00:34,  5.26s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+optimizing step 21: 8it [00:39,  5.24s/it][Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+[Pool Reject] TsCorr(TsDelta($high,1),TsDelta($low,1),10)
+optimizing step 21: 9it [00:44,  5.15s/it][Pool Add] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))
+[Pool Pop] TsCorr(Div($high,$close),Div($low,$close),10)
+Inserted new expression Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20))) with ICIR 0.3859 higher than parent ICIR 0.3198, while current ic 0.0535, parent IC 0.0415.
+optimizing step 21: 10it [00:48,  4.87s/it]Expression TsCorr(Div($high, $open), Div($low, $open), 120) is invalid: 
+Expression TsCorr(Div($high,$open),Div($low,$open),120) needs more history than the loaded data: OutOfDataRangeError()
+optimizing step 21: 11it [00:53,  4.75s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 21: 12it [00:58,  4.92s/it][Pool Add] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($close,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+[Pool Pop] Sub(Rank(TsSkew(Less($open,$close),10)),Rank(TsSkew(Div($low,$close),10)))
+Inserted new expression Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($close,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06)) with ICIR -0.4610 higher than parent ICIR -0.1992, while current ic -0.0565, parent IC -0.0242.
+[Pool Add] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsStd(Sub($close,Ref($close,1)),20),1e-06))
+[Pool Pop] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsStd($volume,20),1e-06))
+Inserted new expression Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsStd(Sub($close,Ref($close,1)),20),1e-06)) with ICIR -0.2947 higher than parent ICIR -0.1992, while current ic -0.0351, parent IC -0.0242.
+[Pool Add] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+[Pool Pop] Div(Sub($close,TsMin($low,30)),TsMinMaxDiff($high,30))
+Inserted new expression Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06)) with ICIR -0.2447 higher than parent ICIR -0.1992, while current ic -0.0302, parent IC -0.0242.
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Abs(Sub($close,Ref($close,1))),20),1e-06))
+optimizing step 21: 13it [01:04,  5.12s/it]optimizing step 21: 14it [01:10,  5.63s/it]optimizing step 21: 15it [01:15,  5.29s/it]optimizing step 21: 15it [01:15,  5.03s/it]
+[curve] iter 21: candidates_total=1575 combined_train_ic=0.09781810641288757
+=== Iteration 22/100 ===
+Step 22: optimizing 15 nodes: ['Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 20))', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(Sub($high, $low), %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(Div($close, $high)))', 'TsIr($volume, 10)', 'TsCorr($high, $low, 10)', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 20)))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMaxDiff($high, %d), %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 20)))', 'TsMean(TsCorr($high, $low, %d), %d)']
+optimizing step 22: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))
+optimizing step 22: 1it [00:04,  4.70s/it][Pool Reject] Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,20)),20))
+optimizing step 22: 2it [00:09,  4.70s/it][Pool Reject] TsCorr(Greater($close,$open),Div($close,$high),20)
+optimizing step 22: 3it [00:13,  4.52s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+[Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,10)))
+optimizing step 22: 4it [00:17,  4.33s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean($close,30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean($high,30)),30)
+optimizing step 22: 5it [00:24,  5.06s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+[Pool Reject] TsMean(Div(TsMad(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+optimizing step 22: 6it [00:30,  5.56s/it][Pool Reject] Sub(Rank(TsCorr($close,$volume,10)),Rank(TsCorr($open,$volume,10)))
+optimizing step 22: 7it [00:35,  5.47s/it][Pool Reject] TsCorr($volume,$close,10)
+optimizing step 22: 8it [00:40,  5.20s/it][Pool Add] TsCorr(TsDelta($high,5),TsDelta($low,5),10)
+[Pool Pop] Sub(Rank(Greater($close,$open)),Rank(Div($close,$high)))
+Inserted new expression TsCorr(TsDelta($high,5),TsDelta($low,5),10) with ICIR 0.2891 higher than parent ICIR 0.2774, while current ic 0.0261, parent IC 0.0264.
+optimizing step 22: 9it [00:45,  5.27s/it]optimizing step 22: 10it [00:50,  5.04s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($close,30),30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsStd($close,30),30)),30)
+optimizing step 22: 11it [00:56,  5.24s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+Expression Sub(Rank(Greater($close, $open)), Rank(TsRatio($volume, 10))) is invalid: Unknown operator: TsRatio
+optimizing step 22: 12it [01:00,  4.85s/it]optimizing step 22: 13it [01:06,  5.23s/it]optimizing step 22: 14it [01:10,  5.08s/it][Pool Add] TsMean(TsCorr($high,$volume,20),20)
+[Pool Pop] TsCorr(TsDelta($high,5),TsDelta($low,5),10)
+Inserted new expression TsMean(TsCorr($high,$volume,20),20) with ICIR -0.5371 higher than parent ICIR 0.3683, while current ic -0.0748, parent IC 0.0367.
+optimizing step 22: 15it [01:17,  5.54s/it]optimizing step 22: 15it [01:17,  5.17s/it]
+[curve] iter 22: candidates_total=1650 combined_train_ic=0.09959689527750015
+=== Iteration 23/100 ===
+Step 23: optimizing 15 nodes: ['Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 20))', 'TsMean(TsCorr($high, $low, %d), %d)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 10))', 'TsIr($volume, 20)', 'Rank(TsStd($close, 20))', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 20)))', 'Rank(TsSkew($close, 20))', 'TsCorr(Div($close, Ref($close, 1)), Log(Add(Div($volume, Ref($volume, 1)), 1.0)), %d)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsCorr(Div($high, $open), Div($low, $open), 60)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMaxDiff($high, %d), %d)), %d)']
+optimizing step 23: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))
+Expression Sub(Rank(TsRatio($close, 10)), Rank(TsCorr($close, $volume, 10))) is invalid: Unknown operator: TsRatio
+optimizing step 23: 1it [00:04,  4.50s/it]optimizing step 23: 2it [00:08,  4.36s/it]optimizing step 23: 3it [00:14,  5.11s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 23: 4it [00:19,  5.11s/it][Pool Reject] Rank(TsCorr(Greater($close,$open),Div($close,$high),20))
+optimizing step 23: 5it [00:24,  4.84s/it][Pool Reject] TsCorr($volume,$close,20)
+[Pool Reject] Div(TsStd($volume,20),TsMean($volume,20))
+optimizing step 23: 6it [00:29,  4.89s/it][Pool Reject] Rank(TsSkew($close,20))
+[Pool Reject] Rank(TsKurt($close,20))
+[Pool Reject] Rank(TsMad($close,20))
+Expression Rank(TsRatio(TsStd($close, 20), TsStd($close, 60))) is invalid: Unknown operator: TsRatio
+optimizing step 23: 7it [00:33,  4.78s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 23: 8it [00:37,  4.49s/it]optimizing step 23: 9it [00:41,  4.30s/it][Pool Add] Rank(TsCov($close,$volume,20))
+[Pool Pop] TsCorr($high,$low,10)
+Inserted new expression Rank(TsCov($close,$volume,20)) with ICIR -0.3310 higher than parent ICIR -0.2701, while current ic -0.0477, parent IC -0.0280.
+optimizing step 23: 10it [00:44,  4.04s/it]optimizing step 23: 11it [00:50,  4.42s/it][Pool Add] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($close,1)))),20),1e-06))
+[Pool Pop] Rank(TsStd($close,20))
+Inserted new expression Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($close,1)))),20),1e-06)) with ICIR -0.3935 higher than parent ICIR -0.2447, while current ic -0.0495, parent IC -0.0302.
+[Pool Add] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+[Pool Pop] Rank(TsCorr(Greater($close,$open),Div($close,$high),10))
+Inserted new expression Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06)) with ICIR -0.3144 higher than parent ICIR -0.2447, while current ic -0.0394, parent IC -0.0302.
+[Pool Reject] TsCorr(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1)),20)
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($close,1)))),20),1e-06))
+optimizing step 23: 12it [00:56,  4.91s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),60)
+Expression TsCorr(Div($high, $open), Div($low, $open), 120) is invalid: 
+Expression TsCorr(Div($high,$open),Div($low,$open),120) needs more history than the loaded data: OutOfDataRangeError()
+optimizing step 23: 13it [01:01,  4.88s/it]optimizing step 23: 14it [01:08,  5.53s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($high,30),30)),30)
+optimizing step 23: 15it [01:14,  5.77s/it]optimizing step 23: 15it [01:14,  4.96s/it]
+[curve] iter 23: candidates_total=1725 combined_train_ic=0.09939102828502655
+=== Iteration 24/100 ===
+Step 24: optimizing 15 nodes: ['Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 20))', 'Rank(TsSkew($close, 20))', 'TsMean(TsCorr($high, $low, %d), %d)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 20)))', 'TsCorr(Div($close, Ref($close, 1)), Log(Add(Div($volume, Ref($volume, 1)), 1.0)), %d)', 'TsCov($volume, $high, 10)', 'Div(TsStd(Mul(Abs(Sub(Div($close, $vwap), 1.0)), $volume), 20), Add(TsMean(Mul(Abs(Sub(Div($close, $vwap), 1.0)), $volume), 20), 0.000001))', 'Div(TsStd(Mul(Abs(Sub(Div($close, $open), 1.0)), $volume), 20), Add(TsMean(Mul(Abs(Sub(Div($close, $open), 1.0)), $volume), 20), 0.000001))', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)']
+optimizing step 24: 0it [00:00, ?it/s]optimizing step 24: 1it [00:04,  4.83s/it]optimizing step 24: 2it [00:09,  4.78s/it][Pool Reject] Rank(TsCov($close,$volume,20))
+optimizing step 24: 3it [00:13,  4.25s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+optimizing step 24: 4it [00:19,  5.05s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+optimizing step 24: 5it [00:24,  5.11s/it][Pool Reject] TsCorr(Sub($high,$open),Sub($open,$low),20)
+[Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 24: 6it [00:29,  5.17s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+[Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 24: 7it [00:34,  5.00s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($high,30),30)),30)
+optimizing step 24: 8it [00:41,  5.76s/it]optimizing step 24: 9it [00:46,  5.30s/it]optimizing step 24: 10it [00:50,  5.11s/it][Pool Add] TsCorr($volume,$high,10)
+[Pool Pop] Div(TsStd(Mul(Abs(Sub(Div($close,$vwap),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($close,$vwap),1.0)),$volume),20),1e-06))
+Inserted new expression TsCorr($volume,$high,10) with ICIR -0.4556 higher than parent ICIR -0.2404, while current ic -0.0569, parent IC -0.0301.
+[Pool Add] TsCov($volume,TsMaxDiff($high,10),10)
+[Pool Pop] Rank(TsSkew($close,20))
+Inserted new expression TsCov($volume,TsMaxDiff($high,10),10) with ICIR -0.2440 higher than parent ICIR -0.2404, while current ic -0.0294, parent IC -0.0301.
+[Pool Reject] TsCorr($volume,$vwap,10)
+optimizing step 24: 11it [00:55,  4.84s/it]optimizing step 24: 12it [01:00,  4.84s/it][Pool Add] Div(TsStd(Div(Sub($high,$low),$open),20),Add(TsMean(Div(Sub($high,$low),$open),20),1e-06))
+[Pool Pop] TsMean(Div(TsMaxDiff($high,20),TsMean(TsMaxDiff($high,20),20)),20)
+Inserted new expression Div(TsStd(Div(Sub($high,$low),$open),20),Add(TsMean(Div(Sub($high,$low),$open),20),1e-06)) with ICIR -0.4112 higher than parent ICIR -0.2950, while current ic -0.0473, parent IC -0.0291.
+optimizing step 24: 13it [01:06,  5.26s/it][Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($low,$vwap),$vwap),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 24: 14it [01:10,  5.08s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 24: 15it [01:16,  5.17s/it]optimizing step 24: 15it [01:16,  5.09s/it]
+[curve] iter 24: candidates_total=1800 combined_train_ic=0.09884270280599594
+=== Iteration 25/100 ===
+Step 25: optimizing 15 nodes: ['Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'Div(TsStd(Mul(Abs(Sub(Div($close, $open), 1.0)), $volume), 20), Add(TsMean(Mul(Abs(Sub(Div($close, $open), 1.0)), $volume), 20), 0.000001))', 'TsCov($volume, $high, 10)', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 20))', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsMean(TsCorr($high, $low, %d), %d)', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 20)))', 'TsCorr(Div($close, Ref($close, 1)), Log(Add(Div($volume, Ref($volume, 1)), 1.0)), %d)', 'TsSkew($volume, %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'TsCorr(Sub(Div($close, $open), 1.0), Div($volume, TsMean($volume, 20)), 20)', 'TsCov($volume, TsMaxDiff($high, 10), 10)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 20)))']
+optimizing step 25: 0it [00:00, ?it/s]optimizing step 25: 1it [00:04,  4.48s/it][Pool Reject] Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),20),Add(TsMean(Mul(Sub(Div($high,$low),1.0),$volume),20),1e-06))
+optimizing step 25: 2it [00:09,  4.83s/it][Pool Reject] TsCorr($volume,$vwap,10)
+[Pool Reject] TsSkew($volume,10)
+[Pool Reject] TsCov($volume,$close,10)
+optimizing step 25: 3it [00:14,  4.75s/it]optimizing step 25: 4it [00:19,  4.85s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($close,1)))),20),1e-06))
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($close,1)))),20),1e-06))
+optimizing step 25: 5it [00:25,  5.35s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+[Pool Reject] TsMean(TsIr(Div(Sub($high,$low),$close),30),30)
+optimizing step 25: 6it [00:31,  5.70s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),$vwap),30)
+optimizing step 25: 7it [00:37,  5.74s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Sub($high,$open),Sub($open,$low),10)
+Expression TsCorr(Div($high, $open), Div($low, $open), 10) - TsCorr(Div($high, $open), Div($low, $open), 20) is invalid: Unknown operator: 10) - TsCorr
+Expression TsCorr(Div($high, $open), Div($low, $open), 10) - TsCorr(Div($high, $open), Div($low, $open), 5) is invalid: Unknown operator: 10) - TsCorr
+optimizing step 25: 8it [00:41,  5.17s/it]optimizing step 25: 9it [00:45,  4.76s/it][Pool Add] TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),30)
+[Pool Pop] Div(TsStd(Mul(Abs(Sub(Div($close,$open),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($close,$open),1.0)),$volume),20),1e-06))
+Inserted new expression TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),30) with ICIR -0.3662 higher than parent ICIR -0.2521, while current ic -0.0423, parent IC -0.0315.
+[Pool Add] TsCorr(Div($close,Ref($close,1)),Div($volume,TsMean($volume,30)),30)
+[Pool Pop] TsCov($volume,TsMaxDiff($high,10),10)
+Inserted new expression TsCorr(Div($close,Ref($close,1)),Div($volume,TsMean($volume,30)),30) with ICIR -0.3106 higher than parent ICIR -0.2521, while current ic -0.0337, parent IC -0.0315.
+[Pool Add] TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsRank($close,30),30)
+[Pool Pop] TsMean(Sub(Div(Sub($close,$low),Add(Sub($high,$low),0.0001)),0.5),30)
+Inserted new expression TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsRank($close,30),30) with ICIR 0.4641 higher than parent ICIR -0.2521, while current ic 0.0507, parent IC -0.0315.
+[Pool Reject] TsCorr(Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),Div($volume,TsMean($volume,20)),20)
+optimizing step 25: 10it [00:53,  5.78s/it][Pool Reject] TsCorr($volume,$close,30)
+[Pool Add] Div(TsMax($volume,30),Add(TsMean($volume,30),0.0001))
+[Pool Pop] TsCorr(Sub(Div($close,$open),1.0),Div($volume,TsMean($volume,20)),20)
+Inserted new expression Div(TsMax($volume,30),Add(TsMean($volume,30),0.0001)) with ICIR -0.6502 higher than parent ICIR -0.3571, while current ic -0.0588, parent IC -0.0334.
+[Pool Add] TsIr($volume,30)
+[Pool Pop] TsCov($volume,$high,10)
+Inserted new expression TsIr($volume,30) with ICIR 0.5678 higher than parent ICIR -0.3571, while current ic 0.0643, parent IC -0.0334.
+optimizing step 25: 11it [00:59,  5.99s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 25: 12it [01:03,  5.32s/it][Pool Reject] TsCorr(Div(Sub($close,$open),Sub($high,$low)),Div($volume,TsMean($volume,20)),20)
+[Pool Reject] TsCorr(Sub(Div($close,$open),1.0),Sub(Div($vwap,$open),1.0),20)
+optimizing step 25: 13it [01:09,  5.47s/it][Pool Add] TsCorr($volume,TsMaxDiff($high,10),10)
+[Pool Pop] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+Inserted new expression TsCorr($volume,TsMaxDiff($high,10),10) with ICIR -0.3151 higher than parent ICIR -0.2440, while current ic -0.0348, parent IC -0.0294.
+[Pool Reject] TsCov(TsDelta($volume,1),TsMaxDiff($high,10),10)
+[Pool Add] TsCov($volume,TsMaxDiff($vwap,10),10)
+[Pool Pop] TsCorr(Div($close,Ref($close,1)),Log(Add(Div($volume,Ref($volume,1)),1.0)),10)
+Inserted new expression TsCov($volume,TsMaxDiff($vwap,10),10) with ICIR -0.2644 higher than parent ICIR -0.2440, while current ic -0.0319, parent IC -0.0294.
+optimizing step 25: 14it [01:14,  5.21s/it]optimizing step 25: 15it [01:20,  5.64s/it]optimizing step 25: 15it [01:20,  5.39s/it]
+[curve] iter 25: candidates_total=1875 combined_train_ic=0.10055200010538101
+=== Iteration 26/100 ===
+Step 26: optimizing 15 nodes: ['Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'TsIr($volume, %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'Rank(TsCorr(Greater($close, $open), Div($close, $high), 20))', 'TsIr($volume, 10)', 'TsIr($volume, 20)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'TsSkew($volume, %d)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsMean(TsCorr($high, $low, %d), %d)', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 20)))', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsStd(Sub($close, Ref($close, 1)), 20), 0.000001))', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'TsCorr(Div($close, Ref($close, 1)), Div($volume, TsMean($volume, %d)), %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)']
+optimizing step 26: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))
+[Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($vwap,$volume,10)))
+optimizing step 26: 1it [00:08,  8.88s/it]optimizing step 26: 2it [00:13,  6.54s/it]Expression TsCorr(TsZScore($volume, 5), TsZScore($close, 5), 5) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 10), TsZScore($close, 10), 10) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 20), TsZScore($close, 20), 20) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 30), TsZScore($close, 30), 30) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 5), TsZScore($close, 5), 5) is invalid: Unknown operator: TsZScore
+optimizing step 26: 3it [00:21,  6.95s/it]optimizing step 26: 4it [00:26,  6.21s/it][Pool Reject] TsCorr($volume,$close,10)
+optimizing step 26: 5it [00:31,  5.68s/it][Pool Reject] TsCorr($volume,$close,20)
+[Pool Reject] Div(TsStd($volume,20),TsMean($volume,20))
+optimizing step 26: 6it [00:34,  5.05s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 26: 7it [00:39,  4.79s/it][Pool Reject] TsIr($volume,30)
+[Pool Reject] TsCorr($volume,$close,30)
+optimizing step 26: 8it [00:44,  5.05s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 26: 9it [00:50,  5.33s/it][Pool Reject] TsMean(TsIr(Div(Sub($high,$low),$close),30),30)
+optimizing step 26: 10it [00:56,  5.54s/it][Pool Reject] Sub(Rank(TsRank($close,5)),Rank(TsCorr($close,$volume,20)))
+optimizing step 26: 11it [01:01,  5.17s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($close,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsStd(Sub($vwap,Ref($vwap,1)),20),1e-06))
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(Mul(TsStd(Sub($volume,Ref($volume,1)),20),TsStd(Sub($close,Ref($close,1)),20)),1e-06))
+optimizing step 26: 12it [01:07,  5.46s/it]optimizing step 26: 13it [01:11,  5.19s/it][Pool Add] TsCorr(TsRank($close,20),TsRank($volume,20),20)
+[Pool Pop] TsIr($volume,10)
+Inserted new expression TsCorr(TsRank($close,20),TsRank($volume,20),20) with ICIR -0.3976 higher than parent ICIR -0.3106, while current ic -0.0383, parent IC -0.0337.
+[Pool Reject] TsCorr(Div($close,Ref($close,1)),TsSkew($volume,30),30)
+[Pool Add] TsCorr(TsDelta($close,20),TsDelta($volume,20),20)
+[Pool Pop] TsCov($volume,TsMaxDiff($vwap,10),10)
+Inserted new expression TsCorr(TsDelta($close,20),TsDelta($volume,20),20) with ICIR -0.4452 higher than parent ICIR -0.3106, while current ic -0.0538, parent IC -0.0337.
+optimizing step 26: 14it [01:19,  6.01s/it][Pool Add] TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Div(Sub($close,Ref($close,1)),Add(Abs(Sub($close,Ref($close,1))),0.0001)),30)
+[Pool Pop] Rank(TsCorr(Greater($close,$open),Div($close,$high),20))
+Inserted new expression TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Div(Sub($close,Ref($close,1)),Add(Abs(Sub($close,Ref($close,1))),0.0001)),30) with ICIR -0.5006 higher than parent ICIR -0.3662, while current ic -0.0615, parent IC -0.0423.
+optimizing step 26: 15it [01:27,  6.50s/it]optimizing step 26: 15it [01:27,  5.82s/it]
+[curve] iter 26: candidates_total=1950 combined_train_ic=0.10087375342845917
+=== Iteration 27/100 ===
+Step 27: optimizing 15 nodes: ['Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'TsIr($volume, %d)', 'TsCorr(Div($close, Ref($close, 1)), Div($volume, TsMean($volume, %d)), %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'TsSkew($volume, %d)', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 20)))', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsStd(Sub($close, Ref($close, 1)), 20), 0.000001))', 'Div(TsStd(Mul(Abs(Sub(Div($high, $low), 1.0)), $volume), 20), Add(TsMean(Mul(Abs(Sub(Div($high, $low), 1.0)), $volume), 20), 0.000001))', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($vwap, Ref($vwap, 1))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)']
+optimizing step 27: 0it [00:00, ?it/s]Expression Sub(Rank(TsRank($close, 10)), Rank(TsRatio($volume, 10))) is invalid: Unknown operator: TsRatio
+optimizing step 27: 1it [00:04,  4.19s/it][Pool Reject] Div(TsMax($volume,30),Add(TsMean($volume,30),0.0001))
+[Pool Reject] Div(TsStd($volume,30),Add(TsMean($volume,30),0.0001))
+optimizing step 27: 2it [00:10,  5.66s/it]optimizing step 27: 3it [00:15,  5.16s/it][Pool Reject] TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Div(Sub($vwap,$open),Add(Sub($high,$low),0.0001)),30)
+optimizing step 27: 4it [00:22,  6.05s/it]optimizing step 27: 5it [00:28,  5.78s/it][Pool Reject] TsCorr($close,$volume,30)
+[Pool Reject] TsIr($volume,30)
+[Pool Reject] Div(TsStd($volume,30),Add(TsMean($volume,30),0.0001))
+optimizing step 27: 6it [00:33,  5.79s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean($close,30)),30)
+optimizing step 27: 7it [00:40,  5.97s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 27: 8it [00:44,  5.47s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+optimizing step 27: 9it [00:51,  5.79s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+[Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),60)
+optimizing step 27: 10it [00:56,  5.70s/it]optimizing step 27: 11it [01:01,  5.42s/it][Pool Reject] TsCorr(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1)),20)
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsStd(Sub($close,Ref($close,1)),20),0.0001))
+[Pool Reject] TsIr(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20)
+[Pool Reject] TsRank(TsCorr(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1)),20),20)
+optimizing step 27: 12it [01:07,  5.46s/it]optimizing step 27: 13it [01:12,  5.50s/it]optimizing step 27: 14it [01:17,  5.25s/it]optimizing step 27: 15it [01:24,  5.69s/it]optimizing step 27: 15it [01:24,  5.60s/it]
+[curve] iter 27: candidates_total=2025 combined_train_ic=0.10087375342845917
+=== Iteration 28/100 ===
+Step 28: optimizing 15 nodes: ['Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'TsIr($volume, %d)', 'TsCorr(Div($close, Ref($close, 1)), Div($volume, TsMean($volume, %d)), %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'TsSkew($volume, %d)', 'TsCorr(Div($high, $open), Div($low, $open), 10)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'TsIr($volume, 20)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 20)))', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsStd(Sub($close, Ref($close, 1)), 20), 0.000001))', 'Div(TsStd(Mul(Abs(Sub(Div($high, $low), 1.0)), $volume), 20), Add(TsMean(Mul(Abs(Sub(Div($high, $low), 1.0)), $volume), 20), 0.000001))', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($vwap, Ref($vwap, 1))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsCorr(Div($high, $open), Div($low, $open), 60)']
+optimizing step 28: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))
+optimizing step 28: 1it [00:04,  4.90s/it]optimizing step 28: 2it [00:10,  5.28s/it][Pool Reject] TsCorr(TsRank($close,20),TsRank($volume,20),20)
+[Pool Add] TsCorr(TsPctChange($close,30),TsPctChange($volume,30),30)
+[Pool Pop] TsCorr(Div($high,$open),Div($low,$open),10)
+Inserted new expression TsCorr(TsPctChange($close,30),TsPctChange($volume,30),30) with ICIR -0.4089 higher than parent ICIR -0.3106, while current ic -0.0483, parent IC -0.0337.
+[Pool Reject] TsCorr(TsDelta($close,20),TsDelta($volume,20),20)
+optimizing step 28: 3it [00:17,  5.91s/it]optimizing step 28: 4it [00:24,  6.56s/it]Expression TsCorr(TsRank($volume, 5), TsRatio($close, 5), 5) is invalid: Unknown operator: TsRatio
+Expression TsCorr(TsRank($volume, 10), TsRatio($close, 10), 10) is invalid: Unknown operator: TsRatio
+Expression TsCorr(TsRank($volume, 20), TsRatio($close, 20), 20) is invalid: Unknown operator: TsRatio
+Expression TsCorr(TsRank($volume, 30), TsRatio($close, 30), 30) is invalid: Unknown operator: TsRatio
+Expression TsCorr(TsRank($volume, 5), TsRatio($close, 5), 5) is invalid: Unknown operator: TsRatio
+Expression TsCorr(TsZScore($volume, 5), TsZScore($close, 5), 5) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 10), TsZScore($close, 10), 10) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 20), TsZScore($close, 20), 20) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 30), TsZScore($close, 30), 30) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 5), TsZScore($close, 5), 5) is invalid: Unknown operator: TsZScore
+optimizing step 28: 5it [00:30,  6.35s/it][Pool Reject] TsCorr($volume,$close,30)
+[Pool Reject] TsIr($volume,30)
+optimizing step 28: 6it [00:36,  6.07s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),10)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),10)
+[Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 28: 7it [00:40,  5.66s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+[Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($vwap,$volume,5)))
+optimizing step 28: 8it [00:44,  5.08s/it][Pool Reject] TsCorr($close,$volume,10)
+[Pool Reject] Div(TsStd($volume,20),TsMean($volume,20))
+optimizing step 28: 9it [00:49,  4.91s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+[Pool Reject] TsCorr(Div($high,$vwap),Div($low,$vwap),20)
+optimizing step 28: 10it [00:54,  4.91s/it]optimizing step 28: 11it [00:58,  4.67s/it][Pool Reject] TsCorr(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1)),20)
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(Mul(TsStd(Sub($volume,Ref($volume,1)),20),TsStd(Sub($close,Ref($close,1)),20)),0.0001))
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsMax(Sub($close,Ref($close,1)),20),0.0001))
+optimizing step 28: 12it [01:03,  4.81s/it][Pool Reject] Mul(Rank(TsDelta(Div(Sub($close,$vwap),Add(Sub($high,$low),0.0001)),5)),Rank(TsStd(Div(Sub($close,$vwap),Add(Sub($high,$low),0.0001)),20)))
+optimizing step 28: 13it [01:08,  4.94s/it][Pool Add] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsStd($volume,20),TsStd($vwap,20)),1e-06))
+[Pool Pop] TsSkew($volume,30)
+Inserted new expression Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsStd($volume,20),TsStd($vwap,20)),1e-06)) with ICIR -0.3886 higher than parent ICIR -0.3144, while current ic -0.0462, parent IC -0.0394.
+[Pool Add] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsMean($volume,20),TsMean(Abs(Sub($vwap,Ref($vwap,1))),20)),1e-06))
+[Pool Pop] Rank(TsCorr(TsRank($close,20),Div($close,$high),20))
+Inserted new expression Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsMean($volume,20),TsMean(Abs(Sub($vwap,Ref($vwap,1))),20)),1e-06)) with ICIR -0.4558 higher than parent ICIR -0.3144, while current ic -0.0561, parent IC -0.0394.
+[Pool Add] TsCorr(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1)),20)
+[Pool Pop] TsCorr(Div($close,Ref($close,1)),Div($volume,TsMean($volume,30)),30)
+Inserted new expression TsCorr(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1)),20) with ICIR -0.4127 higher than parent ICIR -0.3144, while current ic -0.0560, parent IC -0.0394.
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($vwap,Ref($vwap,1)))),20),1e-06))
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),TsStd($vwap,20)),20),1e-06))
+optimizing step 28: 14it [01:14,  5.28s/it]Expression TsCorr(Div($high, $open), Div($low, $open), 120) is invalid: 
+Expression TsCorr(Div($high,$open),Div($low,$open),120) needs more history than the loaded data: OutOfDataRangeError()
+optimizing step 28: 15it [01:19,  4.97s/it]optimizing step 28: 15it [01:19,  5.27s/it]
+[curve] iter 28: candidates_total=2100 combined_train_ic=0.10001736879348755
+=== Iteration 29/100 ===
+Step 29: optimizing 15 nodes: ['Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'TsIr($volume, %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($vwap, Ref($vwap, 1))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'TsMean(TsCorr($high, $low, %d), %d)', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'Div(TsStd(Mul(Abs(Sub(Div($high, $low), 1.0)), $volume), 20), Add(TsMean(Mul(Abs(Sub(Div($high, $low), 1.0)), $volume), 20), 0.000001))', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsStd(Sub($close, Ref($close, 1)), 20), 0.000001))', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 20)))', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)', 'Div(TsStd(Div(Sub($high, $low), $open), 20), Add(TsMean(Div(Sub($high, $low), $open), 20), 0.000001))']
+optimizing step 29: 0it [00:00, ?it/s]optimizing step 29: 1it [00:04,  4.11s/it]optimizing step 29: 2it [00:08,  4.52s/it]optimizing step 29: 3it [00:16,  5.91s/it]optimizing step 29: 4it [00:23,  6.39s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($vwap,Ref($vwap,1)))),20),1e-06))
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Abs(Sub($vwap,Ref($vwap,1))),20),1e-06))
+optimizing step 29: 5it [00:31,  6.97s/it]optimizing step 29: 6it [00:37,  6.76s/it][Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,10)))
+optimizing step 29: 7it [00:42,  5.89s/it][Pool Reject] TsMean(TsCorr($close,$volume,20),20)
+optimizing step 29: 8it [00:47,  5.77s/it]optimizing step 29: 9it [00:53,  5.78s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCov($close,$volume,10)))
+[Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,10)))
+[Pool Reject] Sub(Rank(TsMean($close,5)),Rank(TsCorr($close,$volume,10)))
+optimizing step 29: 10it [00:57,  5.27s/it]optimizing step 29: 11it [01:03,  5.39s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($close,1)))),20),1e-06))
+[Pool Reject] Rank(TsCorr(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1)),20))
+optimizing step 29: 12it [01:08,  5.49s/it]optimizing step 29: 13it [01:13,  5.11s/it][Pool Reject] TsCorr(Sub($high,$vwap),Sub($vwap,$low),20)
+optimizing step 29: 14it [01:17,  4.97s/it]optimizing step 29: 15it [01:23,  5.09s/it]optimizing step 29: 15it [01:23,  5.54s/it]
+[curve] iter 29: candidates_total=2175 combined_train_ic=0.10001736879348755
+=== Iteration 30/100 ===
+Step 30: optimizing 15 nodes: ['Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'TsIr($volume, %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($vwap, Ref($vwap, 1))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsIr($volume, 20)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'TsCorr(Div($high, $close), Div($low, $close), 20)', 'TsMean(Div(TsMaxDiff($high, %d), $close), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'Div(TsStd(Div(Sub($high, $low), $open), 20), Add(TsMean(Div(Sub($high, $low), $open), 20), 0.000001))', 'Rank(TsCov($close, $volume, 20))', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 10)', 'TsMean(Div(TsStd(Div(Sub($high, $low), $close), 10), TsMean(Div(Sub($high, $low), $close), 10)), 10)', 'TsCorr($close, Log(Add($volume, 1.0)), %d)']
+optimizing step 30: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))
+optimizing step 30: 1it [00:04,  4.44s/it]optimizing step 30: 2it [00:09,  5.06s/it]optimizing step 30: 3it [00:15,  5.12s/it]Expression TsCorr(TsZScore($volume, 5), TsZScore($close, 5), 5) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 10), TsZScore($close, 10), 10) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 20), TsZScore($close, 20), 20) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 30), TsZScore($close, 30), 30) is invalid: Unknown operator: TsZScore
+Expression TsCorr(TsZScore($volume, 5), TsZScore($close, 5), 5) is invalid: Unknown operator: TsZScore
+optimizing step 30: 4it [00:21,  5.58s/it][Pool Add] Div(TsSum(Mul(Sub($vwap,Ref($vwap,1)),Sub($volume,Ref($volume,1))),20),Add(TsStd($vwap,20),1e-06))
+[Pool Pop] Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,10)),10))
+Inserted new expression Div(TsSum(Mul(Sub($vwap,Ref($vwap,1)),Sub($volume,Ref($volume,1))),20),Add(TsStd($vwap,20),1e-06)) with ICIR -0.3309 higher than parent ICIR -0.3144, while current ic -0.0391, parent IC -0.0394.
+[Pool Reject] TsCorr(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1)),20)
+[Pool Reject] Div(TsSum(Mul(Sub($vwap,Ref($vwap,1)),Sub($volume,Ref($volume,1))),20),Add(TsSum(Abs(Sub($vwap,Ref($vwap,1))),20),1e-06))
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(Mul(TsStd($volume,20),TsStd($vwap,20)),1e-06))
+optimizing step 30: 5it [00:26,  5.39s/it][Pool Reject] TsCorr($volume,$close,10)
+[Pool Reject] Div(TsStd($volume,10),Add(TsMean($volume,10),0.0001))
+optimizing step 30: 6it [00:30,  5.01s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($low,$open),$open),20)
+[Pool Reject] TsCorr(Sub($high,$vwap),Sub($low,$vwap),20)
+optimizing step 30: 7it [00:35,  4.79s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+[Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($vwap,$low),$vwap),20)
+optimizing step 30: 8it [00:40,  4.89s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean($close,30)),30)
+optimizing step 30: 9it [00:45,  5.14s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 30: 10it [00:49,  4.68s/it]optimizing step 30: 11it [00:54,  4.64s/it][Pool Reject] Rank(TsCorr($close,$volume,20))
+optimizing step 30: 12it [00:57,  4.27s/it][Pool Reject] TsCorr(Div(Sub($high,$vwap),$vwap),Div(Sub($low,$vwap),$vwap),10)
+optimizing step 30: 13it [01:01,  4.32s/it][Pool Reject] TsMean(Div(TsMax(Div(Sub($high,$low),$close),10),TsMin(Div(Sub($high,$low),$close),10)),10)
+optimizing step 30: 14it [01:06,  4.47s/it][Pool Reject] TsCorr($close,$volume,10)
+[Pool Add] TsCorr($vwap,$volume,15)
+[Pool Pop] TsCorr($volume,TsMaxDiff($high,10),10)
+Inserted new expression TsCorr($vwap,$volume,15) with ICIR -0.4412 higher than parent ICIR -0.4143, while current ic -0.0612, parent IC -0.0524.
+[Pool Add] TsCorr($close,TsEMA($volume,10),20)
+[Pool Pop] TsCorr(Div($high,$close),Div($low,$close),20)
+Inserted new expression TsCorr($close,TsEMA($volume,10),20) with ICIR -0.4206 higher than parent ICIR -0.4143, while current ic -0.0513, parent IC -0.0524.
+optimizing step 30: 15it [01:10,  4.40s/it]optimizing step 30: 15it [01:10,  4.73s/it]
+[curve] iter 30: candidates_total=2250 combined_train_ic=0.09934832155704498
+=== Iteration 31/100 ===
+Step 31: optimizing 15 nodes: ['TsCorr($close, Log(Add($volume, 1.0)), %d)', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'TsIr($volume, %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($vwap, Ref($vwap, 1))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'TsMean(TsCorr($high, $low, %d), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'TsMean(Div(TsMaxDiff($high, %d), TsMinMaxDiff($high, %d)), %d)', 'TsIr($volume, 20)', 'Div(TsStd(Div(Sub($high, $low), $open), 20), Add(TsMean(Div(Sub($high, $low), $open), 20), 0.000001))', 'TsMean(Div(TsStd(Div(Sub($high, $low), $close), 10), TsMean(Div(Sub($high, $low), $close), 10)), 10)', 'Rank(TsCov($close, $volume, 20))', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'TsCorr(Div(Sub($close, TsMin($low, 20)), TsMinMaxDiff($high, 20)), $volume, 20)']
+optimizing step 31: 0it [00:00, ?it/s][Pool Reject] TsCorr($close,Log(Add($volume,1.0)),20)
+[Pool Reject] TsCorr($vwap,Log(Add($volume,1.0)),20)
+optimizing step 31: 1it [00:04,  4.43s/it][Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($vwap,$volume,10)))
+optimizing step 31: 2it [00:09,  4.60s/it]optimizing step 31: 3it [00:14,  5.02s/it]optimizing step 31: 4it [00:22,  6.12s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($vwap,Ref($vwap,1)))),20),1e-06))
+optimizing step 31: 5it [00:28,  6.02s/it]Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank(TsRatio($close, 5), 10), 20) is invalid: Unknown operator: TsRatio
+optimizing step 31: 6it [00:33,  5.65s/it]optimizing step 31: 7it [00:39,  5.81s/it]optimizing step 31: 8it [00:43,  5.13s/it][Pool Reject] TsMean(Div(TsMaxDiff($high,30),TsMean(Sub($high,$low),30)),30)
+[Pool Reject] TsMean(Div(TsMaxDiff($high,20),TsMean(TsMaxDiff($high,20),20)),20)
+optimizing step 31: 9it [00:49,  5.42s/it][Pool Reject] Div(TsStd($volume,20),Add(TsMean($volume,20),0.0001))
+[Pool Reject] TsCorr($volume,$close,20)
+optimizing step 31: 10it [00:53,  5.15s/it]optimizing step 31: 11it [00:59,  5.23s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$vwap),10),TsMean(Div(Sub($high,$low),$vwap),10)),10)
+[Pool Add] TsMean(Div(TsStd(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),20)
+[Pool Pop] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(TsStd(Sub($close,Ref($close,1)),20),1e-06))
+Inserted new expression TsMean(Div(TsStd(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),20) with ICIR -0.4109 higher than parent ICIR -0.3608, while current ic -0.0480, parent IC -0.0400.
+[Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),20),TsMean(Div(Sub($high,$low),$close),20)),10)
+[Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$open),10),TsMean(Div(Sub($high,$low),$open),10)),10)
+optimizing step 31: 12it [01:03,  5.06s/it][Pool Reject] Rank(TsCorr($close,$volume,20))
+optimizing step 31: 13it [01:07,  4.66s/it][Pool Add] Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsCorr($close,$volume,10)))
+[Pool Pop] TsMean(Div(TsMaxDiff($high,30),$close),30)
+Inserted new expression Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsCorr($close,$volume,10))) with ICIR 0.3292 higher than parent ICIR 0.2759, while current ic 0.0392, parent IC 0.0492.
+[Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,10)))
+optimizing step 31: 14it [01:11,  4.55s/it][Pool Add] TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),$volume,20)
+[Pool Pop] Rank(TsCorr(Greater($close,$open),Div($volume,TsMean($volume,20)),20))
+Inserted new expression TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),$volume,20) with ICIR -0.4055 higher than parent ICIR -0.3818, while current ic -0.0503, parent IC -0.0466.
+[Pool Add] TsCorr(Div(Sub($close,TsMin($low,20)),TsMinMaxDiff($high,20)),Div($volume,TsMean($volume,20)),20)
+[Pool Pop] TsMean(TsCorr($high,$low,30),30)
+Inserted new expression TsCorr(Div(Sub($close,TsMin($low,20)),TsMinMaxDiff($high,20)),Div($volume,TsMean($volume,20)),20) with ICIR -0.4430 higher than parent ICIR -0.3818, while current ic -0.0536, parent IC -0.0466.
+optimizing step 31: 15it [01:17,  4.94s/it]optimizing step 31: 15it [01:17,  5.18s/it]
+[curve] iter 31: candidates_total=2325 combined_train_ic=0.09827122837305069
+=== Iteration 32/100 ===
+Step 32: optimizing 15 nodes: ['TsMean(Div(TsStd(Div(Sub($high, $low), $close), 10), TsMean(Div(Sub($high, $low), $close), 10)), 10)', 'TsCorr($close, Log(Add($volume, 1.0)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 10)))', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsIr($volume, %d)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($vwap, Ref($vwap, 1))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'TsCorr(Div(Sub($close, TsMin($low, 20)), TsMinMaxDiff($high, 20)), $volume, 20)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'Rank(TsCov($close, $volume, 20))', 'Div(TsStd(Mul(Abs(Sub(Div($high, $low), 1.0)), $volume), 20), Add(TsMean(Mul(Abs(Sub(Div($high, $low), 1.0)), $volume), 20), 0.000001))', 'TsCorr($close, TsEMA($volume, 10), 20)', 'Div(TsStd($volume, 10), Add(TsMean($volume, 10), 0.0001))']
+optimizing step 32: 0it [00:00, ?it/s][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$vwap),10),TsMean(Div(Sub($high,$low),$vwap),10)),10)
+[Pool Reject] TsMean(Div(TsStd(Log(Div($high,$low)),10),TsMean(Log(Div($high,$low)),10)),10)
+optimizing step 32: 1it [00:04,  4.94s/it][Pool Reject] TsCorr($vwap,TsEMA($volume,10),20)
+optimizing step 32: 2it [00:08,  4.37s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 32: 3it [00:12,  4.05s/it][Pool Add] Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsCorr($close,$volume,20)))
+[Pool Pop] TsCorr(TsRank($close,20),TsRank($volume,20),20)
+Inserted new expression Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsCorr($close,$volume,20))) with ICIR 0.3586 higher than parent ICIR 0.3292, while current ic 0.0468, parent IC 0.0392.
+optimizing step 32: 4it [00:17,  4.24s/it][Pool Add] Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,10)))
+[Pool Pop] Div(TsStd($volume,10),Add(TsMean($volume,10),0.0001))
+Inserted new expression Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,10))) with ICIR 0.4344 higher than parent ICIR 0.3198, while current ic 0.0528, parent IC 0.0415.
+[Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))
+optimizing step 32: 5it [00:21,  4.37s/it]optimizing step 32: 6it [00:28,  5.07s/it][Pool Reject] Div(TsMax($volume,30),Add(TsMean($volume,30),0.0001))
+optimizing step 32: 7it [00:33,  5.32s/it][Pool Reject] TsCorr(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1)),20)
+optimizing step 32: 8it [00:39,  5.25s/it]optimizing step 32: 9it [00:43,  5.08s/it][Pool Reject] TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),$volume,20)
+optimizing step 32: 10it [00:48,  5.09s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 32: 11it [00:53,  5.00s/it][Pool Reject] Rank(TsCorr($close,$volume,20))
+optimizing step 32: 12it [00:57,  4.65s/it]optimizing step 32: 13it [01:02,  4.62s/it][Pool Add] TsCorr(TsDelta($close,5),TsDelta($volume,5),20)
+[Pool Pop] Div(TsSum(Mul(Sub($vwap,Ref($vwap,1)),Sub($volume,Ref($volume,1))),20),Add(TsStd($vwap,20),1e-06))
+Inserted new expression TsCorr(TsDelta($close,5),TsDelta($volume,5),20) with ICIR -0.4528 higher than parent ICIR -0.4206, while current ic -0.0606, parent IC -0.0513.
+optimizing step 32: 14it [01:06,  4.44s/it]optimizing step 32: 15it [01:10,  4.37s/it]optimizing step 32: 15it [01:10,  4.69s/it]
+[curve] iter 32: candidates_total=2400 combined_train_ic=0.09766248613595963
+=== Iteration 33/100 ===
+Step 33: optimizing 15 nodes: ['Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 10)))', 'TsCorr($close, TsEMA($volume, 10), 20)', 'TsMean(Div(TsStd(Div(Sub($high, $low), $close), 10), TsMean(Div(Sub($high, $low), $close), 10)), 10)', 'TsCorr($close, Log(Add($volume, 1.0)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 10)))', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 20)))', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsIr($volume, %d)', 'TsCorr(Div(Sub($close, TsMin($low, 20)), TsMinMaxDiff($high, 20)), $volume, 20)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($vwap, Ref($vwap, 1))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsMean(Div(TsMaxDiff($high, %d), Sub($high, $low)), %d)', 'TsMean(Div(TsStd(Div(Sub($high, $low), $close), 10), TsMean(Div(Sub($high, $low), $close), 10)), 20)', 'TsMean(Div(TsMaxDiff($high, %d), TsMean(TsMinMaxDiff($high, %d), %d)), %d)']
+optimizing step 33: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsCorr($close,$volume,20)))
+optimizing step 33: 1it [00:04,  4.52s/it][Pool Reject] TsCorr(TsDelta($close,5),TsDelta($volume,5),20)
+optimizing step 33: 2it [00:08,  4.39s/it][Pool Reject] TsMean(Div(TsMax(Div(Sub($high,$low),$close),10),TsMin(Div(Sub($high,$low),$close),10)),10)
+[Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$vwap),10),TsMean(Div(Sub($high,$low),$vwap),10)),10)
+[Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),20)
+optimizing step 33: 3it [00:13,  4.66s/it][Pool Reject] TsCorr($close,$volume,30)
+[Pool Reject] TsCorr(TsDelta($close,20),TsDelta($volume,20),20)
+optimizing step 33: 4it [00:20,  5.39s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+[Pool Reject] Sub(Rank(TsIr($close,10)),Rank(TsIr($volume,10)))
+optimizing step 33: 5it [00:24,  4.90s/it]optimizing step 33: 6it [00:28,  4.67s/it]optimizing step 33: 7it [00:33,  4.62s/it]optimizing step 33: 8it [00:40,  5.57s/it]optimizing step 33: 9it [00:46,  5.68s/it][Pool Reject] TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),$volume,20)
+optimizing step 33: 10it [00:51,  5.58s/it]optimizing step 33: 11it [00:56,  5.29s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($open,Ref($open,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+optimizing step 33: 12it [01:01,  5.06s/it]optimizing step 33: 13it [01:06,  5.09s/it][Pool Reject] TsMean(Div(TsMad(Div(Sub($high,$low),$close),10),TsMed(Div(Sub($high,$low),$close),10)),20)
+[Pool Reject] TsMean(Div(TsMax(Div(Sub($high,$low),$close),10),TsMin(Div(Sub($high,$low),$close),10)),20)
+optimizing step 33: 14it [01:11,  5.08s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+[Pool Reject] TsMean(Div(TsMad(Div(Sub($high,$low),$close),30),TsMean(Div(Sub($high,$low),$close),30)),30)
+optimizing step 33: 15it [01:17,  5.49s/it]optimizing step 33: 15it [01:17,  5.19s/it]
+[curve] iter 33: candidates_total=2475 combined_train_ic=0.09766248613595963
+=== Iteration 34/100 ===
+Step 34: optimizing 15 nodes: ['Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 10)))', 'TsCorr($close, TsEMA($volume, 10), 20)', 'TsMean(Div(TsStd(Div(Sub($high, $low), $close), 10), TsMean(Div(Sub($high, $low), $close), 10)), 10)', 'TsCorr($close, Log(Add($volume, 1.0)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCov($close, $volume, 10)))', 'Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 10)))', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 20)))', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'TsIr($volume, %d)', 'TsCorr(Div(Sub($close, TsMin($low, 20)), TsMinMaxDiff($high, 20)), $volume, 20)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'TsMean(Div(TsStd(Div(Sub($high, $low), $close), 10), TsMean(Div(Sub($high, $low), $close), 10)), 20)', 'TsCorr(TsPctChange($close, %d), TsPctChange($volume, %d), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 20)))']
+optimizing step 34: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsCorr($close,$volume,20)))
+optimizing step 34: 1it [00:04,  4.78s/it][Pool Add] TsCorr(TsEMA($close,10),TsEMA($volume,10),20)
+[Pool Pop] Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsCorr($close,$volume,10)))
+Inserted new expression TsCorr(TsEMA($close,10),TsEMA($volume,10),20) with ICIR -0.4372 higher than parent ICIR -0.4206, while current ic -0.0520, parent IC -0.0513.
+optimizing step 34: 2it [00:08,  4.33s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$open),10),TsMean(Div(Sub($high,$low),$open),10)),10)
+[Pool Reject] TsMean(Div(TsStd(Log(Div($high,$low)),10),TsMean(Log(Div($high,$low)),10)),10)
+[Pool Reject] TsMean(Div(TsMad(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),10)
+[Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$vwap),10),TsMean(Div(Sub($high,$low),$vwap),10)),10)
+optimizing step 34: 3it [00:13,  4.50s/it][Pool Reject] TsCorr($close,SLog1p($volume),20)
+optimizing step 34: 4it [00:17,  4.36s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 34: 5it [00:21,  4.30s/it]optimizing step 34: 6it [00:25,  4.20s/it]optimizing step 34: 7it [00:30,  4.42s/it]optimizing step 34: 8it [00:37,  5.25s/it]optimizing step 34: 9it [00:42,  5.16s/it][Pool Reject] TsCorr(TsRank($close,20),TsRank($volume,20),20)
+[Pool Reject] TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),$volume,20)
+optimizing step 34: 10it [00:47,  5.16s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 34: 11it [00:51,  4.74s/it][Pool Reject] TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsRank($volume,30),30)
+optimizing step 34: 12it [00:59,  5.78s/it][Pool Reject] TsMean(Div(TsMad(Div(Sub($high,$low),$close),10),TsMed(Div(Sub($high,$low),$close),10)),20)
+optimizing step 34: 13it [01:05,  5.63s/it][Pool Reject] TsCorr(TsDelta($close,20),TsDelta($volume,20),20)
+[Pool Add] TsCorr(TsEMA($close,20),TsEMA($volume,20),20)
+[Pool Pop] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+Inserted new expression TsCorr(TsEMA($close,20),TsEMA($volume,20),20) with ICIR -0.4872 higher than parent ICIR -0.4089, while current ic -0.0553, parent IC -0.0483.
+[Pool Reject] TsCorr(TsPctChange($vwap,30),TsPctChange($volume,30),30)
+optimizing step 34: 14it [01:12,  6.12s/it]optimizing step 34: 15it [01:15,  5.36s/it]optimizing step 34: 15it [01:15,  5.06s/it]
+[curve] iter 34: candidates_total=2550 combined_train_ic=0.09782080352306366
+=== Iteration 35/100 ===
+Step 35: optimizing 15 nodes: ['TsCorr(TsPctChange($close, %d), TsPctChange($volume, %d), %d)', 'TsCorr($close, TsEMA($volume, 10), 20)', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 20)))', 'Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 10)))', 'TsMean(Div(TsStd(Div(Sub($high, $low), $close), 10), TsMean(Div(Sub($high, $low), $close), 10)), 10)', 'TsCorr($close, Log(Add($volume, 1.0)), %d)', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 10)))', 'TsCorr(Div(Sub($close, TsMin($low, 20)), TsMinMaxDiff($high, 20)), $volume, 20)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), Div(Sub($close, $open), Add(Sub($high, $low), 0.0001)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 5)))', 'TsIr($volume, %d)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'Div(TsStd(Div(Sub($high, $low), $open), 20), Add(TsMean(Div(Sub($high, $low), $open), 20), 0.000001))', 'TsMean(Div(TsStd(Div(Sub($high, $low), $close), 10), TsMean(Div(Sub($high, $low), $close), 10)), 20)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsSum(Mul(Abs(Sub($volume, Ref($volume, 1))), Abs(Sub($close, Ref($close, 1)))), 20), 0.000001))']
+optimizing step 35: 0it [00:00, ?it/s][Pool Reject] TsCorr(TsDelta($close,20),TsDelta($volume,20),20)
+optimizing step 35: 1it [00:06,  6.88s/it]optimizing step 35: 2it [00:10,  5.03s/it][Pool Add] Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsMean(TsCorr($close,$volume,5),20)))
+[Pool Pop] TsMean(Div(TsMaxDiff($high,30),TsMean(TsMinMaxDiff($high,30),30)),30)
+Inserted new expression Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsMean(TsCorr($close,$volume,5),20))) with ICIR 0.3720 higher than parent ICIR 0.3586, while current ic 0.0481, parent IC 0.0468.
+optimizing step 35: 3it [00:14,  4.72s/it][Pool Add] Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,20)))
+[Pool Pop] TsMean(Div(TsStd(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),10)
+Inserted new expression Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,20))) with ICIR 0.4752 higher than parent ICIR 0.4344, while current ic 0.0637, parent IC 0.0528.
+optimizing step 35: 4it [00:19,  4.56s/it]optimizing step 35: 5it [00:24,  4.79s/it][Pool Reject] TsCorr($close,$volume,10)
+optimizing step 35: 6it [00:28,  4.56s/it][Pool Reject] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,20)))
+optimizing step 35: 7it [00:32,  4.34s/it][Pool Reject] TsCorr(Div(Sub($close,TsMean($close,20)),Add(TsStd($close,20),0.0001)),$volume,20)
+optimizing step 35: 8it [00:37,  4.51s/it]optimizing step 35: 9it [00:44,  5.20s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,10)))
+optimizing step 35: 10it [00:48,  4.83s/it][Pool Reject] Div(TsMax($volume,30),Add(TsMean($volume,30),0.0001))
+optimizing step 35: 11it [00:53,  4.97s/it]Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 5), 5) is invalid: Unknown operator: TsZScore
+Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 10), 10) is invalid: Unknown operator: TsZScore
+Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 20), 20) is invalid: Unknown operator: TsZScore
+Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 30), 30) is invalid: Unknown operator: TsZScore
+Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 5), 5) is invalid: Unknown operator: TsZScore
+[Pool Add] TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsMinDiff($close,30),30)
+[Pool Pop] TsMean(Div(TsMaxDiff($high,30),TsMinMaxDiff($high,30)),30)
+Inserted new expression TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),TsMinDiff($close,30),30) with ICIR -0.5039 higher than parent ICIR 0.4641, while current ic -0.0510, parent IC 0.0507.
+optimizing step 35: 12it [00:59,  5.28s/it][Pool Reject] Div(TsStd(Div(Sub($high,$low),$open),20),Add(TsMed(Div(Sub($high,$low),$open),20),1e-06))
+optimizing step 35: 13it [01:03,  5.05s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$vwap),10),TsMean(Div(Sub($high,$low),$vwap),10)),20)
+[Pool Reject] TsMean(Div(TsMad(Div(Sub($high,$low),$close),10),TsMean(Div(Sub($high,$low),$close),10)),20)
+optimizing step 35: 14it [01:08,  4.97s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($vwap,Ref($vwap,1)))),20),1e-06))
+[Pool Add] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($open,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($open,1)))),20),1e-06))
+[Pool Pop] Sub(Rank(TsRank($close,10)),Rank(TsCorr($close,$volume,10)))
+Inserted new expression Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($open,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($close,Ref($open,1)))),20),1e-06)) with ICIR -0.4191 higher than parent ICIR -0.3935, while current ic -0.0551, parent IC -0.0495.
+optimizing step 35: 15it [01:13,  4.81s/it]optimizing step 35: 15it [01:13,  4.87s/it]
+[curve] iter 35: candidates_total=2625 combined_train_ic=0.09566035866737366
+=== Iteration 36/100 ===
+Step 36: optimizing 15 nodes: ['Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 10)))', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 20)))', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'TsCorr(TsPctChange($close, %d), TsPctChange($volume, %d), %d)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsSum(Mul(Abs(Sub($volume, Ref($volume, 1))), Abs(Sub($close, Ref($close, 1)))), 20), 0.000001))', 'TsCorr($close, TsEMA($volume, 10), 20)', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsMean(TsCorr($close, $volume, 5), 20)))', 'Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 20)))', 'TsCorr($close, Log(Add($volume, 1.0)), %d)', 'Sub(Rank(Greater($close, $open)), Rank(TsCorr($close, $volume, 10)))', 'TsIr($volume, %d)', 'TsMad(Div($volume, TsMean($volume, 20)), 20)', 'TsCorr($vwap, $volume, 15)', 'Rank(TsCov($close, $volume, 20))', 'Div(TsStd(Mul(Abs(Sub(Div($high, $low), 1.0)), $volume), 20), Add(TsMean(Mul(Abs(Sub(Div($high, $low), 1.0)), $volume), 20), 0.000001))']
+optimizing step 36: 0it [00:00, ?it/s]optimizing step 36: 1it [00:04,  4.17s/it]optimizing step 36: 2it [00:08,  4.19s/it]Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 10), 10) is invalid: Unknown operator: TsZScore
+optimizing step 36: 3it [00:12,  4.15s/it][Pool Reject] TsCorr(TsDelta($close,20),TsDelta($volume,20),20)
+[Pool Reject] TsCorr(TsPctChange($vwap,30),TsPctChange($volume,30),30)
+optimizing step 36: 4it [00:18,  4.94s/it][Pool Add] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(Mul(TsStd($volume,20),TsStd($close,20)),1e-06))
+[Pool Pop] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,5)))
+Inserted new expression Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(Mul(TsStd($volume,20),TsStd($close,20)),1e-06)) with ICIR -0.4085 higher than parent ICIR -0.3935, while current ic -0.0450, parent IC -0.0495.
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($vwap,Ref($vwap,1)))),20),1e-06))
+optimizing step 36: 5it [00:23,  4.84s/it][Pool Reject] TsCorr($vwap,TsEMA($volume,10),20)
+optimizing step 36: 6it [00:26,  4.44s/it]optimizing step 36: 7it [00:31,  4.44s/it]optimizing step 36: 8it [00:35,  4.39s/it][Pool Reject] TsCorr($close,$volume,20)
+[Pool Reject] TsCorr(TsWMA($close,10),TsWMA($volume,10),20)
+optimizing step 36: 9it [00:40,  4.40s/it][Pool Reject] Sub(Rank(Greater($close,$open)),Rank(TsCorr($close,$volume,20)))
+optimizing step 36: 10it [00:43,  4.24s/it][Pool Reject] Div(TsStd($volume,30),Add(TsMean($volume,30),0.0001))
+optimizing step 36: 11it [00:48,  4.43s/it][Pool Reject] TsCorr($volume,$close,20)
+optimizing step 36: 12it [00:53,  4.49s/it][Pool Add] TsCorr(TsDelta($vwap,5),TsDelta($volume,5),15)
+[Pool Pop] TsCorr(Log(Add(Div($volume,Ref($volume,1)),1.0)),Div(Sub($close,$open),Add(Sub($high,$low),0.0001)),30)
+Inserted new expression TsCorr(TsDelta($vwap,5),TsDelta($volume,5),15) with ICIR -0.4644 higher than parent ICIR -0.4412, while current ic -0.0608, parent IC -0.0612.
+optimizing step 36: 13it [00:57,  4.37s/it][Pool Reject] Rank(TsCorr($close,$volume,20))
+optimizing step 36: 14it [01:00,  4.06s/it]optimizing step 36: 15it [01:06,  4.45s/it]optimizing step 36: 15it [01:06,  4.42s/it]
+[curve] iter 36: candidates_total=2700 combined_train_ic=0.09544673562049866
+=== Iteration 37/100 ===
+Step 37: optimizing 15 nodes: ['Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 10)))', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 20)))', 'TsCorr($vwap, $volume, 15)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'TsCorr(TsPctChange($close, %d), TsPctChange($volume, %d), %d)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsSum(Mul(Abs(Sub($volume, Ref($volume, 1))), Abs(Sub($close, Ref($close, 1)))), 20), 0.000001))', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsMean(TsCorr($close, $volume, 5), 20)))', 'Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 20)))', 'TsCorr($close, TsEMA($volume, 10), 20)', 'TsCorr($close, Log(Add($volume, 1.0)), %d)', 'TsIr($volume, %d)', 'TsMad(Div($volume, TsMean($volume, 20)), 20)', 'TsCorr(TsEMA($close, 10), TsEMA($volume, 10), 20)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sign(Sub($close, Ref($close, 1)))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsCorr(Div(Sub($close, TsMean($close, 20)), TsStd($close, 20)), $volume, 20)']
+optimizing step 37: 0it [00:00, ?it/s]optimizing step 37: 1it [00:04,  4.31s/it]optimizing step 37: 2it [00:08,  4.23s/it]optimizing step 37: 3it [00:12,  3.98s/it]Expression TsCorr(Log(Add(Div($volume, TsMean($volume, 20)), 1.0)), TsZScore($close, 20), 20) is invalid: Unknown operator: TsZScore
+optimizing step 37: 4it [00:16,  4.31s/it][Pool Add] TsCorr(TsRank($close,10),TsRank($volume,10),20)
+[Pool Pop] Div(TsStd(Mul(Abs(Sub(Div($high,$low),1.0)),$volume),20),Add(TsMean(Mul(Abs(Sub(Div($high,$low),1.0)),$volume),20),1e-06))
+Inserted new expression TsCorr(TsRank($close,10),TsRank($volume,10),20) with ICIR -0.4136 higher than parent ICIR -0.4089, while current ic -0.0426, parent IC -0.0483.
+[Pool Reject] TsCorr(TsDelta($close,5),TsDelta($volume,5),20)
+optimizing step 37: 5it [00:25,  5.80s/it]optimizing step 37: 6it [00:31,  6.04s/it][Pool Reject] Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsMed(TsCorr($close,$volume,5),20)))
+[Pool Reject] Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsSkew(TsCorr($close,$volume,5),20)))
+optimizing step 37: 7it [00:37,  5.77s/it]optimizing step 37: 8it [00:42,  5.57s/it][Pool Reject] TsCorr(TsDelta($close,5),TsDelta($volume,5),20)
+optimizing step 37: 9it [00:48,  5.68s/it][Pool Reject] TsCorr($close,$volume,20)
+[Pool Reject] TsCorr(TsDelta($close,5),TsDelta($volume,5),20)
+[Pool Reject] TsCorr(TsEMA($close,10),TsEMA($volume,10),20)
+optimizing step 37: 10it [00:53,  5.49s/it]optimizing step 37: 11it [00:59,  5.71s/it][Pool Reject] Sub(TsMax(Div($volume,TsMean($volume,20)),20),TsMin(Div($volume,TsMean($volume,20)),20))
+[Pool Reject] TsCorr($volume,$close,20)
+optimizing step 37: 12it [01:04,  5.40s/it][Pool Reject] TsCorr(TsDelta($close,5),TsDelta($volume,5),20)
+optimizing step 37: 13it [01:08,  5.05s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($close,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),TsSum(Abs(Sub($close,Ref($close,1))),20)))
+optimizing step 37: 14it [01:13,  5.17s/it][Pool Reject] TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),Div($volume,TsMean($volume,20)),20)
+optimizing step 37: 15it [01:19,  5.29s/it]optimizing step 37: 15it [01:19,  5.30s/it]
+[curve] iter 37: candidates_total=2775 combined_train_ic=0.09503274410963058
+=== Iteration 38/100 ===
+Step 38: optimizing 15 nodes: ['Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 10)))', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 20)))', 'TsCorr($vwap, $volume, 15)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'TsCorr(TsPctChange($close, %d), TsPctChange($volume, %d), %d)', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsMean(TsCorr($close, $volume, 5), 20)))', 'Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 20)))', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsSum(Mul(Abs(Sub($volume, Ref($volume, 1))), Abs(Sub($close, Ref($close, 1)))), 20), 0.000001))', 'TsCorr($close, TsEMA($volume, 10), 20)', 'TsCorr($close, Log(Add($volume, 1.0)), %d)', 'TsMad(Div($volume, TsMean($volume, 20)), 20)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sign(Sub($close, Ref($close, 1)))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsCorr(TsEMA($close, 10), TsEMA($volume, 10), 20)', 'TsCorr(Div(Sub($close, TsMean($close, 20)), TsStd($close, 20)), $volume, 20)', 'Div(TsStd(Div(Sub($high, $low), $open), 20), Add(TsMean(Div(Sub($high, $low), $open), 20), 0.000001))']
+optimizing step 38: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,20)))
+[Pool Reject] Sub(Rank(TsRank(Div($close,$vwap),20)),Rank(TsCorr($close,$volume,20)))
+optimizing step 38: 1it [00:05,  5.17s/it]optimizing step 38: 2it [00:09,  4.94s/it]optimizing step 38: 3it [00:14,  4.82s/it]optimizing step 38: 4it [00:20,  5.14s/it][Pool Reject] TsCorr(TsDelta($close,20),TsDelta($volume,20),20)
+optimizing step 38: 5it [00:28,  6.37s/it][Pool Reject] Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsMean(TsCorr($close,$volume,10),20)))
+optimizing step 38: 6it [00:34,  6.07s/it]optimizing step 38: 7it [00:39,  5.94s/it]optimizing step 38: 8it [00:45,  5.68s/it][Pool Reject] TsCorr($vwap,TsEMA($volume,10),20)
+optimizing step 38: 9it [00:49,  5.43s/it][Pool Reject] TsCorr($close,Log(Add($volume,1.0)),20)
+[Pool Reject] TsCorr($vwap,Log(Add($volume,1.0)),20)
+optimizing step 38: 10it [00:54,  5.16s/it][Pool Reject] TsKurt(Div($volume,TsMean($volume,20)),20)
+optimizing step 38: 11it [01:00,  5.28s/it]optimizing step 38: 12it [01:05,  5.28s/it][Pool Reject] TsCorr(TsDelta($close,5),TsDelta($volume,5),20)
+optimizing step 38: 13it [01:10,  5.19s/it][Pool Reject] TsCorr(Div(Sub($close,TsMean($close,20)),TsStd($close,20)),Div($volume,TsMean($volume,20)),20)
+optimizing step 38: 14it [01:16,  5.34s/it]optimizing step 38: 15it [01:21,  5.27s/it]optimizing step 38: 15it [01:21,  5.41s/it]
+[curve] iter 38: candidates_total=2850 combined_train_ic=0.09503274410963058
+=== Iteration 39/100 ===
+Step 39: optimizing 15 nodes: ['Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 10)))', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 20)))', 'TsCorr($vwap, $volume, 15)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'TsCorr(TsPctChange($close, %d), TsPctChange($volume, %d), %d)', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsMean(TsCorr($close, $volume, 5), 20)))', 'Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 20)))', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsSum(Mul(Abs(Sub($volume, Ref($volume, 1))), Abs(Sub($close, Ref($close, 1)))), 20), 0.000001))', 'TsCorr($close, TsEMA($volume, 10), 20)', 'TsCorr(Div($high, $open), Div($low, $open), 20)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sign(Sub($close, Ref($close, 1)))), 20), Add(TsSum(Abs(Sub($volume, Ref($volume, 1))), 20), 0.000001))', 'TsCorr(TsEMA($close, 10), TsEMA($volume, 10), 20)', 'TsCorr(Div(Sub($close, TsMean($close, 20)), TsStd($close, 20)), $volume, 20)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($vwap, Ref($vwap, 1))), 20), Add(Mul(TsStd($volume, 20), TsStd($vwap, 20)), 0.000001))', 'TsIr($volume, %d)']
+optimizing step 39: 0it [00:00, ?it/s][Pool Reject] Sub(Rank(TsRank(Div($close,$vwap),10)),Rank(TsCorr($close,$volume,20)))
+optimizing step 39: 1it [00:05,  5.63s/it]optimizing step 39: 2it [00:10,  5.16s/it][Pool Reject] TsCorr($close,$volume,15)
+optimizing step 39: 3it [00:14,  4.77s/it]optimizing step 39: 4it [00:19,  4.84s/it][Pool Reject] TsCorr(TsDelta($close,20),TsDelta($volume,20),20)
+optimizing step 39: 5it [00:27,  5.78s/it]optimizing step 39: 6it [00:32,  5.62s/it]optimizing step 39: 7it [00:37,  5.28s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($close,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),1e-06))
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1))),20),Add(TsSum(Mul(Abs(Sub($volume,Ref($volume,1))),Abs(Sub($vwap,Ref($vwap,1)))),20),1e-06))
+optimizing step 39: 8it [00:44,  5.84s/it][Pool Reject] TsCorr(TsEMA($close,10),TsEMA($volume,10),20)
+optimizing step 39: 9it [00:48,  5.53s/it][Pool Reject] TsCorr(Div(Sub($high,$open),$open),Div(Sub($open,$low),$open),20)
+optimizing step 39: 10it [00:53,  5.35s/it][Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sign(Sub($close,Ref($close,1)))),20),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),20),TsSum(Abs(Sub($close,Ref($close,1))),20)))
+optimizing step 39: 11it [01:00,  5.60s/it][Pool Reject] TsCorr(TsDelta($close,5),TsDelta($volume,5),20)
+optimizing step 39: 12it [01:04,  5.32s/it]optimizing step 39: 13it [01:10,  5.36s/it][Pool Reject] TsCorr(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1)),20)
+[Pool Reject] Div(TsSum(Mul(Sub($volume,Ref($volume,1)),Sub($close,Ref($close,1))),20),Add(Mul(TsStd($volume,20),TsStd($close,20)),1e-06))
+optimizing step 39: 14it [01:16,  5.76s/it]optimizing step 39: 15it [01:22,  5.83s/it]optimizing step 39: 15it [01:22,  5.52s/it]
+[curve] iter 39: candidates_total=2925 combined_train_ic=0.09503274410963058
+=== Iteration 40/100 ===
+Step 40: optimizing 15 nodes: ['Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 10)))', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsCorr($close, $volume, 20)))', 'TsCorr($vwap, $volume, 15)', 'TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsRank($close, %d), %d)', 'TsCorr(TsPctChange($close, %d), TsPctChange($volume, %d), %d)', 'Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsMean(TsCorr($close, $volume, 5), 20)))', 'Sub(Rank(TsRank(Div($close, $vwap), 10)), Rank(TsCorr($close, $volume, 20)))', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($close, Ref($close, 1))), 20), Add(TsSum(Mul(Abs(Sub($volume, Ref($volume, 1))), Abs(Sub($close, Ref($close, 1)))), 20), 0.000001))', 'TsIr($volume, 20)', 'TsCorr($close, TsEMA($volume, 10), 20)', 'Div(TsSum(Mul(Sub($volume, Ref($volume, 1)), Sub($vwap, Ref($vwap, 1))), 20), Add(Mul(TsStd($volume, 20), TsStd($vwap, 20)), 0.000001))', 'TsMean(Div(TsStd(Div(Sub($high, $low), $close), %d), TsMean(Div(Sub($high, $low), $close), %d)), %d)', 'TsMean(Div(TsStd(Div(Sub($high, $low), $close), 10), TsMean(Div(Sub($high, $low), $close), 10)), 20)', 'TsCorr(Div($high, $vwap), Div($low, $vwap), 20)', 'Sub(Rank(TsRank($close, 10)), Rank(TsCorr($close, $volume, 20)))']
+optimizing step 40: 0it [00:00, ?it/s]optimizing step 40: 1it [00:05,  5.68s/it]optimizing step 40: 2it [00:10,  5.12s/it]optimizing step 40: 3it [00:15,  5.01s/it]Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 5), 5) is invalid: Unknown operator: TsZScore
+Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 10), 10) is invalid: Unknown operator: TsZScore
+Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 20), 20) is invalid: Unknown operator: TsZScore
+Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 30), 30) is invalid: Unknown operator: TsZScore
+Expression TsCorr(Log(Add(Div($volume, Ref($volume, 1)), 1.0)), TsZScore($close, 5), 5) is invalid: Unknown operator: TsZScore
+optimizing step 40: 4it [00:22,  5.78s/it][Pool Reject] TsCorr(TsDelta($close,20),TsDelta($volume,20),20)
+optimizing step 40: 5it [00:29,  6.47s/it]Expression Sub(Rank(Div(Sub($close, $open), Add(Sub($high, $low), 0.0001))), Rank(TsMedian(TsCorr($close, $volume, 5), 20))) is invalid: Unknown operator: TsMedian
+[Pool Reject] Sub(Rank(Div(Sub($close,$open),Add(Sub($high,$low),0.0001))),Rank(TsMean(TsCorr($close,$volume,10),20)))
+optimizing step 40: 6it [00:35,  6.12s/it]optimizing step 40: 7it [00:40,  5.95s/it][Pool Reject] TsCorr(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1)),20)
+optimizing step 40: 8it [00:46,  5.78s/it][Pool Reject] TsCorr($volume,$close,20)
+optimizing step 40: 9it [00:50,  5.22s/it][Pool Reject] TsCorr($vwap,TsEMA($volume,10),20)
+optimizing step 40: 10it [00:55,  5.09s/it][Pool Reject] TsCorr(Sub($volume,Ref($volume,1)),Sub($vwap,Ref($vwap,1)),20)
+optimizing step 40: 11it [01:00,  5.31s/it][Pool Reject] TsMean(Div(TsMax(Div(Sub($high,$low),$close),10),TsMin(Div(Sub($high,$low),$close),10)),10)
+optimizing step 40: 12it [01:10,  6.50s/it][Pool Reject] TsMean(Div(TsStd(Div(Sub($high,$low),$vwap),10),TsMean(Div(Sub($high,$low),$vwap),10)),20)
+[Pool Reject] TsMean(Div(TsMax(Sub($high,$low),10),TsMin(Sub($high,$low),10)),20)
+optimizing step 40: 13it [01:15,  6.05s/it][Pool Reject] TsCorr(Div($high,$open),Div($low,$open),20)
+optimizing step 40: 14it [01:19,  5.62s/it]optimizing step 40: 15it [01:23,  5.16s/it]optimizing step 40: 15it [01:23,  5.60s/it]
+[curve] iter 40: candidates_total=3000 combined_train_ic=0.09503274410963058
+Candidate budget 3000 reached (3000 candidates) before iteration 41.
+Final pool: 50 factors, 3000 candidates, 600 LLM calls.
+===== 2026-11-21 16:10:17 start/resume (attempt 1) =====
+Namespace(config='config/alphaprobe_main.json', seed=0, cuda=0, device='cuda:0', instruments='csi300', train_start='2016-01-01', train_end='2020-12-31', valid_start='2021-01-01', valid_end='2021-12-31', test_start='2022-01-01', test_end='2025-12-31', temp=0.5, pool_capacity=50, log_freq=1000, max_length=40, depth_limit=7, generate_num=5, top_k=15, depth_decay=0.05, embedding_model_name='C:/yifei/AlphaPROBE/models/Qwen3-Embedding-4B', use_res_correlation=True, use_semantic_similarity=True, use_edit_distance=True, separate_leaf_non_leaf=True, search_time=100, times_decay=0.1, start_times=2, ic_threshold=0.006, ic_mut_threshold=0.9, ic_new_threshold=0.45, icir_decay_threshold=0.7, threshold_ric=0.015, threshold_ricir=0.15, n_factors=15, chunk_size=180, window='inf', label_days=20, corr_threshold=0.95, ridge_alpha=1e-06, use_vif=False, linear_dep_tol=1e-10, resume=True, run_tag='cn_2026.11-qlib-first_close-unified', test_eval=False, candidate_budget=3000)
+E:/yifei/Alphadata/exports/cn_2026.11/qlib-first_close cn
+[26788:MainThread](2026-11-21 16:10:25,146) INFO - qlib.Initialization - [config.py:452] - default_conf: client.
+[26788:MainThread](2026-11-21 16:10:26,274) INFO - qlib.Initialization - [__init__.py:75] - qlib successfully initialized based on client settings.
+[26788:MainThread](2026-11-21 16:10:26,274) INFO - qlib.Initialization - [__init__.py:77] - data_path={'__DEFAULT_FREQ': WindowsPath('E:/yifei/Alphadata/exports/cn_2026.11/qlib-first_close')}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.19s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.31s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:06<00:00,  3.44s/it]
+[Pool Add] Div($high,$close)
+[Pool Add] Div(Sub($high,$low),$open)
+[Pool Add] Div(Sub(Less($open,$close),$low),$open)
+[Pool Add] Div(Sub(Less($open,$close),$low),Add(Sub($high,$low),1e-06))
+[Pool Add] Div(Sub($close,$open),Add(Sub($high,$low),1e-06))
+[Pool Add] Div(Sub(Sub(Mul(2.0,$close),$high),$low),$open)
+[Pool Add] Div(Sub(Sub(Mul(2.0,$close),$high),$low),Add(Sub($high,$low),1e-06))
+[Pool Add] Div(Sub($high,GetGreater($open,$close)),$open)
+[Pool Add] Div(Sub($high,GetGreater($open,$close)),Add(Sub($high,$low),1e-06))
+[Pool Add] Div(TsStd($close,10),$close)
+[Pool Add] Div(TsMean(GetGreater(Sub($high,$low),GetGreater(Abs(Sub($high,Ref($close,1))),Abs(Sub($low,Ref($close,1))))),10),$close)
+[Pool Add] Sub(TsMean(Greater($close,Ref($close,1)),10),TsMean(Less($close,Ref($close,1)),10))
+[Pool Add] TsMean(Less($close,Ref($close,1)),10)
+[Pool Reject] TsMean(Greater($close,Ref($close,1)),10)
+[Pool Add] Div(TsMean($close,10),$close)
+[Pool Add] Div(TsMax($high,10),$close)
+[Pool Add] TsRank($close,10)
+[Pool Add] Div(Sub($close,TsMin($low,10)),Add(Sub(TsMax($high,10),TsMin($low,10)),1e-06))
+[Pool Add] Div(Sub(TsSum(GetGreater(Sub($close,Ref($close,1)),0.0),10),TsSum(GetGreater(Sub(Ref($close,1),$close),0.0),10)),Add(TsSum(Abs(Sub($close,Ref($close,1))),10),1e-06))
+[Pool Reject] Div(TsSum(GetGreater(Sub(Ref($close,1),$close),0.0),10),Add(TsSum(Abs(Sub($close,Ref($close,1))),10),1e-06))
+[Pool Reject] Div(TsSum(GetGreater(Sub($close,Ref($close,1)),0.0),10),Add(TsSum(Abs(Sub($close,Ref($close,1))),10),1e-06))
+[Pool Add] Div(TsStd(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),10),Add(TsMean(Mul(Abs(Sub(Div($close,Ref($close,1)),1.0)),$volume),10),1e-06))
+[Pool Add] Div(TsMean($volume,10),Add($volume,1e-06))
+[Pool Add] Div(TsStd($volume,10),Add($volume,1e-06))
+[Pool Add] Div(Sub(TsSum(GetGreater(Sub($volume,Ref($volume,1)),0.0),10),TsSum(GetGreater(Sub(Ref($volume,1),$volume),0.0),10)),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),10),1e-06))
+[Pool Add] Div(TsSum(GetGreater(Sub($volume,Ref($volume,1)),0.0),10),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),10),1e-06))
+[Pool Add] Div(TsSum(GetGreater(Sub(Ref($volume,1),$volume),0.0),10),Add(TsSum(Abs(Sub($volume,Ref($volume,1))),10),1e-06))
+[Pool Add] TsCorr(Div($close,Ref($close,1)),Log(Add(Div($volume,Ref($volume,1)),1.0)),10)
+[Pool Add] TsCorr($close,Log(Add($volume,1.0)),10)
+Log dir: data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi300_seed0_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+Langfuse tracing: on (session alphaprobe-csi300-20261121-161047)
+Resumed from data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi300_seed0_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified\checkpoint.pt after iteration 40/100 (pool size 50)
+Candidate budget 3000 reached (3000 candidates) before iteration 41.
+Final pool: 50 factors, 3000 candidates, 600 LLM calls.

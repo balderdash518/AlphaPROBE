@@ -41,3 +41,12 @@ python analysis/scripts/factor_metrics.py <运行的 log 目录> out.json csi300
 | `wq_sim.py` | 仿 BRAIN 的日频多空回测 |
 
 运行日志在仓库根目录的 `logs/`，每次运行的因子池与指标在 `data/knowledge_logs/`（`checkpoint.pt` 超过 GitHub 单文件 100 MB 上限，不在仓库里）。
+
+## 统一切分实验（2026-11-21/22，csi300/500/1000 × 3 个种子）
+
+| 文件 | 内容 |
+| --- | --- |
+| `unified_report.md` | 结果汇总与 Agent 轨迹缺陷分析（死胡同、趋向性、提升不明显、修改建议） |
+| `unified_trajectories.json` | 轨迹统计，由 `scripts/analyze_trajectories.py` 生成 |
+| `unified_oos.json` | 分轮次因子池和逐因子的训练/验证/测试 IC，由 `scripts/eval_pool_oos.py` 生成 |
+| `unified_oos_v0.json` | 第一次评估（漏掉含 `1e-06` 的因子），仅留档 |

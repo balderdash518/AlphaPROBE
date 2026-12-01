@@ -1,0 +1,356 @@
+{
+  "candidates_total": 3000,
+  "llm_calls_total": 600,
+  "factors": [
+    {
+      "expression": "TsCorr(Div($high,$vwap),Div($low,$vwap),20)",
+      "train_ic": 0.0393037348985672,
+      "train_icir": 0.42068272698217135,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between high-to-VWAP and low-to-VWAP ratios, measuring how high and low prices co-move relative to the volume-weighted average price."
+    },
+    {
+      "expression": "Div(TsMean(TsMad(Sub($high,$low),30),30),TsMean($close,30))",
+      "train_ic": 0.03840401768684387,
+      "train_icir": -0.28726026418110495,
+      "topic": "Price volatility",
+      "explanation": "This expression takes the rolling median absolute deviation of the daily high-low range, averages it over a window, and normalizes by the rolling mean of the close instead of the current close. It provides a robust, smoothed measure of typical intraday volatility dispersion relative to a smoothed price level, reducing noise from both volatility and price."
+    },
+    {
+      "expression": "TsCorr(Div($high,$open),Div($low,$open),20)",
+      "train_ic": 0.036823660135269165,
+      "train_icir": 0.4959703705560587,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between high-to-open and low-to-open ratios, capturing the co-movement of intraday high and low excursions relative to the opening price."
+    },
+    {
+      "expression": "Div(TsStd(Mul(TsMinMaxDiff($high,20),$volume),20),Add(TsMean(Mul(TsMinMaxDiff($high,20),$volume),20),1e-06))",
+      "train_ic": 0.03497523069381714,
+      "train_icir": -0.4333125957301291,
+      "topic": "Intraday price movements",
+      "explanation": "Replaces the high-low ratio with the rolling high-low range (TsMinMaxDiff) multiplied by volume, capturing volume-weighted intraday range volatility relative to its recent mean."
+    },
+    {
+      "expression": "TsCov(Sub($high,$low),$volume,10)",
+      "train_ic": 0.049910206347703934,
+      "train_icir": -0.43460132309012506,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression computes the rolling covariance between intraday price range (high minus low) and volume over the past 10 days, capturing how volume interacts with intraday price volatility."
+    },
+    {
+      "expression": "Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),60),Add(TsMean(Mul(Sub(Div($high,$low),1.0),$volume),60),1e-06))",
+      "train_ic": 0.03997882455587387,
+      "train_icir": -0.43424201406646856,
+      "topic": "Intraday price movements",
+      "explanation": "Uses a 60-day rolling window to compute the coefficient of variation of the volume-weighted intraday range, providing a longer-term baseline for detecting abnormal intraday price movements."
+    },
+    {
+      "expression": "Div(TsStd(TsDelta($volume,1),30),Add(TsMean(Abs(TsDelta($volume,1)),30),0.0001))",
+      "train_ic": 0.03290629759430885,
+      "train_icir": -0.5190617121183546,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression computes the coefficient of variation of daily volume changes over the past %d days, measuring the relative volatility of intraday volume movements, which can identify stocks with unstable volume patterns."
+    },
+    {
+      "expression": "Div(TsStd($volume,30),Add(TsMean($volume,30),1e-06))",
+      "train_ic": 0.04847020283341408,
+      "train_icir": -0.6258466108236711,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression calculates the coefficient of variation of volume over the past %d days, measuring the relative variability of intraday volume movements."
+    },
+    {
+      "expression": "Div(TsMax(Sub($high,$low),20),TsStd(Sub($high,$low),20))",
+      "train_ic": 0.03277587890625,
+      "train_icir": 0.47502863943337453,
+      "topic": "Intraday price movements",
+      "explanation": "This expression measures the ratio of the maximum intraday range over the past 20 days to the standard deviation of intraday ranges over the same period. This standardizes the extreme range by the typical dispersion of ranges, highlighting how many standard deviations the maximum range is above the mean, useful for detecting abnormal intraday volatility."
+    },
+    {
+      "expression": "Mul(TsCorr($close,$volume,10),TsStd($volume,10))",
+      "train_ic": 0.051581624895334244,
+      "train_icir": -0.44659926465880373,
+      "topic": "Intraday volume movements",
+      "explanation": "Multiplies the 10-day correlation between price and volume by the 10-day standard deviation of volume, measuring the strength of price-volume co-movement amplified by volume volatility."
+    },
+    {
+      "expression": "Div(Sub(TsSum($volume,5),TsSum($volume,20)),Add(TsStd($volume,20),1e-06))",
+      "train_ic": 0.03744306042790413,
+      "train_icir": -0.4815729936207147,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression captures the short-term volume trend by taking the difference between 5-day and 20-day volume sums, normalized by the 20-day volume standard deviation, highlighting accelerating volume relative to its historical variability."
+    },
+    {
+      "expression": "TsCov($volume,Div(Sub($high,$low),$close),10)",
+      "train_ic": 0.04743576794862747,
+      "train_icir": -0.44163211298316757,
+      "topic": "Intraday volume movements",
+      "explanation": "Rolling covariance between volume and intraday price range (high-low) scaled by close over the past 10 days, measuring co-movement with intraday volatility."
+    },
+    {
+      "expression": "Div(TsStd(Sub($high,$low),30),Add(TsMean(Sub($high,$low),30),1e-06))",
+      "train_ic": 0.0402677059173584,
+      "train_icir": -0.4541646650394894,
+      "topic": "Intraday price movements",
+      "explanation": "Measures the coefficient of variation of the daily high-low range over a rolling window, capturing intraday price range volatility relative to its recent average."
+    },
+    {
+      "expression": "TsCov(TsDelta($volume,1),TsRank($close,10),20)",
+      "train_ic": 0.05233749747276306,
+      "train_icir": 0.49551766036643985,
+      "topic": "Intraday volume movements",
+      "explanation": "Rolling covariance between daily volume change and the time-series rank of close price over the past 20 days, a longer-window version that smooths out short-term noise in the co-movement."
+    },
+    {
+      "expression": "TsCov(TsDelta($volume,1),TsDelta($close,1),10)",
+      "train_ic": 0.047417450696229935,
+      "train_icir": -0.4310488105499794,
+      "topic": "Intraday volume movements",
+      "explanation": "Rolling covariance between daily volume changes and daily close price changes over the past 10 days, measuring co-movement of volume and price innovations."
+    },
+    {
+      "expression": "TsIr($volume,30)",
+      "train_ic": 0.042317360639572144,
+      "train_icir": 0.5230503451753757,
+      "topic": "Intraday volume movements",
+      "explanation": "Computes the rolling information ratio of volume over the past %d days, measuring the consistency of intraday volume relative to its volatility."
+    },
+    {
+      "expression": "Sub(TsMax($volume,20),TsMin($volume,20))",
+      "train_ic": 0.045757487416267395,
+      "train_icir": -0.39373439313682157,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression captures the intraday volume range by subtracting the rolling minimum volume from the rolling maximum volume over the past %d days, highlighting the magnitude of volume fluctuations and indicating the level of trading activity variability."
+    },
+    {
+      "expression": "TsCorr(Div($high,$open),Div($low,$open),60)",
+      "train_ic": 0.04838312044739723,
+      "train_icir": 0.5147759933627037,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 60-day rolling correlation between the high-to-open and low-to-open ratios, capturing a longer-term co-movement pattern of intraday high and low prices relative to the open."
+    },
+    {
+      "expression": "TsCov(Div($close,$vwap),Div($high,$low),20)",
+      "train_ic": 0.032821785658597946,
+      "train_icir": -0.39073495210490655,
+      "topic": "Price volatility",
+      "explanation": "Rolling covariance between the close-to-VWAP ratio and the high-to-low ratio over the past %d days, capturing how relative price deviations from VWAP co-move with intraday price range volatility."
+    },
+    {
+      "expression": "TsCov($volume,TsRank($close,10),10)",
+      "train_ic": 0.04247406870126724,
+      "train_icir": 0.42082855136670205,
+      "topic": "Intraday volume movements",
+      "explanation": "Rolling covariance between volume and the time-series rank of close price over the past 10 days, capturing co-movement with the price's relative position within its recent range."
+    },
+    {
+      "expression": "TsCov(TsDelta($volume,1),TsRank($close,10),10)",
+      "train_ic": 0.04439235106110573,
+      "train_icir": 0.478014038181412,
+      "topic": "Intraday volume movements",
+      "explanation": "Rolling covariance between the daily volume change and the time-series rank of close price over the past 10 days, capturing how volume changes co-move with the price's relative position."
+    },
+    {
+      "expression": "TsCorr(Div($high,$vwap),Div($low,$close),20)",
+      "train_ic": 0.04036791995167732,
+      "train_icir": 0.5750338614576799,
+      "topic": "Interday price movements",
+      "explanation": "20-day rolling correlation between high-to-vwap and low-to-close ratios, a longer-term view of how the high's deviation from vwap co-moves with the low's deviation from close."
+    },
+    {
+      "expression": "Sub(TsMean($volume,20),TsMed($volume,20))",
+      "train_ic": 0.04337098449468613,
+      "train_icir": -0.4164131897342315,
+      "topic": "Intraday volume movements",
+      "explanation": "Calculates the difference between the rolling mean and median of volume over the past %d days, highlighting skewness in intraday volume distribution."
+    },
+    {
+      "expression": "Mul(TsCorr($close,$volume,10),TsRank($volume,10))",
+      "train_ic": 0.03416886925697327,
+      "train_icir": -0.44689213850791576,
+      "topic": "Intraday volume movements",
+      "explanation": "Measures the 10-day correlation between price and volume, scaled by the time-series rank of volume over the same window, capturing the strength of price-volume co-movement relative to recent volume levels."
+    },
+    {
+      "expression": "TsCorr($close,Log(Add($volume,1.0)),10)",
+      "train_ic": 0.041156843304634094,
+      "train_icir": -0.46123212422597626,
+      "topic": "Relationship between volume and prices",
+      "explanation": "This expression measures the time-series correlation between daily closing prices and the natural logarithm of trading volume over the past %d days, which is useful for identifying momentum or divergence patterns where price movements align with or deviate from volume trends."
+    },
+    {
+      "expression": "TsCorr(Div(Sub($high,$open),$open),Div(Sub($high,$low),$open),60)",
+      "train_ic": 0.033465851098299026,
+      "train_icir": -0.3983358927033784,
+      "topic": "Interday price movements",
+      "explanation": "60-day rolling correlation between the upper shadow ratio (high-open)/open and the intraday range relative to open (high-low)/open, measuring how upside rejection co-moves with overall intraday volatility."
+    },
+    {
+      "expression": "Div(TsMax($high,20),TsMax($vwap,20))",
+      "train_ic": 0.04186619818210602,
+      "train_icir": -0.3918124925612093,
+      "topic": "Intraday price movements",
+      "explanation": "Compares the highest intraday high to the highest volume-weighted average price over 20 days. A ratio above 1 indicates that intraday extremes have exceeded the best average trading level, suggesting temporary buying pressure or overextension relative to typical traded prices."
+    },
+    {
+      "expression": "TsCov($volume,$close,10)",
+      "train_ic": 0.041755273938179016,
+      "train_icir": -0.3719072531613673,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression computes the rolling covariance between volume and close price over the past 10 days, capturing the direction and magnitude of their co-movement."
+    },
+    {
+      "expression": "TsCorr($close,$volume,20)",
+      "train_ic": 0.04441932588815689,
+      "train_icir": -0.44387956089853914,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression computes the rolling correlation between closing price and volume over the past 20 days, capturing the intraday price-volume relationship and indicating whether volume movements are accompanied by price trends."
+    },
+    {
+      "expression": "Div(TsStd(Mul(Sub(Div($high,$low),1.0),$volume),30),Add(TsMean(Mul(Sub(Div($high,$low),1.0),$volume),30),1e-06))",
+      "train_ic": 0.035331081598997116,
+      "train_icir": -0.4131092392439401,
+      "topic": "Intraday price movements",
+      "explanation": "Uses the high-low ratio as a proxy for intraday price range, measuring the volatility-adjusted volume-weighted range to detect abnormal intraday price movements."
+    },
+    {
+      "expression": "Div(Sub(TsMax($high,20),TsMed($close,20)),TsMad($close,20))",
+      "train_ic": 0.0330362431704998,
+      "train_icir": -0.4169447122069277,
+      "topic": "Intraday price movements",
+      "explanation": "Measures how far the 20-day maximum high exceeds the median close, scaled by the median absolute deviation of closes. This robust z-score captures the extremity of intraday highs relative to typical closing levels, signaling potential overbought conditions."
+    },
+    {
+      "expression": "Div(TsStd($volume,10),TsMean($volume,10))",
+      "train_ic": 0.04219864308834076,
+      "train_icir": -0.5249399885819661,
+      "topic": "Intraday volume movements",
+      "explanation": "Measures the coefficient of variation of volume over 10 days, a normalized volatility of volume."
+    },
+    {
+      "expression": "Div(TsStd(Mul(Sub(Div($high,$low),1.0),TsStd($volume,20)),20),Add(TsMean(Mul(Sub(Div($high,$low),1.0),TsStd($volume,20)),20),1e-06))",
+      "train_ic": 0.04242471978068352,
+      "train_icir": -0.528648181136676,
+      "topic": "Intraday price movements",
+      "explanation": "Combines the high-low ratio with the rolling standard deviation of volume, measuring the volatility of range-weighted volume variability to detect abnormal intraday price movements."
+    },
+    {
+      "expression": "TsCorr(Div($high,$open),Div($low,$open),15)",
+      "train_ic": 0.03543911501765251,
+      "train_icir": 0.5183140755959573,
+      "topic": "Interday price movements",
+      "explanation": "This expression computes the 15-day rolling correlation between the high-to-open ratio and the low-to-open ratio, offering a medium-term perspective on the co-movement of intraday high and low prices relative to the open."
+    },
+    {
+      "expression": "Sub(TsMean(GetGreater(TsDelta($volume,1),0.0),10),TsMean(GetLess(TsDelta($volume,1),0.0),10))",
+      "train_ic": 0.04025701433420181,
+      "train_icir": -0.34014906222955854,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression captures the net positive volume change by subtracting the average negative volume change from the average positive volume change over the past %d days, highlighting the directional bias in intraday volume movements."
+    },
+    {
+      "expression": "Div(Sub(TsMax($volume,20),TsMin($volume,20)),Add(TsMean($volume,20),1e-06))",
+      "train_ic": 0.04406683146953583,
+      "train_icir": -0.5830068679850834,
+      "topic": "Intraday volume movements",
+      "explanation": "The range of volume over 20 days divided by the 20-day average volume. This measures intraday volume volatility relative to average volume level."
+    },
+    {
+      "expression": "TsCov(Div($high,$vwap),Div($low,$vwap),10)",
+      "train_ic": 0.044978223741054535,
+      "train_icir": 0.447658328584926,
+      "topic": "Interday price movements",
+      "explanation": "10-day rolling covariance between high-to-vwap and low-to-vwap ratios, measuring the absolute co-movement of intraday high and low prices relative to vwap."
+    },
+    {
+      "expression": "Div(TsStd(Sub($high,$low),20),TsMean(Sub($high,$low),20))",
+      "train_ic": 0.03753402829170227,
+      "train_icir": -0.4444820809594941,
+      "topic": "Price volatility",
+      "explanation": "Coefficient of variation of the daily high-low range over 20 days, normalized by its rolling mean, providing a dimensionless measure of relative intraday volatility dispersion."
+    },
+    {
+      "expression": "Div(TsMean(TsCov(Sub($high,$low),$volume,10),10),$close)",
+      "train_ic": 0.046943966299295425,
+      "train_icir": -0.43761791112876314,
+      "topic": "Price volatility",
+      "explanation": "This expression takes the rolling mean of the rolling covariance between the daily high-low range and volume, normalized by the current close. It captures how intraday volatility co-moves with trading activity, providing a normalized measure of volatility-volume interaction."
+    },
+    {
+      "expression": "Div(TsMean(TsCov(Sub($high,$low),$volume,20),20),TsMean($close,20))",
+      "train_ic": 0.03880209103226662,
+      "train_icir": -0.3652829179259221,
+      "topic": "Price volatility",
+      "explanation": "This expression takes the rolling mean of the 20-day rolling covariance between the high-low range and volume, normalized by the 20-day rolling mean of the close. It measures how intraday volatility co-moves with trading activity, providing a volume-adjusted volatility signal relative to price."
+    },
+    {
+      "expression": "Mul(Rank(TsCov($volume,$close,10)),Rank(TsStd($volume,10)))",
+      "train_ic": 0.05286525934934616,
+      "train_icir": -0.4096353751944941,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression ranks the rolling covariance between volume and close price and the rolling standard deviation of volume cross-sectionally, then multiplies the ranks to identify stocks with both high volume-price co-movement and high volume variability."
+    },
+    {
+      "expression": "TsCorr(Div($high,$vwap),Div($low,$vwap),60)",
+      "train_ic": 0.042260702699422836,
+      "train_icir": 0.40548966510109447,
+      "topic": "Interday price movements",
+      "explanation": "Computes the 60-day rolling correlation between the high-to-vwap ratio and the low-to-vwap ratio, capturing how intraday high and low prices co-move relative to the volume-weighted average price over a long horizon."
+    },
+    {
+      "expression": "TsStd(Div(Sub($high,$low),$close),10)",
+      "train_ic": 0.03487686440348625,
+      "train_icir": -0.2988931427531764,
+      "topic": "Interday price movements",
+      "explanation": "This expression computes the 10-day rolling standard deviation of the daily high-low range normalized by the close, measuring the stability of intraday price range relative to the closing price."
+    },
+    {
+      "expression": "TsStd(Div(Sub($high,$low),$close),20)",
+      "train_ic": 0.035218797624111176,
+      "train_icir": -0.2838419016174752,
+      "topic": "Price volatility",
+      "explanation": "Computes the rolling standard deviation of the daily high-low range normalized by the closing price, capturing volatility from intraday price swings relative to the closing level."
+    },
+    {
+      "expression": "TsMad(Div($close,$vwap),10)",
+      "train_ic": 0.03199305385351181,
+      "train_icir": -0.21401448296102002,
+      "topic": "Price volatility",
+      "explanation": "Calculates the rolling median absolute deviation of the close-to-VWAP ratio, a robust measure of relative price volatility that is less sensitive to outliers."
+    },
+    {
+      "expression": "TsCorr(Div($high,$open),Div($low,$open),30)",
+      "train_ic": 0.0404059961438179,
+      "train_icir": 0.48742834618203074,
+      "topic": "Interday price movements",
+      "explanation": "This expression computes the 30-day rolling correlation between the high-to-open ratio and the low-to-open ratio, capturing a longer-term co-movement pattern of intraday high and low prices relative to the open."
+    },
+    {
+      "expression": "Div(TsCov($vwap,$volume,5),TsStd($vwap,5))",
+      "train_ic": 0.041756100952625275,
+      "train_icir": -0.3847430785610601,
+      "topic": "Intraday price movements",
+      "explanation": "Computes the rolling covariance between VWAP and volume over 5 days, normalized by the rolling standard deviation of VWAP, giving a scaled measure of how volume co-moves with price level, similar to a beta of volume to price."
+    },
+    {
+      "expression": "TsCorr($close,$volume,30)",
+      "train_ic": 0.048604320734739304,
+      "train_icir": -0.4765299708669026,
+      "topic": "Intraday volume movements",
+      "explanation": "This expression calculates the rolling correlation between closing price and volume over the past %d days, measuring the degree to which price movements are accompanied by volume changes, a key indicator of intraday volume-price dynamics."
+    },
+    {
+      "expression": "Sub(TsMean($volume,10),TsMed($volume,10))",
+      "train_ic": 0.03738990053534508,
+      "train_icir": -0.3693984327005599,
+      "topic": "Intraday volume movements",
+      "explanation": "Difference between 10-day mean and median volume, detecting skewness in the volume distribution and potential outliers."
+    },
+    {
+      "expression": "TsCorr($high,$volume,10)",
+      "train_ic": 0.04260382801294327,
+      "train_icir": -0.4819361981605104,
+      "topic": "Intraday price movements",
+      "explanation": "This expression measures the time-series correlation between the daily high price and trading volume over the past 10 days, indicating whether high prices tend to be associated with high volume (positive correlation) or low volume (negative correlation)."
+    }
+  ]
+}

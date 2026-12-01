@@ -1,0 +1,34 @@
+[2026-11-21 13:25:50] alphadata verify cn_2026.11: intact
+[2026-11-21 13:25:50] queue start: 9 job(s), data E:/yifei/Alphadata/exports/cn_2026.11/qlib-first_close
+[2026-11-21 13:25:50] train main_csi300_s0 (attempt 1): --instruments csi300  --seed 0
+[2026-11-21 14:29:21] combine main_csi300_s0 (paper integrator): data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi300_seed0_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified/pool_final.json
+[2026-11-21 16:10:16] alphadata verify cn_2026.11: intact
+[2026-11-21 16:10:17] queue start: 9 job(s), data E:/yifei/Alphadata/exports/cn_2026.11/qlib-first_close
+[2026-11-21 16:10:17] train main_csi300_s0 (attempt 1): --instruments csi300  --seed 0
+[2026-11-21 16:10:49] combine main_csi300_s0 (paper integrator): data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi300_seed0_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified/pool_final.json
+[2026-11-21 16:15:47] done main_csi300_s0 -> data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi300_seed0_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+[2026-11-21 16:15:48] train main_csi500_s0 (attempt 1): --instruments csi500  --seed 0
+[2026-11-21 19:14:34] combine main_csi500_s0 (paper integrator): data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi500_seed0_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified/pool_final.json
+[2026-11-21 19:21:28] done main_csi500_s0 -> data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi500_seed0_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+[2026-11-21 19:21:29] train main_csi1000_s0 (attempt 1): --instruments csi1000 --seed 0
+[2026-11-21 22:24:18] combine main_csi1000_s0 (paper integrator): data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi1000_seed0_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified/pool_final.json
+[2026-11-21 22:40:32] done main_csi1000_s0 -> data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi1000_seed0_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+[2026-11-21 22:40:32] train main_csi300_s1 (attempt 1): --instruments csi300  --seed 1
+[2026-11-21 23:54:06] combine main_csi300_s1 (paper integrator): data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi300_seed1_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified/pool_final.json
+[2026-11-21 23:58:45] done main_csi300_s1 -> data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi300_seed1_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+[2026-11-21 23:58:46] train main_csi500_s1 (attempt 1): --instruments csi500  --seed 1
+[2026-11-22 02:25:39] combine main_csi500_s1 (paper integrator): data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi500_seed1_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified/pool_final.json
+[2026-11-22 02:32:30] done main_csi500_s1 -> data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi500_seed1_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+[2026-11-22 02:32:30] train main_csi1000_s1 (attempt 1): --instruments csi1000 --seed 1
+[2026-11-22 05:37:46] combine main_csi1000_s1 (paper integrator): data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi1000_seed1_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified/pool_final.json
+[2026-11-22 05:54:22] done main_csi1000_s1 -> data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi1000_seed1_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+[2026-11-22 05:54:22] train main_csi300_s2 (attempt 1): --instruments csi300  --seed 2
+[2026-11-22 06:59:38] combine main_csi300_s2 (paper integrator): data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi300_seed2_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified/pool_final.json
+[2026-11-22 07:04:17] done main_csi300_s2 -> data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi300_seed2_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+[2026-11-22 07:04:18] train main_csi500_s2 (attempt 1): --instruments csi500  --seed 2
+[2026-11-22 09:40:49] combine main_csi500_s2 (paper integrator): data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi500_seed2_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified/pool_final.json
+[2026-11-22 09:47:44] done main_csi500_s2 -> data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi500_seed2_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+[2026-11-22 09:47:44] train main_csi1000_s2 (attempt 1): --instruments csi1000 --seed 2
+[2026-11-22 13:53:13] combine main_csi1000_s2 (paper integrator): data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi1000_seed2_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified/pool_final.json
+[2026-11-22 14:10:35] done main_csi1000_s2 -> data/knowledge_logs\pool_50\kg_dag_and_bayesian_icir_and_mutl_new_no_decay_deepseek-flash_5_csi1000_seed2_0.5_7_40_0.9_50_100_0.006_True_True_True_True_0.7_0.1_0.05_cn_2026.11-qlib-first_close-unified
+[2026-11-22 14:10:35] queue finished
